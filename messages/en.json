@@ -66,8 +66,16 @@
     "benefit4": "See in real-time who scans your codes",
     "cta": "Add your business",
     "redirecting": "Redirecting...",
-    "statsLabel": "Today on PEDRO:",
-    "statsValue": "transactions"
+    "firms": {
+      "one": "local business",
+      "few": "local businesses",
+      "many": "local businesses"
+    },
+    "firmsTail": {
+      "one": "from the Tricity already has deals on PEDRO",
+      "few": "from the Tricity already have deals on PEDRO",
+      "many": "from the Tricity already have deals on PEDRO"
+    }
   },
   "socialProof": {
     "title": "This is what they'll say about us",

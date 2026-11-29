@@ -5,8 +5,10 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/lib/auth-context'
 import { useTranslation } from '@/lib/i18n-context'
 import { useRouter } from 'next/navigation'
+import { firmForm } from '@/lib/firmCount'
 
-export default function B2B() {
+/** T-106: firmCount = prawdziwa liczba firm z aktywnymi promocjami (serwer); null → licznik ukryty. */
+export default function B2B({ firmCount }: { firmCount: number | null }) {
     const [count, setCount] = useState(0)
     const [hasAnimated, setHasAnimated] = useState(false)
     const [isNavigating, setIsNavigating] = useState(false)
@@ -34,11 +36,11 @@ export default function B2B() {
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
-                if (entries[0].isIntersecting && !hasAnimated) {
+                if (entries[0].isIntersecting && !hasAnimated && firmCount) {
                     setHasAnimated(true)
                     // Count-up animation
                     let current = 0
-                    const target = 1234
+                    const target = firmCount
                     const duration = 2000
                     const increment = target / (duration / 16)
 
@@ -63,7 +65,7 @@ export default function B2B() {
         }
 
         return () => observer.disconnect()
-    }, [hasAnimated])
+    }, [hasAnimated, firmCount])
 
     const benefits = [
         t('b2b.benefit1'),
@@ -143,13 +145,15 @@ export default function B2B() {
                             </span>
                         </button>
 
-                        {/* Count-up Stats */}
-                        <div className="bg-white/80 backdrop-blur-sm brutal-border rounded-card p-6 inline-block">
-                            <p className="text-sm text-gray-600 mb-2">{t('b2b.statsLabel')}</p>
-                            <p className="text-3xl font-bold text-pedro-purple">
-                                {count.toLocaleString('pl-PL')} {t('b2b.statsValue')}
-                            </p>
-                        </div>
+                        {/* Count-up Stats (T-106): tylko prawdziwa liczba; odmiana wg docelowej liczby */}
+                        {firmCount ? (
+                            <div className="bg-white/80 backdrop-blur-sm brutal-border rounded-card p-6 inline-block">
+                                <p className="text-3xl font-bold text-pedro-purple">
+                                    {count.toLocaleString('pl-PL')} {t(`b2b.firms.${firmForm(firmCount)}`)}
+                                </p>
+                                <p className="text-sm text-gray-600 mt-2">{t(`b2b.firmsTail.${firmForm(firmCount)}`)}</p>
+                            </div>
+                        ) : null}
                     </div>
 
                     {/* Right Column - Dashboard Mockup + Orbiting Icons (40%) */}

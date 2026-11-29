@@ -13,6 +13,7 @@
 import { unstable_cache } from 'next/cache'
 import { adminDb } from '@/lib/firebase-admin'
 import { WEB_APP_URL, allPromosUrl, promoUrl, type PromosToday } from '@/lib/publicPromos'
+import { countFirms } from '@/lib/firmCount'
 
 /**
  * T-089 (D-057): dane odświeża raz na dobę cron Vercel po porannym Weryfikatorze
@@ -259,6 +260,18 @@ export async function getPromosToday(): Promise<PromosToday | null> {
     if (!data) return null
     const result = selectPromosToday(data, new Date())
     return result.total > 0 ? result : null
+}
+
+/**
+ * T-106 (Z-27): licznik firm w sekcji B2B — liczba różnych firm z co najmniej jedną widoczną
+ * aktywną promocją, z tej samej kopii `public_promos` co „Promki na dziś” (bez nowych odczytów bazy).
+ * null = błąd odczytu / brak danych / 0 firm → licznik ukryty (nigdy zmyślona liczba).
+ */
+export async function getFirmCount(): Promise<number | null> {
+    const data = await getSeoData()
+    if (!data) return null
+    const n = countFirms(data.promos)
+    return n > 0 ? n : null
 }
 
 // ---- wybór i struktura stron (czyste funkcje) ----

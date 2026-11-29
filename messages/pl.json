@@ -66,8 +66,16 @@
     "benefit4": "Widzisz na żywo, kto skanuje Twoje kody",
     "cta": "Dodaj swoją firmę",
     "redirecting": "Przekierowywanie...",
-    "statsLabel": "Dzisiaj w PEDRO:",
-    "statsValue": "transakcji"
+    "firms": {
+      "one": "lokalna firma",
+      "few": "lokalne firmy",
+      "many": "lokalnych firm"
+    },
+    "firmsTail": {
+      "one": "z Trójmiasta ma już promocje w PEDRO",
+      "few": "z Trójmiasta mają już promocje w PEDRO",
+      "many": "z Trójmiasta ma już promocje w PEDRO"
+    }
   },
   "socialProof": {
     "title": "Tak będą o nas mówić",

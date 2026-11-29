@@ -12,7 +12,7 @@ import Contact from '@/components/sections/Contact'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import MobileStickyCTA from '@/components/ui/MobileStickyCTA'
 import PromosByCity from '@/components/sections/PromosByCity'
-import { getHomePromoLinks, getPromosToday } from '@/lib/seoPromos'
+import { getFirmCount, getHomePromoLinks, getPromosToday } from '@/lib/seoPromos'
 
 // T-054/T-089: „Promki na dziś” ze wspólnej kopii (raz na dobę po Weryfikatorze, cron) —
 // przeliczenie strony po północy robi cron; 48 h to tylko zapas (= SEO_REVALIDATE_SECONDS)
@@ -20,10 +20,12 @@ export const revalidate = 172800
 
 export default async function Home() {
     // null = błąd odczytu albo 0 promocji → sekcji nie pokazujemy
-    const [promosToday, promoLinks] = await Promise.all([
+    const [promosToday, promoLinks, firmCount] = await Promise.all([
         getPromosToday(),
         // T-079b: wejście do stron /promocje/ (ta sama kopia, bez nowych odczytów bazy)
         getHomePromoLinks(),
+        // T-106: licznik firm w B2B (ta sama kopia; null → licznik ukryty)
+        getFirmCount(),
     ])
 
     return (
@@ -36,7 +38,7 @@ export default async function Home() {
                 {promoLinks && <PromosByCity data={promoLinks} />}
                 <About />
                 <Features />
-                <B2B />
+                <B2B firmCount={firmCount} />
                 <SocialProof />
                 <FAQ />
                 <Download />
