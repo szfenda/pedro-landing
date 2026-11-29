@@ -61,6 +61,35 @@ export function loadAnalytics(): void {
     document.head.appendChild(script)
 }
 
+/**
+ * Zdarzenie GA (T-098) — tylko gdy GA jest już załadowany po zgodzie. Nic nie ładuje, nie rzuca błędów.
+ * Bez danych osobowych: tylko nazwa i proste parametry (np. miejsce linku).
+ */
+export function trackEvent(name: string, params?: Record<string, string>): void {
+    try {
+        const w = window as unknown as GtagWindow
+        if (!loaded || typeof w.gtag !== 'function' || !hasAnalyticsConsent()) return
+        w.gtag('event', name, params || {})
+    } catch {
+        // pomiar nie może psuć strony
+    }
+}
+
+// Ten sam adres co `WEB_APP_URL` w lib/appLink.ts (bez importu — appLink ciągnie Firebase)
+const APP_URL = (process.env.NEXT_PUBLIC_WEB_APP_URL || 'https://app.pedro.app').replace(/\/+$/, '')
+
+/** Kliknięcie linku do aplikacji (app.pedro.app) → `open_app` (place = utm_campaign, medium = utm_medium). */
+export function trackAppLinkClick(event: MouseEvent): void {
+    try {
+        const a = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+        if (!a || !(a.href === APP_URL || a.href.startsWith(`${APP_URL}/`))) return
+        const q = new URL(a.href).searchParams
+        trackEvent('open_app', { place: q.get('utm_campaign') || '', medium: q.get('utm_medium') || '' })
+    } catch {
+        // ignorujemy
+    }
+}
+
 /** Wycofanie zgody: wyłącznik gtag + usunięcie ciasteczek _ga / _ga_*. */
 export function disableAnalytics(): void {
     if (typeof window === 'undefined') return

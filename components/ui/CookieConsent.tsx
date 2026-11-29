@@ -9,6 +9,7 @@ import {
   getValidConsent,
   hasAnalyticsConsent,
   loadAnalytics,
+  trackAppLinkClick,
 } from '@/lib/analytics'
 
 interface CookieConsentState {
@@ -20,6 +21,12 @@ interface CookieConsentState {
 export default function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false)
   const { t } = useTranslation()
+
+  // T-098: jeden nasłuch kliknięć na całej stronie → `open_app` (wysyła tylko po zgodzie, gdy GA jest załadowany)
+  useEffect(() => {
+    document.addEventListener('click', trackAppLinkClick, true)
+    return () => document.removeEventListener('click', trackAppLinkClick, true)
+  }, [])
 
   useEffect(() => {
     // Check if consent was already given

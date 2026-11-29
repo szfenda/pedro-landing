@@ -10,6 +10,7 @@ import { webAppLink, webAppLinkClick } from '@/lib/appLink'
 import BrutalAlert from '@/components/ui/BrutalAlert'
 import BrutalInput from '@/components/ui/BrutalInput'
 import { useTranslation } from '@/lib/i18n-context'
+import { trackEvent } from '@/lib/analytics'
 
 // T-096: „Zgłoś biznes do PEDRO” — tylko link obowiązkowy, wysyłka mailem przez /api/zglos/
 export default function ZglosForm() {
@@ -48,6 +49,7 @@ export default function ZglosForm() {
                 return
             }
             setSuccess(true)
+            trackEvent('zglos_submit') // T-098: bez danych z formularza
             reset()
             window.scrollTo({ top: 0, behavior: 'smooth' })
         } catch {
