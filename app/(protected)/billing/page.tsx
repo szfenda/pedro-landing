@@ -8,6 +8,7 @@ import { auth, db } from '@/lib/firebase'
 import { doc, getDoc, query, where, collection, getDocs } from 'firebase/firestore'
 import AuthNavigation from '@/components/layout/AuthNavigation'
 import BillingCard from '@/components/business/BillingCard'
+import EmailVerifyNotice from '@/components/business/EmailVerifyNotice'
 import BrutalAlert from '@/components/ui/BrutalAlert'
 import { mascots } from '@/lib/assets'
 import { useTranslation } from '@/lib/i18n-context'
@@ -183,6 +184,9 @@ function BillingContent() {
               />
             </div>
           )}
+
+          {/* T-099: ekran po dodaniu biznesu — „Wysłaliśmy link na …” */}
+          <EmailVerifyNotice partner={partner} />
 
           {/* Company Info */}
           <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-6 mb-8">

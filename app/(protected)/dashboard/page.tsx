@@ -8,6 +8,7 @@ import { auth, db } from '@/lib/firebase'
 import { doc, getDoc, query, where, collection, getDocs, onSnapshot } from 'firebase/firestore'
 import AuthNavigation from '@/components/layout/AuthNavigation'
 import DashboardCard from '@/components/business/DashboardCard'
+import EmailVerifyNotice from '@/components/business/EmailVerifyNotice'
 import BrutalButton from '@/components/ui/BrutalButton'
 import BrutalAlert from '@/components/ui/BrutalAlert'
 import { mascots } from '@/lib/assets'
@@ -184,6 +185,9 @@ export default function DashboardPage() {
               />
             </div>
           )}
+
+          {/* T-099: potwierdzenie e-maila (link) — bez tego firma nie dodaje ofert */}
+          <EmailVerifyNotice partner={partner} />
 
           {/* Company Header */}
           <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-6 mb-8">

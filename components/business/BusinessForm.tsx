@@ -11,6 +11,8 @@ import { useSystemConfig } from '@/hooks/useSystemConfig'
 import { businessFormSchema, type BusinessFormData } from '@/lib/validations'
 import { cn } from '@/lib/utils'
 import { betaRegistrationFields } from '@/lib/betaLimits'
+import { initialVerificationStatus, sendBusinessVerifyEmail } from '@/lib/businessVerify'
+import { VERIFY_SENT_AT_KEY } from './EmailVerifyNotice'
 import BrutalInput from '@/components/ui/BrutalInput'
 import BrutalButton from '@/components/ui/BrutalButton'
 import BrutalAlert from '@/components/ui/BrutalAlert'
@@ -123,6 +125,8 @@ export default function BusinessForm({
       }
       const beta = betaRegistrationFields(existingPartners)
       const now = new Date()
+      // T-099 (Z-16): biznes zweryfikowany = kliknięty link z maila (reguły też tego pilnują)
+      const emailVerified = !!user!.emailVerified
 
       await setDoc(doc(db, 'partners', partnerId), {
         id: partnerId,
@@ -145,7 +149,8 @@ export default function BusinessForm({
           stripeCustomerId: null,
         },
         // Pola wymagane przez reguły `validatePartnerCreate` (PEDRO_Bolt/firestore.rules) — jak w aplikacji
-        verificationStatus: beta.verificationStatus,
+        verificationStatus: initialVerificationStatus(emailVerified),
+        verificationMethod: 'email',
         isActive: beta.isActive,
         ...(beta.beta && beta.betaTrialEndsAt
           ? { beta: true, betaTrialEndsAt: beta.betaTrialEndsAt }
@@ -161,6 +166,15 @@ export default function BusinessForm({
         createdAt: now,
         updatedAt: now,
       })
+
+      // T-099: mail z linkiem (po polsku); błąd wysyłki nie blokuje — w panelu jest „Wyślij ponownie”
+      if (!emailVerified) {
+        try {
+          if (await sendBusinessVerifyEmail(user)) sessionStorage.setItem(VERIFY_SENT_AT_KEY, String(Date.now()))
+        } catch (sendError) {
+          console.warn('Send verification email failed:', sendError)
+        }
+      }
 
       // Call custom onSubmit if provided
       if (onSubmitProp) {
