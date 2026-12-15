@@ -15,12 +15,15 @@ interface LoginTabProps {
   onSuccess: () => void
   onSwitchToRegister: () => void
   onSwitchToReset: () => void
+  /** T-137: teksty dla firm (wejście z redirect=/register-business). */
+  businessMode?: boolean
 }
 
 export default function LoginTab({ 
   onSuccess, 
   onSwitchToRegister, 
-  onSwitchToReset 
+  onSwitchToReset,
+  businessMode = false,
 }: LoginTabProps) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -72,7 +75,7 @@ export default function LoginTab({
           {t('auth.login.title')}
         </h2>
         <p className="text-gray-600">
-          {t('auth.login.subtitle')}
+          {t(businessMode ? 'auth.business.loginSubtitle' : 'auth.login.subtitle')}
         </p>
       </div>
 

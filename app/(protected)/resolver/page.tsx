@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { doc, getDoc, query, where, collection, getDocs, setDoc } from 'firebase/firestore'
 import { db } from '@/lib/firebase'
 import { useTranslation } from '@/lib/i18n-context'
+import { safeRedirectPath } from '@/lib/safeRedirect'
 
 export default function ResolverPage() {
   const { t } = useTranslation()
@@ -26,8 +27,12 @@ export default function ResolverPage() {
     
     if (loading) return
 
+    // T-137: firma z linku rejestracji (?next=/register-business) → po sprawdzeniu konta od razu formularz firmy.
+    // `next` tylko z białej listy (lib/safeRedirect) — brak open redirect.
+    const next = safeRedirectPath(new URLSearchParams(window.location.search).get('next'))
+
     if (!user) {
-      router.push('/auth')
+      router.push(next ? `/auth/?redirect=${encodeURIComponent(next)}` : '/auth')
       return
     }
 
@@ -64,8 +69,8 @@ export default function ResolverPage() {
         const partnersSnapshot = await getDocs(partnersQuery)
 
         if (partnersSnapshot.empty) {
-          // No business - redirect to no-business view
-          router.push('/no-business')
+          // No business - redirect to the business form (business entry) or to the no-business view
+          router.push(next ?? '/no-business')
         } else {
           // Has business - redirect to dashboard
           router.push('/dashboard')

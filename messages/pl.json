@@ -198,7 +198,7 @@
   },
   "auth": {
     "joinTitle": "Dołącz do PEDRO",
-    "joinSubtitle": "Web służy do onboardingu i rozliczeń. Produkt jest w aplikacji mobilnej.",
+    "joinSubtitle": "Promocje znajdziesz w aplikacji PEDRO: app.pedro.app — działa w przeglądarce, bez instalacji.",
     "login": {
       "tab": "Zaloguj się",
       "title": "Logowanie",
@@ -225,7 +225,7 @@
       "emailPlaceholder": "np. ola@pedro.app",
       "passwordPlaceholder": "Co najmniej 8 znaków",
       "passwordHelper": "Użyj co najmniej 8 znaków",
-      "infoNotice": "Web służy do onboardingu i rozliczeń. Produkt jest w aplikacji mobilnej.",
+      "infoNotice": "Promocje przeglądasz w aplikacji PEDRO: app.pedro.app — działa w przeglądarce, bez instalacji.",
       "infoLabel": "Informacja:",
       "submit": "Utwórz konto",
       "hasAccount": "Masz już konto?",
@@ -233,6 +233,20 @@
       "termsNotice": "Rejestrując się, akceptujesz",
       "successTitle": "Konto utworzone!",
       "successMessage": "Witaj w PEDRO! Przekierowujemy Cię do panelu..."
+    },
+    "business": {
+      "joinTitle": "Załóż konto firmy w PEDRO",
+      "joinSubtitle": "W becie bezpłatnie, bez zobowiązań. Najpierw konto, potem dodasz dane firmy i pierwszą promocję.",
+      "registerTitle": "Konto firmy — krok 1 z 2",
+      "registerSubtitle": "Twoje dane i e-mail do logowania. W kroku 2 uzupełnisz dane firmy.",
+      "infoNotice": "Po założeniu konta przejdziesz do formularza firmy. Promocje i kupony dodasz potem w aplikacji PEDRO: app.pedro.app (działa w przeglądarce).",
+      "loginSubtitle": "Masz już konto? Zaloguj się — przeniesiemy Cię do formularza firmy.",
+      "successMessage": "Konto gotowe! Przenosimy Cię do formularza firmy...",
+      "introTitle": "PEDRO dla firm",
+      "introText": "Pokaż swoje promocje mieszkańcom Trójmiasta. W becie bezpłatnie, bez zobowiązań.",
+      "chip1": "Bezpłatnie w becie",
+      "chip2": "Bez zobowiązań",
+      "chip3": "Lokalni klienci"
     },
     "resetPassword": {
       "title": "Reset hasła",
@@ -427,9 +441,9 @@
     "subtitle": "Wypełnij formularz, aby zarejestrować swoją firmę w PEDRO. Zajmie to tylko kilka minut.",
     "howItWorks": "Jak to działa?",
     "step1": "Wypełnij formularz rejestracji biznesu",
-    "step2": "Wybierz pakiet płatności (Pay-per-Use)",
-    "step3": "Zarządzaj ofertami w aplikacji mobilnej",
-    "step4": "Płać tylko za wykorzystane kupony",
+    "step2": "Potwierdź e-mail firmy — klikniesz link, który wyślemy po zapisaniu",
+    "step3": "Dodawaj promocje i kupony w aplikacji PEDRO: app.pedro.app (działa w przeglądarce)",
+    "step4": "W becie bezpłatnie, bez zobowiązań",
     "support": "Masz pytania? Skontaktuj się z nami:"
   },
   "editBusiness": {
@@ -531,7 +545,7 @@
     "infoTitle": "ℹ️ Informacje",
     "info1": "Dane biznesu można edytować w dowolnym momencie",
     "info2": "Zmiany w danych mogą wymagać ponownej weryfikacji",
-    "info3": "Zarządzanie ofertami odbywa się w aplikacji mobilnej",
+    "info3": "Promocje i kupony dodajesz w aplikacji PEDRO: app.pedro.app (działa w przeglądarce)",
     "info4": "Rozliczenia i faktury dostępne w sekcji \"Billing\""
   },
   "dangerZone": {
@@ -571,7 +585,7 @@
     "loggedAs": "Zalogowano jako:",
     "userCard": {
       "title": "Korzystasz jako użytkownik",
-      "description": "Masz konto użytkownika PEDRO. Pełna funkcjonalność dostępna jest w aplikacji mobilnej.",
+      "description": "Masz konto użytkownika PEDRO. Promocje znajdziesz w aplikacji PEDRO: app.pedro.app — działa w przeglądarce.",
       "benefit1": "Znajdź lokalne promocje",
       "benefit2": "Skanuj kupony QR",
       "benefit3": "Oszczędzaj przy kasie",
@@ -579,15 +593,15 @@
     },
     "businessCard": {
       "title": "Dodaj swój biznes",
-      "description": "Chcesz dodać restaurację, sklep lub usługę? Zarejestruj swój biznes i włącz pakiet.",
+      "description": "Masz restaurację, sklep lub usługę? Dodaj dane firmy i pokaż swoje promocje. W becie bezpłatnie, bez zobowiązań.",
       "benefit1": "Dodaj swoją firmę",
       "benefit2": "Zarządzaj promocjami",
-      "benefit3": "Płać za efekt",
+      "benefit3": "W becie bezpłatnie, bez zobowiązań",
       "cta": "Dodaj biznes"
     },
     "platformInfo": {
       "title": "Informacja o platformie",
-      "description": "Panel webowy służy do onboardingu biznesów i rozliczeń. Główny produkt (znajdowanie promocji) dostępny jest w aplikacji mobilnej."
+      "description": "Na tej stronie zakładasz konto i dodajesz dane firmy. Promocje przeglądasz i dodajesz w aplikacji PEDRO: app.pedro.app (działa w przeglądarce)."
     }
   },
   "resolver": {

@@ -8,12 +8,21 @@ import LoginTab from './LoginTab'
 import RegisterTab from './RegisterTab'
 import ResetPasswordTab from './ResetPasswordTab'
 import { useTranslation } from '@/lib/i18n-context'
+import type { SafeRedirect } from '@/lib/safeRedirect'
 
 interface AuthCardProps {
   defaultTab?: 'login' | 'register' | 'reset'
+  /** T-137: cel po zalogowaniu — już sprawdzony białą listą (lib/safeRedirect). */
+  redirectTo?: SafeRedirect | null
+  /** T-137: wejście firmy (redirect=/register-business) → teksty dla firm. */
+  businessMode?: boolean
 }
 
-export default function AuthCard({ defaultTab = 'login' }: AuthCardProps) {
+export default function AuthCard({
+  defaultTab = 'login',
+  redirectTo = null,
+  businessMode = false,
+}: AuthCardProps) {
   const [currentView, setCurrentView] = useState<'tabs' | 'reset'>(
     defaultTab === 'reset' ? 'reset' : 'tabs'
   )
@@ -24,8 +33,9 @@ export default function AuthCard({ defaultTab = 'login' }: AuthCardProps) {
   const { t } = useTranslation()
 
   const handleAuthSuccess = () => {
-    // Redirect to resolver to determine next step
-    router.push('/resolver')
+    // Resolver sprawdza konto (users/partners) i wybiera następny krok.
+    // T-137: firma bez biznesu → formularz firmy (resolver ponownie sprawdza białą listę).
+    router.push(redirectTo ? `/resolver/?next=${encodeURIComponent(redirectTo)}` : '/resolver')
   }
 
   const handleSwitchToReset = () => {
@@ -64,6 +74,7 @@ export default function AuthCard({ defaultTab = 'login' }: AuthCardProps) {
           onSuccess={handleAuthSuccess}
           onSwitchToRegister={handleSwitchToRegister}
           onSwitchToReset={handleSwitchToReset}
+          businessMode={businessMode}
         />
       ),
     },
@@ -74,6 +85,7 @@ export default function AuthCard({ defaultTab = 'login' }: AuthCardProps) {
         <RegisterTab
           onSuccess={handleAuthSuccess}
           onSwitchToLogin={handleSwitchToLogin}
+          businessMode={businessMode}
         />
       ),
     },
@@ -83,16 +95,16 @@ export default function AuthCard({ defaultTab = 'login' }: AuthCardProps) {
     <BrutalCard size="lg" className="w-full max-w-2xl mx-auto">
       <div className="mb-6 text-center">
         <h1 className="font-headline text-3xl font-bold text-pedro-dark mb-2">
-          {t('auth.joinTitle')}
+          {t(businessMode ? 'auth.business.joinTitle' : 'auth.joinTitle')}
         </h1>
         <p className="text-gray-600">
-          {t('auth.joinSubtitle')}
+          {t(businessMode ? 'auth.business.joinSubtitle' : 'auth.joinSubtitle')}
         </p>
       </div>
 
       <BrutalTabs
         tabs={tabs}
-        defaultTab={activeTab}
+        activeTab={activeTab}
         onTabChange={setActiveTab}
       />
     </BrutalCard>

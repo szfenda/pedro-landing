@@ -16,11 +16,14 @@ import { useTranslation } from '@/lib/i18n-context'
 interface RegisterTabProps {
   onSuccess: () => void
   onSwitchToLogin: () => void
+  /** T-137: teksty dla firm (wejście z redirect=/register-business). */
+  businessMode?: boolean
 }
 
 export default function RegisterTab({ 
   onSuccess, 
-  onSwitchToLogin 
+  onSwitchToLogin,
+  businessMode = false,
 }: RegisterTabProps) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -106,7 +109,7 @@ export default function RegisterTab({
           {t('auth.register.successTitle')}
         </h2>
         <p className="text-gray-600 mb-6">
-          {t('auth.register.successMessage')}
+          {t(businessMode ? 'auth.business.successMessage' : 'auth.register.successMessage')}
         </p>
         <div className="w-8 h-8 border-4 border-pedro-purple border-t-transparent rounded-full animate-spin mx-auto"></div>
       </div>
@@ -117,10 +120,10 @@ export default function RegisterTab({
     <div className="space-y-6">
       <div className="text-center">
         <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-2">
-          {t('auth.register.title')}
+          {t(businessMode ? 'auth.business.registerTitle' : 'auth.register.title')}
         </h2>
         <p className="text-gray-600">
-          {t('auth.register.subtitle')}
+          {t(businessMode ? 'auth.business.registerSubtitle' : 'auth.register.subtitle')}
         </p>
       </div>
 
@@ -172,7 +175,7 @@ export default function RegisterTab({
 
         <div className="bg-pedro-light p-4 rounded-card border-2 border-pedro-purple/20">
           <p className="text-sm text-gray-700">
-            <strong>{t('auth.register.infoLabel')}</strong> {t('auth.register.infoNotice')}
+            <strong>{t('auth.register.infoLabel')}</strong> {t(businessMode ? 'auth.business.infoNotice' : 'auth.register.infoNotice')}
           </p>
         </div>
 

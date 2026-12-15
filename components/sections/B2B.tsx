@@ -22,8 +22,8 @@ export default function B2B({ firmCount }: { firmCount: number | null }) {
         setIsNavigating(true)
         
         if (user) {
-            // User is logged in - redirect to resolver to determine next step
-            router.push('/resolver')
+            // User is logged in - resolver decides: no business → business form (T-137), business → dashboard
+            router.push('/resolver/?next=/register-business')
         } else {
             // User is not logged in - redirect to auth with redirect parameter
             router.push('/auth?redirect=/register-business')

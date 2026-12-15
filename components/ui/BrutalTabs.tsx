@@ -12,6 +12,8 @@ interface Tab {
 interface BrutalTabsProps {
   tabs: Tab[]
   defaultTab?: string
+  /** Sterowanie z zewnątrz (np. link „Załóż konto →” w karcie logowania). */
+  activeTab?: string
   onTabChange?: (tabId: string) => void
   className?: string
 }
@@ -19,13 +21,15 @@ interface BrutalTabsProps {
 export default function BrutalTabs({ 
   tabs, 
   defaultTab, 
+  activeTab: controlledTab,
   onTabChange, 
   className 
 }: BrutalTabsProps) {
-  const [activeTab, setActiveTab] = useState(defaultTab || tabs[0]?.id)
+  const [internalTab, setInternalTab] = useState(defaultTab || tabs[0]?.id)
+  const activeTab = controlledTab ?? internalTab
 
   const handleTabChange = (tabId: string) => {
-    setActiveTab(tabId)
+    setInternalTab(tabId)
     onTabChange?.(tabId)
   }
 

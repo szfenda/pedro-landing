@@ -198,7 +198,7 @@
   },
   "auth": {
     "joinTitle": "Join PEDRO",
-    "joinSubtitle": "Web is for onboarding and billing. The product is in the mobile app.",
+    "joinSubtitle": "Find deals in the PEDRO app: app.pedro.app — it runs in your browser, no install needed.",
     "login": {
       "tab": "Log in",
       "title": "Login",
@@ -225,7 +225,7 @@
       "emailPlaceholder": "e.g. ola@pedro.app",
       "passwordPlaceholder": "At least 8 characters",
       "passwordHelper": "Use at least 8 characters",
-      "infoNotice": "Web is for onboarding and billing. The product is in the mobile app.",
+      "infoNotice": "Browse deals in the PEDRO app: app.pedro.app — it runs in your browser, no install needed.",
       "infoLabel": "Info:",
       "submit": "Create account",
       "hasAccount": "Already have an account?",
@@ -233,6 +233,20 @@
       "termsNotice": "By registering, you accept the",
       "successTitle": "Account created!",
       "successMessage": "Welcome to PEDRO! Redirecting you to the panel..."
+    },
+    "business": {
+      "joinTitle": "Create a business account in PEDRO",
+      "joinSubtitle": "Free during the beta, no commitment. First the account, then your business details and first promotion.",
+      "registerTitle": "Business account — step 1 of 2",
+      "registerSubtitle": "Your name and login e-mail. In step 2 you will add your business details.",
+      "infoNotice": "After creating the account you will go to the business form. You add promotions and coupons later in the PEDRO app: app.pedro.app (runs in your browser).",
+      "loginSubtitle": "Already have an account? Log in — we will take you to the business form.",
+      "successMessage": "Account ready! Taking you to the business form...",
+      "introTitle": "PEDRO for business",
+      "introText": "Show your promotions to people in the Tricity. Free during the beta, no commitment.",
+      "chip1": "Free in beta",
+      "chip2": "No commitment",
+      "chip3": "Local customers"
     },
     "resetPassword": {
       "title": "Reset password",
@@ -427,9 +441,9 @@
     "subtitle": "Fill out the form to register your company on PEDRO. It'll only take a few minutes.",
     "howItWorks": "How does it work?",
     "step1": "Fill out the business registration form",
-    "step2": "Choose a payment plan (Pay-per-Use)",
-    "step3": "Manage offers in the mobile app",
-    "step4": "Pay only for redeemed coupons",
+    "step2": "Confirm your business e-mail — click the link we send after saving",
+    "step3": "Add promotions and coupons in the PEDRO app: app.pedro.app (runs in your browser)",
+    "step4": "Free during the beta, no commitment",
     "support": "Have questions? Contact us:"
   },
   "editBusiness": {
@@ -531,7 +545,7 @@
     "infoTitle": "ℹ️ Information",
     "info1": "Business data can be edited at any time",
     "info2": "Data changes may require re-verification",
-    "info3": "Offer management is done in the mobile app",
+    "info3": "You add promotions and coupons in the PEDRO app: app.pedro.app (runs in your browser)",
     "info4": "Billing and invoices available in the \"Billing\" section"
   },
   "dangerZone": {
@@ -571,7 +585,7 @@
     "loggedAs": "Logged in as:",
     "userCard": {
       "title": "Using as a user",
-      "description": "You have a PEDRO user account. Full functionality is available in the mobile app.",
+      "description": "You have a PEDRO user account. Find deals in the PEDRO app: app.pedro.app — it runs in your browser.",
       "benefit1": "Find local deals",
       "benefit2": "Scan QR coupons",
       "benefit3": "Save at checkout",
@@ -579,15 +593,15 @@
     },
     "businessCard": {
       "title": "Add your business",
-      "description": "Want to add a restaurant, shop, or service? Register your business and activate a plan.",
+      "description": "Own a restaurant, shop or service? Add your business details and show your promotions. Free during the beta, no commitment.",
       "benefit1": "Add your company",
       "benefit2": "Manage promotions",
-      "benefit3": "Pay for results",
+      "benefit3": "Free during the beta, no commitment",
       "cta": "Add business"
     },
     "platformInfo": {
       "title": "Platform information",
-      "description": "The web panel is for business onboarding and billing. The main product (finding deals) is available in the mobile app."
+      "description": "Here you create your account and add your business details. You browse and add promotions in the PEDRO app: app.pedro.app (runs in your browser)."
     }
   },
   "resolver": {
