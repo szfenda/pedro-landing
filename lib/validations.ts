@@ -18,6 +18,8 @@ export const resetPasswordSchema = z.object({
 })
 
 // Business validation schemas
+const WEBSITE_ERROR = 'Podaj adres strony, np. twojafirma.pl, albo zostaw to pole puste'
+
 export const businessFormSchema = z.object({
   companyName: z.string().min(2, 'Nazwa firmy musi mieć co najmniej 2 znaki'),
   nip: z.string().regex(/^\d{10}$/, 'NIP musi składać się z 10 cyfr'),
@@ -32,7 +34,12 @@ export const businessFormSchema = z.object({
   email: z.string().email('Nieprawidłowy format email'),
   phone: z.string().regex(/^\+?[0-9\s\-\(\)]{9,15}$/, 'Nieprawidłowy format telefonu'),
   contactPersonName: z.string().min(2, 'Imię i nazwisko musi mieć co najmniej 2 znaki'),
-  website: z.string().url('Nieprawidłowy format URL').optional().or(z.literal('')),
+  // T-145 (Z-136): adres można wpisać bez `https://` — dopisujemy go przy zapisie; puste zostaje puste
+  website: z.string()
+    .trim()
+    .refine((value) => value === '' || isWebsiteAddress(value), WEBSITE_ERROR)
+    .transform(normalizeBusinessLink)
+    .optional(),
   description: z.string().min(10, 'Opis musi mieć co najmniej 10 znaków'),
 })
 
@@ -76,6 +83,11 @@ export function isBusinessLink(raw: string): boolean {
   } catch {
     return false
   }
+}
+
+/** Adres strony firmy: jak `isBusinessLink`, ale bez adresów e-mail (`jan@firma.pl` to dla `URL` login + domena). */
+function isWebsiteAddress(raw: string): boolean {
+  return isBusinessLink(raw) && !new URL(normalizeBusinessLink(raw)).username
 }
 
 export const ZGLOS_NOTE_MAX = 500

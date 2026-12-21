@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type FieldErrors } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
 import { collection, doc, getCountFromServer, setDoc } from 'firebase/firestore'
@@ -191,6 +191,14 @@ export default function BusinessForm({
     }
   }
 
+  // T-145: błąd w zwiniętej sekcji byłby niewidoczny — otwórz pierwszą sekcję z błędem
+  const onInvalid = (formErrors: FieldErrors<BusinessFormData>) => {
+    const section = [1, 2, 3, 4].find((s) =>
+      getSectionFields(s).some((field) => field.split('.')[0] in formErrors)
+    )
+    if (section) setActiveSection(section)
+  }
+
   const handleSectionClick = async (section: number) => {
     // Validate current section before moving
     const fieldsToValidate = getSectionFields(activeSection)
@@ -208,7 +216,7 @@ export default function BusinessForm({
       case 2:
         return ['address.line1', 'address.city', 'address.postalCode', 'address.country']
       case 3:
-        return ['email', 'phone', 'contactPersonName']
+        return ['email', 'phone', 'contactPersonName', 'website']
       case 4:
         return ['description']
       default:
@@ -258,7 +266,7 @@ export default function BusinessForm({
         />
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-6">
         {/* Section 1: Dane firmy */}
         <BusinessFormSection
           title={t('business.form.section1.title')}
@@ -443,7 +451,11 @@ export default function BusinessForm({
 
           <BrutalInput
             label={t('business.form.section3.website')}
-            type="url"
+            type="text"
+            inputMode="url"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             placeholder={t('business.form.section3.websitePlaceholder')}
             error={errors.website?.message}
             {...register('website')}
