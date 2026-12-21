@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useForm, type FieldErrors } from 'react-hook-form'
+import { useForm, type FieldErrors, type FieldPath } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
 import { collection, doc, getCountFromServer, setDoc } from 'firebase/firestore'
@@ -49,15 +49,25 @@ export default function BusinessForm({
     formState: { errors },
     watch,
     trigger,
+    getFieldState,
   } = useForm<BusinessFormData>({
     resolver: zodResolver(businessFormSchema),
     defaultValues: initialData || {
-      businessType: 'restaurant',
+      businessType: '',
       address: {
         country: 'Polska',
       },
     },
   })
+
+  // T-146: komunikat znika od razu po poprawieniu pola, także gdy pokazał się po kliknięciu kroku
+  // (react-hook-form sam sprawdza pola przy pisaniu dopiero po próbie wysłania formularza)
+  const field = (name: FieldPath<BusinessFormData>) =>
+    register(name, {
+      onChange: () => {
+        if (getFieldState(name).error) void trigger(name)
+      },
+    })
 
   // Watch all fields to determine section validity
   const watchedFields = watch()
@@ -266,7 +276,8 @@ export default function BusinessForm({
         />
       )}
 
-      <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-6">
+      {/* noValidate: nasze komunikaty po polsku przy polach zamiast dymków przeglądarki */}
+      <form noValidate onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-6">
         {/* Section 1: Dane firmy */}
         <BusinessFormSection
           title={t('business.form.section1.title')}
@@ -281,7 +292,7 @@ export default function BusinessForm({
             placeholder={t('business.form.section1.companyNamePlaceholder')}
             error={errors.companyName?.message}
             required
-            {...register('companyName')}
+            {...field('companyName')}
           />
 
           <BrutalInput
@@ -291,7 +302,7 @@ export default function BusinessForm({
             helper={t('business.form.section1.nipHelper')}
             error={errors.nip?.message}
             required
-            {...register('nip')}
+            {...field('nip')}
           />
 
           <div className="space-y-2">
@@ -300,7 +311,7 @@ export default function BusinessForm({
               <span className="text-pedro-pink ml-1">*</span>
             </label>
             <select
-              {...register('businessType')}
+              {...field('businessType')}
               className={cn(
                 'w-full brutal-border rounded-button px-4 py-3',
                 'bg-white text-pedro-dark',
@@ -347,7 +358,7 @@ export default function BusinessForm({
             placeholder={t('business.form.section2.streetPlaceholder')}
             error={errors.address?.line1?.message}
             required
-            {...register('address.line1')}
+            {...field('address.line1')}
           />
 
           <BrutalInput
@@ -355,7 +366,7 @@ export default function BusinessForm({
             type="text"
             placeholder={t('business.form.section2.line2Placeholder')}
             error={errors.address?.line2?.message}
-            {...register('address.line2')}
+            {...field('address.line2')}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -365,7 +376,7 @@ export default function BusinessForm({
                 <span className="text-pedro-pink ml-1">*</span>
               </label>
               <select
-                {...register('address.city')}
+                {...field('address.city')}
                 className={cn(
                   'w-full brutal-border rounded-button px-4 py-3',
                   'bg-white text-pedro-dark',
@@ -399,7 +410,7 @@ export default function BusinessForm({
               helper={t('business.form.section2.postalCodeHelper')}
               error={errors.address?.postalCode?.message}
               required
-              {...register('address.postalCode')}
+              {...field('address.postalCode')}
             />
           </div>
 
@@ -409,7 +420,7 @@ export default function BusinessForm({
             placeholder={t('business.form.section2.countryPlaceholder')}
             error={errors.address?.country?.message}
             required
-            {...register('address.country')}
+            {...field('address.country')}
           />
         </BusinessFormSection>
 
@@ -427,7 +438,7 @@ export default function BusinessForm({
             placeholder={t('business.form.section3.emailPlaceholder')}
             error={errors.email?.message}
             required
-            {...register('email')}
+            {...field('email')}
           />
 
           <BrutalInput
@@ -437,7 +448,7 @@ export default function BusinessForm({
             helper={t('business.form.section3.phoneHelper')}
             error={errors.phone?.message}
             required
-            {...register('phone')}
+            {...field('phone')}
           />
 
           <BrutalInput
@@ -446,7 +457,7 @@ export default function BusinessForm({
             placeholder={t('business.form.section3.contactPersonPlaceholder')}
             error={errors.contactPersonName?.message}
             required
-            {...register('contactPersonName')}
+            {...field('contactPersonName')}
           />
 
           <BrutalInput
@@ -458,7 +469,7 @@ export default function BusinessForm({
             spellCheck={false}
             placeholder={t('business.form.section3.websitePlaceholder')}
             error={errors.website?.message}
-            {...register('website')}
+            {...field('website')}
           />
         </BusinessFormSection>
 
@@ -476,7 +487,7 @@ export default function BusinessForm({
               <span className="text-pedro-pink ml-1">*</span>
             </label>
             <textarea
-              {...register('description')}
+              {...field('description')}
               rows={6}
               placeholder={t('business.form.section4.descriptionPlaceholder')}
               className={cn(

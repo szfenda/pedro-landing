@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test:business-form": "node --experimental-strip-types --test scripts/test-business-form.mjs",
     "test:website": "node --experimental-strip-types --test scripts/test-business-website.mjs",
     "vercel:deploy": "vercel --prod",
     "vercel:preview": "vercel"

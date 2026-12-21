@@ -20,19 +20,35 @@ export const resetPasswordSchema = z.object({
 // Business validation schemas
 const WEBSITE_ERROR = 'Podaj adres strony, np. twojafirma.pl, albo zostaw to pole puste'
 
+// T-146 (Z-137): NIP i kod pocztowy można wpisać różnie — do bazy trafia jedna postać
+/** `123-456-78-90`, `123 456 78 90`, `PL1234567890` → `1234567890`. */
+function normalizeNip(raw: string): string {
+  return raw.trim().replace(/^PL/i, '').replace(/[\s\-–]/g, '')
+}
+
+/** `80001`, `80 001`, `80 - 001` → `80-001`; coś innego zostaje bez zmian i odpada na sprawdzeniu. */
+function normalizePostalCode(raw: string): string {
+  return raw.trim().replace(/^(\d{2})[\s\-–]*(\d{3})$/, '$1-$2')
+}
+
+/** Cyfry, spacje, myślniki i nawiasy, np. `+48 (58) 123-45-67`; najwyżej 15 cyfr (najdłuższy numer na świecie). */
+function isPhoneNumber(value: string): boolean {
+  return /^\+?[0-9\s\-()]{9,25}$/.test(value) && value.replace(/\D/g, '').length <= 15
+}
+
 export const businessFormSchema = z.object({
   companyName: z.string().min(2, 'Nazwa firmy musi mieć co najmniej 2 znaki'),
-  nip: z.string().regex(/^\d{10}$/, 'NIP musi składać się z 10 cyfr'),
+  nip: z.string().transform(normalizeNip).refine((value) => /^\d{10}$/.test(value), 'NIP musi składać się z 10 cyfr'),
   businessType: z.string().min(1, 'Wybierz typ biznesu'), // Changed to string to support dynamic types
   address: z.object({
     line1: z.string().min(5, 'Adres musi mieć co najmniej 5 znaków'),
     line2: z.string().optional(),
     city: z.string().min(2, 'Miasto musi mieć co najmniej 2 znaki'),
-    postalCode: z.string().regex(/^\d{2}-\d{3}$/, 'Kod pocztowy musi być w formacie XX-XXX'),
-    country: z.string().default('Polska'),
+    postalCode: z.string().transform(normalizePostalCode).refine((value) => /^\d{2}-\d{3}$/.test(value), 'Kod pocztowy musi być w formacie XX-XXX'),
+    country: z.string().trim().min(2, 'Podaj kraj').default('Polska'),
   }),
   email: z.string().email('Nieprawidłowy format email'),
-  phone: z.string().regex(/^\+?[0-9\s\-\(\)]{9,15}$/, 'Nieprawidłowy format telefonu'),
+  phone: z.string().trim().refine(isPhoneNumber, 'Nieprawidłowy format telefonu'),
   contactPersonName: z.string().min(2, 'Imię i nazwisko musi mieć co najmniej 2 znaki'),
   // T-145 (Z-136): adres można wpisać bez `https://` — dopisujemy go przy zapisie; puste zostaje puste
   website: z.string()

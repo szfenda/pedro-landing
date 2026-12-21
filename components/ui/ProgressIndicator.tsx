@@ -27,6 +27,7 @@ export default function ProgressIndicator({
             <div key={stepNumber} className="flex items-center flex-1">
               {/* Step Circle */}
               <button
+                type="button"
                 onClick={() => isClickable && onStepClick(stepNumber)}
                 disabled={!isClickable}
                 className={cn(
@@ -84,6 +85,7 @@ export default function ProgressIndicator({
             <div key={stepNumber} className="flex items-center">
               {/* Step Circle */}
               <button
+                type="button"
                 onClick={() => isClickable && onStepClick(stepNumber)}
                 disabled={!isClickable}
                 className={cn(

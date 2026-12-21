@@ -290,7 +290,7 @@
         "companyNamePlaceholder": "e.g. Pizzeria Da Vinci",
         "nip": "Tax ID (NIP)",
         "nipPlaceholder": "1234567890",
-        "nipHelper": "10 digits without dashes",
+        "nipHelper": "10 digits",
         "businessType": "Business type",
         "businessTypeLoading": "Loading...",
         "businessTypePlaceholder": "Select business type"
@@ -322,7 +322,7 @@
         "contactPerson": "Contact person",
         "contactPersonPlaceholder": "Jan Kowalski",
         "website": "Website (optional)",
-        "websitePlaceholder": "https://yourbusiness.com"
+        "websitePlaceholder": "yourbusiness.com"
       },
       "section4": {
         "title": "4. Description",
