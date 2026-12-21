@@ -28,6 +28,11 @@ interface BusinessFormProps {
   initialData?: Partial<BusinessFormData>
 }
 
+// T-149: przy edycji zapisana wartość jest na liście od razu (listy ładują się później niż dane firmy)
+// i nie znika, nawet gdy nie ma jej w konfiguracji (np. stary typ „Usługi”)
+const withSaved = (options: string[], saved?: string): string[] =>
+  saved && !options.includes(saved) ? [saved, ...options] : options
+
 export default function BusinessForm({ 
   mode = 'create',
   partnerId,
@@ -325,8 +330,8 @@ export default function BusinessForm({
               <option value="">
                 {configLoading ? t('business.form.section1.businessTypeLoading') : t('business.form.section1.businessTypePlaceholder')}
               </option>
-              {getBusinessTypes().map((type, index) => (
-                <option key={index} value={type}>
+              {withSaved(getBusinessTypes(), initialData?.businessType).map((type) => (
+                <option key={type} value={type}>
                   {type}
                 </option>
               ))}
@@ -390,8 +395,8 @@ export default function BusinessForm({
                 <option value="">
                   {configLoading ? t('business.form.section2.cityLoading') : t('business.form.section2.cityPlaceholder')}
                 </option>
-                {getCityNames().map((city, index) => (
-                  <option key={index} value={city}>
+                {withSaved(getCityNames(), initialData?.address?.city).map((city) => (
+                  <option key={city} value={city}>
                     {city}
                   </option>
                 ))}

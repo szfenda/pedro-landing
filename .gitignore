@@ -58,3 +58,6 @@ functions/.next/
 migration-backup/
 # Vercel deployment
 .vercel
+
+# kopie dokumentów z bazy (scripts/add-region-cities.js)
+/backups/
