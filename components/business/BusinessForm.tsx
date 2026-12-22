@@ -18,6 +18,7 @@ import BrutalButton from '@/components/ui/BrutalButton'
 import BrutalAlert from '@/components/ui/BrutalAlert'
 import ProgressIndicator from '@/components/ui/ProgressIndicator'
 import BusinessFormSection from './BusinessFormSection'
+import { hasDigit, houseNumberFromLine2 } from '@/lib/geocode'
 import { useTranslation } from '@/lib/i18n-context'
 
 interface BusinessFormProps {
@@ -370,6 +371,14 @@ export default function BusinessForm({
             type="text"
             placeholder={t('business.form.section2.streetPlaceholder')}
             error={errors.address?.line1?.message}
+            // T-151: łagodna podpowiedź (nie blokuje zapisu) — bez numeru oferta stoi na środku ulicy
+            helper={
+              watchedFields.address?.line1?.trim() &&
+              !hasDigit(watchedFields.address.line1) &&
+              !houseNumberFromLine2(watchedFields.address.line2)
+                ? t('business.form.section2.streetNoNumberHint')
+                : undefined
+            }
             required
             {...field('address.line1')}
           />

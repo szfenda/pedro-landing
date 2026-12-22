@@ -300,6 +300,7 @@
         "description": "Lokalizacja Twojego biznesu",
         "street": "Ulica i numer",
         "streetPlaceholder": "np. ul. Długa 123",
+        "streetNoNumberHint": "Podaj numer budynku, żeby Twoja oferta pokazała się na mapie dokładnie pod Twoim adresem.",
         "line2": "Dodatkowe informacje (opcjonalnie)",
         "line2Placeholder": "np. lokal 4, piętro 2",
         "city": "Miasto",

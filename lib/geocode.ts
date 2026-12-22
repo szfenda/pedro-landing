@@ -4,7 +4,7 @@
  * w User-Agent, tylko adres firmy (bez danych osobowych). Bez aliasów `@/` — używa go też skrypt w scripts/.
  */
 export interface Point { latitude: number; longitude: number }
-export interface PartnerAddressInput { line1: string; city: string; postalCode?: string }
+export interface PartnerAddressInput { line1: string; line2?: string; city: string; postalCode?: string }
 
 export const NOMINATIM_USER_AGENT = 'PEDRO/1.0 (+https://www.pedro.app; kontakt@pedro.app)'
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search'
@@ -29,6 +29,26 @@ const norm = (s: string | undefined) => (s || '').trim().toLowerCase().replace(/
 export const streetForSearch = (line1: string) =>
   line1.trim().replace(/^(ul|al|pl|os)\.?\s+/i, '').replace(/\s*,?\s*(lok(al)?|m)\.?\s*\d+\w*$/i, '')
 
+/**
+ * Numer domu wpisany w „Dodatkowe informacje” (line2): „4”, „4A”, „4/2”, „nr 4”, „4, lokal 2” → „4” / „4A”.
+ * Wszystko inne (np. „lokal 4, piętro 2”, „2 piętro”) → null.
+ */
+export function houseNumberFromLine2(line2: string | undefined): string | null {
+  const m = (line2 || '').trim().match(/^(?:nr\.?\s*)?(\d+[a-z]?)(?:\s*\/\s*\d+[a-z]?)?(?:\s*,.*)?$/i)
+  return m ? m[1].toUpperCase() : null
+}
+
+/** Czy w „Ulica i numer” jest jakikolwiek numer. */
+export const hasDigit = (s: string | undefined) => /\d/.test(s || '')
+
+/** Ulica z numerem do szukania: line1, a gdy w line1 nie ma cyfry — line1 + numer domu z line2 (jeśli jest). */
+export function addressLineForSearch(address: Pick<PartnerAddressInput, 'line1' | 'line2'>): string {
+  const line1 = (address.line1 || '').trim()
+  if (hasDigit(line1)) return line1
+  const nr = houseNumberFromLine2(address.line2)
+  return nr && line1 ? `${line1} ${nr}` : line1
+}
+
 /** Pierwszy wynik, któremu można zaufać: w regionie, co najmniej ulica i ta sama miejscowość. */
 export function pickPoint(hits: NominatimHit[], city: string): Point | null {
   return pickHit(hits, city)?.point ?? null
@@ -52,7 +72,7 @@ export function pickHit(hits: NominatimHit[], city: string): { point: Point; exa
 
 /** Czy adres zmienił się na tyle, że trzeba szukać punktu od nowa. */
 export const addressChanged = (a: PartnerAddressInput | undefined, b: PartnerAddressInput | undefined) =>
-  norm(a?.line1) !== norm(b?.line1) || norm(a?.city) !== norm(b?.city) || norm(a?.postalCode) !== norm(b?.postalCode)
+  norm(a && addressLineForSearch(a)) !== norm(b && addressLineForSearch(b)) || norm(a?.city) !== norm(b?.city) || norm(a?.postalCode) !== norm(b?.postalCode)
 
 let lastCall = 0
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -86,7 +106,7 @@ export async function geocodeAddressDetailed(
   fetchImpl: typeof fetch = fetch,
   options: GeocodeOptions = {}
 ): Promise<{ point: Point; exact: boolean } | null> {
-  const street = streetForSearch(address.line1 || '')
+  const street = streetForSearch(addressLineForSearch(address))
   const city = (address.city || '').trim()
   if (!street || !city) return null
   const end = Date.now() + (options.deadlineMs ?? Number.POSITIVE_INFINITY)

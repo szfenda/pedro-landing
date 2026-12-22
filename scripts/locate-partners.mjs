@@ -13,7 +13,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
-import { addressChanged, geocodeAddressDetailed } from '../lib/geocode.ts'
+import { addressChanged, addressLineForSearch, geocodeAddressDetailed } from '../lib/geocode.ts'
 
 const require = createRequire(import.meta.url)
 const PROJECT_ID = 'pedro-bolt-app'
@@ -49,11 +49,15 @@ for (const p of partners) {
   const hit = await geocodeAddressDetailed(a)
   const point = hit?.point
   const name = p.data().companyName
-  if (!point) { notFound.push(`${name} — ${a.line1}, ${a.postalCode || ''} ${a.city}`); continue }
-  const own = offers.filter((o) => o.data().partnerId === p.id && !addressChanged(o.data().address, { ...a, postalCode: o.data().address?.postalCode }))
+  if (!point) { notFound.push(`${name} — ${addressLineForSearch(a)}, ${a.postalCode || ''} ${a.city}`); continue }
+  // Oferta bez line2 dziedziczy line2 firmy (numer domu bywa tylko w „Dodatkowych informacjach” firmy)
+  const own = offers.filter((o) => {
+    const oa = o.data().address
+    return o.data().partnerId === p.id && oa && !addressChanged({ ...oa, line2: oa.line2 ?? a.line2 }, { ...a, postalCode: oa.postalCode })
+  })
   plan.push({ partner: p, name, address: a, point, exact: hit.exact, offers: own })
   const moved = own[0] ? `${km(point, own[0].data()).toFixed(1)} km od obecnego punktu ofert` : 'bez ofert'
-  console.log(`${hit.exact ? '+' : '~'} ${name} — ${a.line1}, ${a.city} → ${point.latitude}, ${point.longitude} (${hit.exact ? 'budynek' : 'tylko ulica'}; ${moved}; ofert: ${own.length})`)
+  console.log(`${hit.exact ? '+' : '~'} ${name} — ${addressLineForSearch(a)}, ${a.city} → ${point.latitude}, ${point.longitude} (${hit.exact ? 'budynek' : 'tylko ulica'}; ${moved}; ofert: ${own.length})`)
 }
 console.log(`\nFirmy: ${partners.length} · punkt znaleziony: ${plan.length} · nie znaleziony: ${notFound.length} · już z punktem: ${skipped}`)
 console.log(`Dokładnie (budynek): ${plan.filter((x) => x.exact).length} · tylko ulica (~, sprawdź na mapie): ${plan.filter((x) => !x.exact).length}`)

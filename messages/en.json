@@ -300,6 +300,7 @@
         "description": "Your business location",
         "street": "Street and number",
         "streetPlaceholder": "e.g. ul. Długa 123",
+        "streetNoNumberHint": "Add the building number so your offer shows on the map exactly at your address.",
         "line2": "Additional info (optional)",
         "line2Placeholder": "e.g. unit 4, floor 2",
         "city": "City",
