@@ -57,35 +57,64 @@ export const addressChanged = (a: PartnerAddressInput | undefined, b: PartnerAdd
 let lastCall = 0
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
+/** Opcje szukania: `deadlineMs` — łączny limit czasu (z przerwą 1,1 s i obiema próbami), po nim `null`. */
+export interface GeocodeOptions { deadlineMs?: number }
+
+/** Limit w /api/business/update/: Vercel ucina funkcje API po 10 s (vercel.json), zapis firmy musi zdążyć. */
+export const UPDATE_GEOCODE_DEADLINE_MS = 4000
+
 /** Punkt dla adresu firmy albo `null` (nie znaleziono, błąd, przekroczony czas) — nigdy nie rzuca. */
-export async function geocodeAddress(address: PartnerAddressInput, fetchImpl: typeof fetch = fetch): Promise<Point | null> {
-  return (await geocodeAddressDetailed(address, fetchImpl))?.point ?? null
+export async function geocodeAddress(
+  address: PartnerAddressInput,
+  fetchImpl: typeof fetch = fetch,
+  options: GeocodeOptions = {}
+): Promise<Point | null> {
+  return (await geocodeAddressDetailed(address, fetchImpl, options))?.point ?? null
+}
+
+const TIMED_OUT = Symbol('timeout')
+/** Wynik obietnicy albo `TIMED_OUT` po `ms` — także gdy fetch nie reaguje na sygnał przerwania. */
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | typeof TIMED_OUT> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const t = new Promise<typeof TIMED_OUT>((r) => { timer = setTimeout(() => r(TIMED_OUT), ms) })
+  return Promise.race([p, t]).finally(() => clearTimeout(timer))
 }
 
 /** Jak `geocodeAddress`, z informacją, czy punkt jest budynkiem (`exact`), czy tylko ulicą. */
 export async function geocodeAddressDetailed(
   address: PartnerAddressInput,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  options: GeocodeOptions = {}
 ): Promise<{ point: Point; exact: boolean } | null> {
   const street = streetForSearch(address.line1 || '')
   const city = (address.city || '').trim()
   if (!street || !city) return null
+  const end = Date.now() + (options.deadlineMs ?? Number.POSITIVE_INFINITY)
   // Najpierw z kodem pocztowym, potem bez (kod bywa wpisany z błędem)
   const postalcode = address.postalCode?.trim()
   const attempts: Record<string, string>[] = postalcode ? [{ postalcode }, {}] : [{}]
   for (const extra of attempts) {
     const params = new URLSearchParams({ street, city, country: 'Polska', format: 'jsonv2', addressdetails: '1', limit: '3', ...extra })
-    const wait = lastCall + MIN_GAP_MS - Date.now()
+    const wait = Math.max(0, lastCall + MIN_GAP_MS - Date.now())
+    if (Date.now() + wait >= end) return null
     if (wait > 0) await sleep(wait)
     lastCall = Date.now()
+    const timeLeft = Math.min(TIMEOUT_MS, end - Date.now())
+    if (timeLeft <= 0) return null
     try {
-      const res = await fetchImpl(`${NOMINATIM_URL}?${params}`, {
-        headers: { 'User-Agent': NOMINATIM_USER_AGENT, 'Accept-Language': 'pl' },
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      })
-      if (!res.ok) return null
-      const hit = pickHit((await res.json()) as NominatimHit[], city)
-      if (hit) return hit
+      const result = await withTimeout(
+        (async () => {
+          const res = await fetchImpl(`${NOMINATIM_URL}?${params}`, {
+            headers: { 'User-Agent': NOMINATIM_USER_AGENT, 'Accept-Language': 'pl' },
+            signal: AbortSignal.timeout(timeLeft),
+          })
+          if (!res.ok) return 'fail' as const
+          return pickHit((await res.json()) as NominatimHit[], city)
+        })(),
+        timeLeft
+      )
+      if (result === TIMED_OUT || result === 'fail') return null
+      if (result) return result
     } catch {
       return null
     }

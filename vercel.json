@@ -9,6 +9,9 @@
     },
     "app/api/contact/route.ts": {
       "maxDuration": 15
+    },
+    "app/api/business/locate/route.ts": {
+      "maxDuration": 20
     }
   },
   "regions": ["fra1"],

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminAuth, adminDb } from '@/lib/firebase-admin'
 import { businessFormSchema } from '@/lib/validations'
-import { addressChanged, geocodeAddress } from '@/lib/geocode'
+import { UPDATE_GEOCODE_DEADLINE_MS, addressChanged, geocodeAddress } from '@/lib/geocode'
 
 export async function PUT(request: NextRequest) {
   try {
@@ -56,10 +56,12 @@ export async function PUT(request: NextRequest) {
 
     // T-151 (Z-141): punkt adresu — ten sam adres zachowuje zapisany punkt (wcześniej edycja go kasowała),
     // nowy adres dostaje nowy punkt albo żaden (wtedy aplikacja bierze centrum miasta, jak dotąd)
+    // Szukanie najwyżej ~4 s (limit funkcji 10 s w vercel.json): po czasie zapis idzie dalej bez punktu
     const oldAddress = partnerData?.address
+    const locate = () => geocodeAddress(validatedData.address, fetch, { deadlineMs: UPDATE_GEOCODE_DEADLINE_MS })
     const coordinates = !addressChanged(oldAddress, validatedData.address)
-      ? oldAddress?.coordinates ?? (await geocodeAddress(validatedData.address))
-      : await geocodeAddress(validatedData.address)
+      ? oldAddress?.coordinates ?? (await locate())
+      : await locate()
 
     // Update partner document
     const updateData = {
