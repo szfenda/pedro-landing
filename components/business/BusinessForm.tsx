@@ -182,6 +182,14 @@ export default function BusinessForm({
         updatedAt: now,
       })
 
+      // T-151 (Z-141): punkt adresu firmy szuka serwer (bez czekania — rejestracja idzie dalej)
+      fetch('/api/business/locate/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ partnerId }),
+        keepalive: true,
+      }).catch((locateError) => console.warn('Business locate failed:', locateError))
+
       // T-099: mail z linkiem (po polsku); błąd wysyłki nie blokuje — w panelu jest „Wyślij ponownie”
       if (!emailVerified) {
         try {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminAuth, adminDb } from '@/lib/firebase-admin'
 import { businessFormSchema } from '@/lib/validations'
+import { addressChanged, geocodeAddress } from '@/lib/geocode'
 
 export async function PUT(request: NextRequest) {
   try {
@@ -53,12 +54,19 @@ export async function PUT(request: NextRequest) {
       )
     }
 
+    // T-151 (Z-141): punkt adresu — ten sam adres zachowuje zapisany punkt (wcześniej edycja go kasowała),
+    // nowy adres dostaje nowy punkt albo żaden (wtedy aplikacja bierze centrum miasta, jak dotąd)
+    const oldAddress = partnerData?.address
+    const coordinates = !addressChanged(oldAddress, validatedData.address)
+      ? oldAddress?.coordinates ?? (await geocodeAddress(validatedData.address))
+      : await geocodeAddress(validatedData.address)
+
     // Update partner document
     const updateData = {
       companyName: validatedData.companyName,
       nip: validatedData.nip,
       businessType: validatedData.businessType,
-      address: validatedData.address,
+      address: coordinates ? { ...validatedData.address, coordinates } : validatedData.address,
       email: validatedData.email,
       phone: validatedData.phone,
       contactPersonName: validatedData.contactPersonName,
