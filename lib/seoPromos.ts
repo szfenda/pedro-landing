@@ -83,6 +83,18 @@ export const OCCASIONS: OccasionDef[] = [
         name: 'Sylwester',
         intro: 'Sylwestrowe oferty i promocje lokalnych firm z Trójmiasta i okolic.',
     },
+    {
+        slug: 'ferie',
+        campaignPrefix: 'ferie',
+        name: 'Ferie zimowe',
+        intro: 'Promocje na ferie zimowe w Trójmieście i okolicach: atrakcje dla dzieci, sport, muzea i noclegi.',
+    },
+    {
+        slug: 'walentynki',
+        campaignPrefix: 'walentynki',
+        name: 'Walentynki',
+        intro: 'Walentynkowe oferty dla par w lokalnych firmach z Trójmiasta i okolic.',
+    },
 ]
 
 /** Karta promocji na stronie SEO — celowo mało pól. */
