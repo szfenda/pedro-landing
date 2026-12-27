@@ -50,7 +50,7 @@
     "description2": "Forget browsing dozens of apps and flyers. Pedro hunts for deals for you!",
     "benefit1": "Local (your neighborhood)",
     "benefit2": "No spam (only real deals)",
-    "benefit3": "Quick at checkout (scan and done)"
+    "benefit3": "Straight to the source (check the terms on the business's website)"
   },
   "features": {
     "title": "Three simple steps to savings",
@@ -61,15 +61,14 @@
       "description": "Only deals in your area. Zero spam, zero trips across town."
     },
     "wallet": {
-      "title1": "Wallet",
-      "title2": "no junk",
-      "subtitle": "Coupons valid here and now:",
-      "count": "expired coupons"
+      "title1": "Only",
+      "title2": "current deals",
+      "description": "We check deals at the source and remove the ones that have ended."
     },
     "qr": {
-      "title1": "Scan",
-      "title2": "and done",
-      "description": "One QR code at checkout. No digging through your wallet, no hassle."
+      "title1": "Pick a deal",
+      "title2": "and go",
+      "description": "Each deal shows its terms and a link to the business. Some businesses also offer a coupon with a QR code."
     }
   },
   "b2b": {
@@ -99,7 +98,7 @@
     "questions": {
       "q1": { "question": "How does PEDRO work?", "answer": "PEDRO automatically finds the best deals in your area. Just open the app and Pedro will show you current offers at nearby shops and venues." },
       "q2": { "question": "Is the app free?", "answer": "Yes! PEDRO is completely free for users. We earn through partnerships with local businesses." },
-      "q3": { "question": "How do I add a coupon to my wallet?", "answer": "Just tap \"Use\" on the deal you want. The coupon will automatically appear in your wallet, ready to scan at checkout." },
+      "q3": { "question": "How do I use a deal?", "answer": "Open the deal, check the terms and visit the business or its website. Only deals added by businesses in PEDRO come with a QR code coupon." },
       "q4": { "question": "Can I use it offline?", "answer": "Saved coupons can be used offline. Browsing new deals requires an internet connection." },
       "q5": { "question": "How can I add my business?", "answer": "Click \"Add your business\" in the business section or contact us. Adding deals is simple and takes about 2 minutes." },
       "q6": { "question": "Is PEDRO available outside Tricity?", "answer": "We're currently focused on Gdańsk, Gdynia, and Sopot. But we'll be expanding to other cities in Poland soon!" }

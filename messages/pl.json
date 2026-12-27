@@ -50,7 +50,7 @@
     "description2": "Zapomnij o przeglądaniu dziesiątek aplikacji i gazetach reklamowych. Pedro poluje na promki za Ciebie!",
     "benefit1": "Lokalnie (Twoja dzielnica)",
     "benefit2": "Bez spamu (tylko realne promki)",
-    "benefit3": "Szybko przy kasie (skanujesz i masz)"
+    "benefit3": "Prosto do źródła (warunki sprawdzisz na stronie firmy)"
   },
   "features": {
     "title": "Trzy proste kroki do oszczędności",
@@ -61,15 +61,14 @@
       "description": "Tylko promocje w Twoim otoczeniu. Zero spamu, zero przejażdżek na drugi koniec miasta."
     },
     "wallet": {
-      "title1": "Portfel",
-      "title2": "bez śmieci",
-      "subtitle": "Kupony ważne tu i teraz:",
-      "count": "przeterminowanych kuponów"
+      "title1": "Tylko",
+      "title2": "aktualne",
+      "description": "Sprawdzamy promocje u źródła i usuwamy te, które się skończyły."
     },
     "qr": {
-      "title1": "Skanujesz",
-      "title2": "i masz",
-      "description": "Jeden QR kod przy kasie. Bez szperania w portfelu, bez kombinowania."
+      "title1": "Wybierasz",
+      "title2": "i idziesz",
+      "description": "Przy ofercie masz warunki i link do firmy. Niektóre firmy dają też kupon z kodem QR."
     }
   },
   "b2b": {
@@ -99,7 +98,7 @@
     "questions": {
       "q1": { "question": "Jak działa PEDRO?", "answer": "PEDRO automatycznie znajduje najlepsze promocje w Twojej okolicy. Wystarczy otworzyć aplikację, a Pedro pokaże Ci aktualne okazje w pobliskich sklepach i lokalach." },
       "q2": { "question": "Czy aplikacja jest darmowa?", "answer": "Tak! PEDRO jest całkowicie darmowy dla użytkowników. Zarabiamy na partnerstwach z lokalnymi biznesami." },
-      "q3": { "question": "Jak dodać kupon do portfela?", "answer": "Wystarczy kliknąć \"Użyj\" przy wybranej promocji. Kupon automatycznie pojawi się w Twoim portfelu i będzie gotowy do zeskanowania przy kasie." },
+      "q3": { "question": "Jak skorzystać z promocji?", "answer": "Otwórz ofertę, sprawdź warunki i pokaż się w firmie albo wejdź na jej stronę. Kupon z kodem QR mają tylko oferty dodane przez firmy w PEDRO." },
       "q4": { "question": "Czy mogę korzystać offline?", "answer": "Zapisane kupony możesz używać offline. Do przeglądania nowych promocji potrzebne jest połączenie z internetem." },
       "q5": { "question": "Jak mogę dodać swoją firmę?", "answer": "Kliknij \"Dodaj swoją firmę\" w sekcji dla biznesu lub skontaktuj się z nami. Proces dodawania promocji jest prosty i zajmuje około 2 minut." },
       "q6": { "question": "Czy PEDRO jest dostępne poza Trójmiastem?", "answer": "Obecnie skupiamy się na Gdańsku, Gdyni i Sopocie. Jednak już niedługo rozszerzamy działalność na inne miasta w Polsce!" }

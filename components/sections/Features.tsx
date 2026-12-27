@@ -73,22 +73,17 @@ export default function Features() {
                         </p>
                     </FeatureCard>
 
-                    {/* Card 2 - Portfel bez śmieci */}
+                    {/* Card 2 - Tylko aktualne */}
                     <FeatureCard
                         icon={featureIcons.wallet}
                         title={<>{t('features.wallet.title1')}<br />{t('features.wallet.title2')}</>}
                     >
-                        <div className="text-center">
-                            <p className="text-sm text-gray-600 mb-3">
-                                {t('features.wallet.subtitle')}
-                            </p>
-                            <p className="text-2xl font-bold text-pedro-dark">
-                                <span className="text-4xl text-pedro-purple">0</span> {t('features.wallet.count')}
-                            </p>
-                        </div>
+                        <p className="text-gray-600 text-center">
+                            {t('features.wallet.description')}
+                        </p>
                     </FeatureCard>
 
-                    {/* Card 3 - Skanujesz i masz */}
+                    {/* Card 3 - Wybierasz i idziesz */}
                     <FeatureCard
                         icon={featureIcons.qr}
                         title={<>{t('features.qr.title1')}<br />{t('features.qr.title2')}</>}
