@@ -6,11 +6,14 @@ import CookieConsent from '@/components/ui/CookieConsent'
 import './globals.css'
 import '../styles/animations.css'
 
+const SITE_DESCRIPTION =
+    'Aktualne promocje lokalnych firm z Gdańska, Gdyni, Sopotu i okolic w jednym miejscu. Za darmo, w przeglądarce: bez instalowania i bez zakładania konta.'
+
 export const metadata: Metadata = {
-    metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://pedro.app' : 'http://localhost:3000'),
-    title: 'PEDRO - Poluj na Promki | Lokalne Promocje w Twojej Dzielnicy',
-    description: 'PEDRO to aplikacja mobilna, która pomaga znajdować najlepsze lokalne promocje i kupony w Twojej okolicy. Oszczędzaj pieniądze bez spamu i przeterminowanych kuponów.',
-    keywords: ['promocje', 'kupony', 'oszczędności', 'lokalne biznes', 'Pedro', 'Gdańsk'],
+    metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://www.pedro.app' : 'http://localhost:3000'),
+    title: 'PEDRO: promocje lokalnych firm w Trójmieście',
+    description: SITE_DESCRIPTION,
+    keywords: ['promocje', 'Trójmiasto', 'Gdańsk', 'Gdynia', 'Sopot', 'lokalne firmy', 'PEDRO'],
     icons: {
         icon: [
             { url: '/favicon.ico', sizes: 'any' },
@@ -27,23 +30,18 @@ export const metadata: Metadata = {
     },
     manifest: '/site.webmanifest',
     openGraph: {
-        title: 'PEDRO - Poluj na Promki',
-        description: 'Znajdź najlepsze lokalne promocje bez spamu',
+        title: 'PEDRO: promocje lokalnych firm w Trójmieście',
+        description: SITE_DESCRIPTION,
         type: 'website',
-        images: [
-            {
-                url: '/android-chrome-512x512.png',
-                width: 512,
-                height: 512,
-                alt: 'PEDRO - Poluj na Promki',
-            },
-        ],
+        locale: 'pl_PL',
+        siteName: 'PEDRO',
+        images: [{ url: '/assets/og/pedro.jpg', width: 1200, height: 630, alt: 'PEDRO: promocje lokalnych firm z Trójmiasta' }],
     },
     twitter: {
-        card: 'summary',
-        title: 'PEDRO - Poluj na Promki',
-        description: 'Znajdź najlepsze lokalne promocje bez spamu',
-        images: ['/android-chrome-512x512.png'],
+        card: 'summary_large_image',
+        title: 'PEDRO: promocje lokalnych firm w Trójmieście',
+        description: SITE_DESCRIPTION,
+        images: ['/assets/og/pedro.jpg'],
     },
 }
 

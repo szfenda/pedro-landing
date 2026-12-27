@@ -14,6 +14,9 @@ const nextConfig = {
     async redirects() {
         const appDownload = 'https://app.pedro.app/?utm_source=landing&utm_medium=redirect&utm_campaign=download'
         return [
+            // T-161: krótkie adresy z filmów (tymczasowe, za rok inna strona); parametry utm_* przechodzą dalej
+            { source: '/ferie', destination: '/promocje/okazje/ferie/', permanent: false },
+            { source: '/walentynki', destination: '/promocje/okazje/walentynki/', permanent: false },
             { source: '/legal/privacy', destination: '/legal/polityka-prywatnosci/', permanent: true },
             { source: '/legal/terms', destination: '/legal/regulamin/', permanent: true },
             { source: '/legal/cookies', destination: '/legal/polityka-prywatnosci/#cookies', permanent: true },

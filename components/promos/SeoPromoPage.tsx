@@ -6,8 +6,11 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import Navigation from '@/components/layout/Navigation'
 import Footer from '@/components/layout/Footer'
+import JsonLd from '@/components/seo/JsonLd'
+import UtmLink from '@/components/promos/UtmLink'
 import {
     FALLBACK_CATEGORY_STYLE,
+    SITE_URL,
     categoryById,
     formatUpdated,
     promoWord,
@@ -41,6 +44,17 @@ export function SeoShell({ children }: { children: ReactNode }) {
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
     return (
         <div role="navigation" aria-label="Ścieżka" className="text-sm text-gray-600 mb-4">
+            <JsonLd
+                data={{
+                    '@type': 'BreadcrumbList',
+                    itemListElement: items.map((c, i) => ({
+                        '@type': 'ListItem',
+                        position: i + 1,
+                        name: c.label,
+                        ...(c.href ? { item: `${SITE_URL}${c.href}` } : {}),
+                    })),
+                }}
+            />
             <ol className="flex flex-wrap gap-1">
                 {items.map((c, i) => (
                     <li key={i} className="flex gap-1">
@@ -92,7 +106,10 @@ export function SeoHeader({
     )
 }
 
-export function PromoGrid({ promos, campaign }: { promos: SeoPromo[]; campaign: string }) {
+/** `seasonal` (T-161): tytuły h3 (nad siatką jest h2), znaczek karty mieszkańca i `utm_*` z filmu w linku. */
+export function PromoGrid({ promos, campaign, seasonal = false }: { promos: SeoPromo[]; campaign: string; seasonal?: boolean }) {
+    const Title = seasonal ? 'h3' : 'h2'
+    const CardLink = seasonal ? UtmLink : 'a'
     return (
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {promos.map((promo) => {
@@ -100,7 +117,7 @@ export function PromoGrid({ promos, campaign }: { promos: SeoPromo[]; campaign: 
                 const style = cat ?? FALLBACK_CATEGORY_STYLE
                 return (
                     <li key={promo.id}>
-                        <a
+                        <CardLink
                             href={seoPromoUrl(promo.id, campaign)}
                             className="group flex h-full flex-col bg-white brutal-border rounded-card p-4 shadow-brutal-sm-dark transition-all duration-300 hover:-translate-y-1 hover:shadow-brutal-sm-purple focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pedro-purple"
                         >
@@ -113,15 +130,20 @@ export function PromoGrid({ promos, campaign }: { promos: SeoPromo[]; campaign: 
                                     {style.emoji}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <h2 className="font-bold text-pedro-dark leading-snug line-clamp-2 text-base">
+                                    <Title className="font-bold text-pedro-dark leading-snug line-clamp-2 text-base">
                                         {promo.title}
-                                    </h2>
+                                    </Title>
                                     {promo.businessName && (
                                         <p className="text-sm text-gray-700 truncate">{promo.businessName}</p>
                                     )}
                                     {promo.place && <p className="text-xs text-gray-500 truncate">{promo.place}</p>}
                                 </div>
                             </div>
+                            {seasonal && promo.residentCard && (
+                                <p className="mt-3 self-start bg-pedro-light text-pedro-dark text-xs font-bold px-2 py-1 rounded-md border border-pedro-dark">
+                                    🪪 {promo.residentCard}
+                                </p>
+                            )}
                             <div className="mt-auto pt-4 flex items-center justify-between gap-2 text-sm">
                                 {promo.discountText ? (
                                     <span className="bg-pedro-lime text-pedro-dark font-bold px-3 py-1 rounded-full brutal-border text-xs whitespace-nowrap max-w-[55%] truncate">
@@ -137,7 +159,7 @@ export function PromoGrid({ promos, campaign }: { promos: SeoPromo[]; campaign: 
                             <span className="mt-3 text-sm font-bold text-pedro-purple group-hover:underline">
                                 Otwórz w aplikacji →
                             </span>
-                        </a>
+                        </CardLink>
                     </li>
                 )
             })}

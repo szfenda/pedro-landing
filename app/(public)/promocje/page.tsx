@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Breadcrumbs, LinkChips, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
+import SeasonBar from '@/components/sections/SeasonBar'
 import { buildPages, cityLabel, getSeoData, promoWord, seoMetadata } from '@/lib/seoPromos'
 
 // T-079: spis stron „promocje <miasto> <kategoria>” — ISR (T-089: cron raz na dobę)
@@ -32,6 +33,7 @@ export default async function PromocjePage() {
                 updatedAt={data.updatedAt}
                 campaign="spis"
             />
+            <SeasonBar className="mb-8 bg-pedro-lime brutal-border rounded-card p-4" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {cities.map(({ city, count, path, categories }) => (

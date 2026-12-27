@@ -14,6 +14,17 @@ import { unstable_cache } from 'next/cache'
 import { adminDb } from '@/lib/firebase-admin'
 import { WEB_APP_URL, allPromosUrl, promoUrl, type PromosToday } from '@/lib/publicPromos'
 import { countFirms } from '@/lib/firmCount'
+import {
+    FERIE,
+    SEASONS,
+    findSeason,
+    hasSeasonCityPage,
+    isSeasonOver,
+    isStay,
+    residentCardLabel,
+    seasonPromos,
+    warsawDay,
+} from '@/lib/season'
 
 /**
  * T-089 (D-057): dane odświeża raz na dobę cron Vercel po porannym Weryfikatorze
@@ -85,14 +96,14 @@ export const OCCASIONS: OccasionDef[] = [
     },
     {
         slug: 'ferie',
-        campaignPrefix: 'ferie',
-        name: 'Ferie zimowe',
+        campaignPrefix: 'ferie-2027',
+        name: 'Ferie 2027',
         intro: 'Promocje na ferie zimowe w Trójmieście i okolicach: atrakcje dla dzieci, sport, muzea i noclegi.',
     },
     {
         slug: 'walentynki',
-        campaignPrefix: 'walentynki',
-        name: 'Walentynki',
+        campaignPrefix: 'walentynki-2027',
+        name: 'Walentynki 2027',
         intro: 'Walentynkowe oferty dla par w lokalnych firmach z Trójmiasta i okolic.',
     },
 ]
@@ -118,6 +129,10 @@ export interface SeoPromo {
     featuredUntil: number | null
     /** RRRR-MM-DD (Polska) ostatniego dnia widoczności albo null; filtr przy każdym renderze */
     lastDay: string | null
+    /** T-161: nocleg (Turystyka + hotel/nocleg w treści) — sekcje na stronach ferii i walentynek */
+    stay: boolean
+    /** T-161: „Karta Mieszkańca Gdańska” itp. albo null */
+    residentCard: string | null
 }
 
 export interface SeoData {
@@ -126,7 +141,6 @@ export interface SeoData {
     updatedAt: string
 }
 
-const warsawDay = (d: Date) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' })
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 const toDate = (v: any): Date | null => {
     if (!v) return null
@@ -160,6 +174,8 @@ async function readFromFirestore(): Promise<SeoData | null> {
             'discountText',
             'validUntil',
             'validUntilEstimated',
+            'summary',
+            'requirements',
             'sourceUrl',
             'status',
             'publishedAt',
@@ -182,21 +198,28 @@ async function readFromFirestore(): Promise<SeoData | null> {
         const city = str(f.city)
         const citySlug = citySlugOf(city)
         const district = str(f.district)
+        const businessName = str(f.businessName)
+        const categoryId = str(f.categoryId)
+        const requirements = str(f.requirements)
+        const campaigns = Array.isArray(f.campaigns) ? f.campaigns.filter((c: unknown) => typeof c === 'string') : []
         promos.push({
             id: doc.id,
             title,
-            businessName: str(f.businessName),
-            categoryId: str(f.categoryId),
+            businessName,
+            categoryId,
             citySlug,
             place: citySlug === 'okolice' ? [city, district].filter(Boolean).join(', ') : district || city,
             discountText: str(f.discountText) || null,
             validUntil: f.validUntilEstimated === true || !validUntil ? null : validUntil.toISOString(),
-            campaigns: Array.isArray(f.campaigns) ? f.campaigns.filter((c: unknown) => typeof c === 'string') : [],
+            campaigns,
             publishedAt: toDate(f.publishedAt)?.getTime() ?? 0,
             city,
             district,
             featuredUntil: f.featured === true && featuredUntil ? featuredUntil.getTime() : null,
             lastDay: validUntil ? warsawDay(validUntil) : null,
+            // opis i warunki służą tylko do tych dwóch pól, nie trafiają na stronę
+            stay: isStay(categoryId, [title, businessName, str(f.summary), requirements, str(f.sourceUrl)].join(' ')),
+            residentCard: residentCardLabel(title, requirements, campaigns),
         })
     })
     promos.sort((a, b) => b.publishedAt - a.publishedAt)
@@ -207,7 +230,7 @@ async function readFromFirestore(): Promise<SeoData | null> {
  * Jeden odczyt kolekcji na okres odświeżania — wspólny dla wszystkich stron i sitemap
  * (cache danych Next.js), a w obrębie procesu dodatkowo zapamiętana obietnica (build).
  */
-const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v2'], {
+const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v3'], {
     revalidate: SEO_REVALIDATE_SECONDS,
     tags: [PROMOS_CACHE_TAG],
 })
@@ -301,6 +324,8 @@ export function promosFor(data: SeoData, citySlug?: string, categorySlug?: strin
 }
 
 export function promosForOccasion(data: SeoData, occasion: OccasionDef): SeoPromo[] {
+    const season = findSeason(occasion.slug)
+    if (season) return seasonPromos(data.promos, season)
     return data.promos.filter((p) => p.campaigns.some((c) => c.startsWith(occasion.campaignPrefix)))
 }
 
@@ -311,7 +336,7 @@ export interface PageLink {
 }
 
 /** Wszystkie strony, które mają ≥ MIN_PROMOS promocji (spis, sitemap, generateStaticParams). */
-export function buildPages(data: SeoData) {
+export function buildPages(data: SeoData, now: Date = new Date()) {
     const cities = CITIES.map((city) => {
         const all = promosFor(data, city.slug)
         const categories: PageLink[] = CATEGORIES.map((cat) => ({
@@ -322,18 +347,33 @@ export function buildPages(data: SeoData) {
         return { city, count: all.length, path: `/promocje/${city.slug}/`, categories }
     }).filter((c) => c.count >= MIN_PROMOS)
 
-    const occasions: PageLink[] = OCCASIONS.map((o) => ({
+    // T-161: po sezonie ferie i walentynki znikają ze spisów (sama strona działa dalej)
+    const openOccasions = OCCASIONS.filter((o) => {
+        const season = findSeason(o.slug)
+        return !season || !isSeasonOver(season, now)
+    })
+    const occasions: PageLink[] = openOccasions.map((o) => ({
         path: `/promocje/okazje/${o.slug}/`,
         label: o.name,
         count: promosForOccasion(data, o).length,
     })).filter((l) => l.count >= MIN_PROMOS)
 
+    const ferie = seasonPromos(data.promos, FERIE)
+    const ferieCities: PageLink[] = CITIES.flatMap((c) => {
+        const count = ferie.filter((p) => p.citySlug === c.slug).length
+        if (!hasSeasonCityPage(c.slug, count, now)) return []
+        return [{ path: `${FERIE.path}${c.slug}/`, label: `Ferie ${c.inName}`, count }]
+    })
+
     const paths = [
         '/promocje/',
         ...cities.flatMap((c) => [c.path, ...c.categories.map((l) => l.path)]),
         ...occasions.map((o) => o.path),
+        // strony sezonowe istnieją zawsze (też przy małej liczbie ofert i po sezonie)
+        ...SEASONS.map((s) => s.path).filter((path) => !occasions.some((o) => o.path === path)),
+        ...ferieCities.map((l) => l.path),
     ]
-    return { cities, occasions, paths }
+    return { cities, occasions, ferieCities, paths }
 }
 
 /** Link do promocji w aplikacji (UTM: seo / landing / <miasto>-<kategoria>). */
@@ -370,10 +410,23 @@ export function cityLabel(city: CityDef): string {
     return city.slug === 'okolice' ? 'okolice Trójmiasta' : city.name
 }
 
+/** „oferta / oferty / ofert” */
+export function offerWord(n: number): string {
+    return { promocja: 'oferta', promocje: 'oferty', promocji: 'ofert' }[promoWord(n)]!
+}
+
+/** Obrazy udostępniania 1200×630 (public/assets/og, źródło: scripts/og). */
+export const OG_IMAGES = {
+    pedro: { file: 'pedro.jpg', alt: 'PEDRO: promocje lokalnych firm z Trójmiasta' },
+    ferie: { file: 'ferie.jpg', alt: 'Ferie 2027 w Trójmieście, 1–14 lutego' },
+    walentynki: { file: 'walentynki.jpg', alt: 'Walentynki 2027 w Trójmieście, niedziela 14 lutego' },
+    szop: { file: 'szop.jpg', alt: 'Poszukiwany szop, kradnie ceny' },
+}
+
 /** Metadane strony SEO: title, description, canonical, Open Graph. */
-export function seoMetadata(path: string, title: string, description: string) {
+export function seoMetadata(path: string, title: string, description: string, og: keyof typeof OG_IMAGES = 'pedro') {
     const url = `${SITE_URL}${path}`
-    const image = `${SITE_URL}/android-chrome-512x512.png`
+    const image = `${SITE_URL}/assets/og/${OG_IMAGES[og].file}`
     return {
         title,
         description,
@@ -385,9 +438,9 @@ export function seoMetadata(path: string, title: string, description: string) {
             type: 'website' as const,
             locale: 'pl_PL',
             siteName: 'PEDRO',
-            images: [{ url: image, width: 512, height: 512, alt: 'PEDRO — Poluj na promki' }],
+            images: [{ url: image, width: 1200, height: 630, alt: OG_IMAGES[og].alt }],
         },
-        twitter: { card: 'summary' as const, title, description, images: [image] },
+        twitter: { card: 'summary_large_image' as const, title, description, images: [image] },
     }
 }
 

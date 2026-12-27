@@ -9,6 +9,7 @@ import {
     promosForOccasion,
     seoMetadata,
 } from '@/lib/seoPromos'
+import { findSeason } from '@/lib/season'
 
 // T-079: /promocje/okazje/<okazja>/ (pole `campaigns`) — ISR (T-089: cron raz na dobę); strona tylko przy ≥ 3 promocjach
 export const revalidate = 172800 // T-089: zapas 48 h; odświeża cron (dane rano, strony po północy)
@@ -18,7 +19,10 @@ type Params = Promise<{ okazja: string }>
 export async function generateStaticParams() {
     const data = await getSeoData()
     if (!data) return []
-    return buildPages(data).occasions.map((o) => ({ okazja: o.path.split('/')[3] }))
+    // T-161: ferie i walentynki mają własne strony (../ferie, ../walentynki)
+    return buildPages(data)
+        .occasions.map((o) => ({ okazja: o.path.split('/')[3] }))
+        .filter((o) => !findSeason(o.okazja))
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
