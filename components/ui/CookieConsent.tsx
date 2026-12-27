@@ -77,44 +77,28 @@ export default function CookieConsent() {
 
   if (!isVisible) return null
 
+  // T-163: niski pasek na dole, żeby nie zasłaniał głównego przycisku; oba wybory wyglądają tak samo
+  const buttonClass =
+    'flex-1 md:flex-none px-5 py-2 text-sm font-bold text-pedro-dark bg-white brutal-border rounded-button transition-colors hover:bg-pedro-light'
+
   return (
     <div
-      className="fixed bottom-4 right-4 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-auto animate-in slide-in-from-bottom-4 duration-500"
+      className="fixed bottom-0 inset-x-0 z-50 bg-white border-t-3 border-pedro-dark animate-in slide-in-from-bottom-4 duration-500"
       role="dialog"
       aria-label={t('cookies.title')}
     >
-      <div className="bg-white brutal-border rounded-card p-5 shadow-brutal-purple">
-        {/* Header */}
-        <div className="flex items-center gap-2 mb-3">
-          <span className="text-xl">🍪</span>
-          <h3 className="font-bold text-pedro-dark text-sm">
-            {t('cookies.title')}
-          </h3>
-        </div>
-
-        {/* Description */}
-        <p className="text-xs text-gray-600 leading-relaxed mb-4">
+      <div className="container-pedro py-3 flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
+        <p className="flex-1 text-xs text-gray-700 leading-snug">
           {t('cookies.description')}{' '}
-          <Link
-            href="/legal/polityka-prywatnosci"
-            className="text-pedro-purple font-bold hover:underline"
-          >
+          <Link href="/legal/polityka-prywatnosci" className="text-pedro-purple font-bold hover:underline">
             {t('cookies.privacyLink')}
           </Link>
         </p>
-
-        {/* Buttons */}
-        <div className="flex gap-2">
-          <button
-            onClick={handleReject}
-            className="flex-1 px-4 py-2 text-xs font-bold text-pedro-dark bg-white brutal-border rounded-button transition-all duration-300 hover:-translate-y-0.5 hover:shadow-brutal-sm-purple active:scale-95"
-          >
+        <div className="flex gap-3">
+          <button onClick={handleReject} className={buttonClass}>
             {t('cookies.reject')}
           </button>
-          <button
-            onClick={handleAccept}
-            className="flex-1 px-4 py-2 text-xs font-bold text-white bg-pedro-purple brutal-border rounded-button transition-all duration-300 hover:-translate-y-0.5 hover:shadow-brutal-sm-lime active:scale-95"
-          >
+          <button onClick={handleAccept} className={buttonClass}>
             {t('cookies.accept')}
           </button>
         </div>

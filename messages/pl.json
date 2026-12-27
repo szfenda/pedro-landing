@@ -5,14 +5,30 @@
     "features": "Funkcje",
     "download": "Wypróbuj",
     "contact": "Kontakt",
-    "login": "Log in",
+    "login": "Zaloguj",
     "myAccount": "Moje konto",
     "dashboard": "Dashboard",
     "settings": "Ustawienia",
     "logout": "Wyloguj",
     "backToHome": "Wróć na stronę główną"
   },
+  "notFound": {
+    "title": "Tej strony szop nie znalazł",
+    "text": "Adres jest zły albo strona już nie istnieje. Aktualne promocje z Trójmiasta są tutaj:",
+    "promos": "Zobacz promocje",
+    "app": "Otwórz PEDRO w przeglądarce"
+  },
   "hero": {
+    "cta": "Zobacz promocje w Trójmieście",
+    "subtitle": {
+      "one": "{count} aktualna promocja",
+      "few": "{count} aktualne promocje",
+      "many": "{count} aktualnych promocji"
+    },
+    "subtitleTail": "z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
+    "subtitleNoCount": "Aktualne promocje z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
+    "insteadOf": "zamiast",
+    "phoneAlt": "Szop Pedro z telefonem, na ekranie aktualne promocje z Trójmiasta",
     "line1": "PEDRO NIE",
     "line2": "PRZEPŁACA.",
     "line3": "PEDRO POLUJE",
@@ -75,23 +91,6 @@
       "one": "z Trójmiasta ma już promocje w PEDRO",
       "few": "z Trójmiasta mają już promocje w PEDRO",
       "many": "z Trójmiasta ma już promocje w PEDRO"
-    }
-  },
-  "socialProof": {
-    "title": "Tak będą o nas mówić",
-    "subtitle": "Gdy tylko wystartujemy na serio 🚀",
-    "testimonials": {
-      "t1": { "name": "Ty, za 2 tygodnie", "location": "Gdańsk", "text": "Pedro? Brzmi ciekawie. Dam mu szansę." },
-      "t2": { "name": "ktoś z Trójmiasta (już niedługo)", "location": "Gdynia", "text": "W końcu aplikacja, która pokazuje promocje, a nie spam." },
-      "t3": { "name": "przyszły użytkownik PEDRO", "location": "Sopot", "text": "Czemu nikt wcześniej na to nie wpadł?" }
-    },
-    "partnersTitle": "Partnerzy? Jeszcze o nich marzymy 😎",
-    "partnersSubtitle": "PEDRO dopiero startuje... ale dokładnie te miejsca chcemy tu widzieć 👇",
-    "partners": {
-      "p1": "🍕 Twoja ulubiona pizzeria",
-      "p2": "☕ Kawiarnia z najlepszą flat white",
-      "p3": "🧘 Studio, do którego chodzisz po pracy",
-      "p4": "🍔 Burgerownia, którą znasz z Instagrama"
     }
   },
   "faq": {

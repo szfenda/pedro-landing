@@ -12,7 +12,23 @@
     "logout": "Log out",
     "backToHome": "Back to homepage"
   },
+  "notFound": {
+    "title": "The raccoon couldn't find this page",
+    "text": "The address is wrong or the page no longer exists. Current deals from Tricity are here:",
+    "promos": "See deals",
+    "app": "Open PEDRO in your browser"
+  },
   "hero": {
+    "cta": "See deals in Tricity",
+    "subtitle": {
+      "one": "{count} current deal",
+      "few": "{count} current deals",
+      "many": "{count} current deals"
+    },
+    "subtitleTail": "from Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
+    "subtitleNoCount": "Current deals from Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
+    "insteadOf": "was",
+    "phoneAlt": "Pedro the raccoon with a phone showing current deals from Tricity",
     "line1": "PEDRO DOESN'T",
     "line2": "OVERPAY.",
     "line3": "PEDRO HUNTS",
@@ -75,23 +91,6 @@
       "one": "from the Tricity already has deals on PEDRO",
       "few": "from the Tricity already have deals on PEDRO",
       "many": "from the Tricity already have deals on PEDRO"
-    }
-  },
-  "socialProof": {
-    "title": "This is what they'll say about us",
-    "subtitle": "Once we launch for real 🚀",
-    "testimonials": {
-      "t1": { "name": "You, in 2 weeks", "location": "Gdańsk", "text": "Pedro? Sounds interesting. I'll give it a shot." },
-      "t2": { "name": "someone from Tricity (soon)", "location": "Gdynia", "text": "Finally an app that shows deals, not spam." },
-      "t3": { "name": "future PEDRO user", "location": "Sopot", "text": "Why didn't anyone think of this before?" }
-    },
-    "partnersTitle": "Partners? We're still dreaming 😎",
-    "partnersSubtitle": "PEDRO is just getting started... but these are exactly the places we want here 👇",
-    "partners": {
-      "p1": "🍕 Your favorite pizzeria",
-      "p2": "☕ The café with the best flat white",
-      "p3": "🧘 The studio you go to after work",
-      "p4": "🍔 The burger joint you know from Instagram"
     }
   },
   "faq": {

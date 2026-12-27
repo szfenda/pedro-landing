@@ -1,19 +1,25 @@
 'use client'
 
-import Image from 'next/image'
 import { preload } from 'react-dom'
-import { backgrounds, mascots, functionalIcons } from '@/lib/assets'
+import { backgrounds, functionalIcons } from '@/lib/assets'
 import { smoothScrollTo } from '@/lib/utils'
 import ParallaxElement from '@/components/animations/ParallaxElement'
 import { useRipple } from '@/hooks/useRipple'
 import { useTranslation } from '@/lib/i18n-context'
 import { webAppLink, webAppLinkClick } from '@/lib/appLink'
+import { firmForm } from '@/lib/firmCount'
+import HeroPhone, { type PhoneDeal } from '@/components/sections/HeroPhone'
 
-export default function Hero() {
+/** `promoCount`: liczba aktualnych promocji z serwera (T-163); null → zdanie bez liczby. */
+export default function Hero({ promoCount, deals }: { promoCount: number | null; deals: PhoneDeal[] }) {
     // T-083: tło lewej połowy = element LCP (CSS background) — pobierz od razu z HTML
     preload(backgrounds.heroLeft, { as: 'image', fetchPriority: 'high' })
     const createRipple = useRipple()
     const { t } = useTranslation()
+    const subtitle = promoCount
+        ? `${t(`hero.subtitle.${firmForm(promoCount)}`, { count: promoCount })} ${t('hero.subtitleTail')}`
+        : t('hero.subtitleNoCount')
+    const phone = { deals, alt: t('hero.phoneAlt'), insteadOf: t('hero.insteadOf') }
 
     return (
         <section id="top" className="relative h-screen flex flex-col md:flex-row -mt-16 md:-mt-20 pt-16 md:pt-20">
@@ -29,15 +35,19 @@ export default function Hero() {
             >
                 <div className="max-w-2xl text-center md:text-left pt-16 md:pt-0 pb-4 md:pb-0">
                     {/* Headline - 4 lines as specified */}
-                    <h1 className="font-headline text-3xl sm:text-4xl md:text-hero-fit text-white leading-tight md:leading-none tracking-tight text-poster-shadow mb-4 md:mb-[min(3rem,5vh)]">
+                    <h1 className="font-headline text-3xl sm:text-4xl md:text-hero-fit text-white leading-tight md:leading-none tracking-tight text-poster-shadow mb-4 md:mb-[min(1.5rem,3vh)]">
                         {t('hero.line1')}<br />
                         {t('hero.line2')}<br />
                         {t('hero.line3')}<br />
                         {t('hero.line4')}
                     </h1>
 
-                    {/* CTA: web-app (T-004). Sklepy — wkrótce (D-001) */}
-                    <div className="flex flex-col gap-3 items-center md:items-start mt-4 md:mt-0">
+                    <p data-hero-subtitle className="text-white font-medium text-base lg:text-xl max-w-md mx-auto md:mx-0 text-balance">
+                        {subtitle}
+                    </p>
+
+                    {/* CTA: web-app (T-004) */}
+                    <div className="flex flex-col items-center md:items-start mt-5 md:mt-[min(2rem,4vh)]">
                         <a
                             href={webAppLink('hero')}
                             onClick={(e) => {
@@ -47,11 +57,8 @@ export default function Hero() {
                             }}
                             className="btn-brutal btn-brutal-lime border-3 border-pedro-dark rounded-button px-6 md:px-5 lg:px-8 py-3 md:py-4 min-h-[44px] md:min-h-[52px] text-sm md:text-base lg:text-lg font-bold whitespace-nowrap relative overflow-hidden"
                         >
-                            {t('hero.openWebApp')} →
+                            {t('hero.cta')} →
                         </a>
-                        <p className="inline-block bg-pedro-dark/70 text-white text-xs md:text-sm font-bold px-3 py-1 rounded-full">
-                            {t('hero.storesSoon')}
-                        </p>
                     </div>
                 </div>
             </div>
@@ -70,20 +77,8 @@ export default function Hero() {
                 }}
             >
                 {/* Main Mascot with Floating Animation - Positioned lower to avoid nav overlap */}
-                <ParallaxElement speed={0.3} className="relative mt-16">
-                    <div
-                        className="pedro-mascot-bg animate-float will-animate glow-lime"
-                        style={{
-                            backgroundImage: `url(${mascots.raccoonPhone})`,
-                            width: '500px',
-                            height: '600px',
-                            backgroundSize: 'contain',
-                            backgroundRepeat: 'no-repeat',
-                            backgroundPosition: 'center'
-                        }}
-                        role="img"
-                        aria-label="Pedro mascot with phone"
-                    />
+                <ParallaxElement speed={0.3} className="relative mt-16 w-[460px] max-w-full">
+                    <HeroPhone {...phone} className="glow-lime w-[460px] max-w-full" />
                 </ParallaxElement>
 
                 {/* Floating Decorative Particles - Adjusted positions */}
@@ -94,7 +89,7 @@ export default function Hero() {
 
             {/* Mobile Visual - Bottom Half */}
             <div
-                className="md:hidden relative flex-1 flex items-center justify-center px-8 py-4 min-h-[35vh] bg-gradient-to-b from-transparent to-pedro-light/50"
+                className="md:hidden relative flex-1 flex items-start justify-center overflow-hidden px-8 py-4 min-h-[35vh] bg-gradient-to-b from-transparent to-pedro-light/50"
                 style={{
                     backgroundImage: `url(${backgrounds.heroRight})`,
                     backgroundSize: 'cover',
@@ -104,19 +99,7 @@ export default function Hero() {
             >
                 {/* Mobile Mascot - Smaller and Centered */}
                 <div className="relative">
-                    <div
-                        className="pedro-mascot-bg animate-float will-animate"
-                        style={{
-                            backgroundImage: `url(${mascots.raccoonPhone})`,
-                            width: '280px',
-                            height: '350px',
-                            backgroundSize: 'contain',
-                            backgroundRepeat: 'no-repeat',
-                            backgroundPosition: 'center'
-                        }}
-                        role="img"
-                        aria-label="Pedro mascot with phone"
-                    />
+                    <HeroPhone {...phone} large className="w-[270px]" />
                 </div>
 
                 {/* Mobile Floating Particles - Fewer and Smaller */}

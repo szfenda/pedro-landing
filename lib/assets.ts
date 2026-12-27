@@ -5,7 +5,7 @@ export const backgrounds = {
 } as const;
 
 export const mascots = {
-    raccoonPhone: '/assets/images/mascots/pedro_raccoon_phone.webp',
+    raccoonPhone: '/assets/images/mascots/pedro_raccoon_phone_ekran.webp',
     thumbsUp: '/assets/images/mascots/pedro_thumbs_up.webp',
     smartphone: '/assets/images/mascots/pedro_smartphone.webp',
     peeking: '/assets/images/mascots/pedro_peeking.webp',

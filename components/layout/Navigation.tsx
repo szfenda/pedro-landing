@@ -216,7 +216,7 @@ export default function Navigation() {
                     ) : (
                         <button 
                             onClick={() => router.push('/auth')}
-                            className="btn-brutal btn-brutal-purple px-6 py-3 text-sm hover:-translate-y-1 hover:shadow-brutal-lime transition-all duration-300"
+                            className="px-3 py-2 border-3 border-pedro-dark rounded-button bg-white text-pedro-dark text-sm font-bold hover:shadow-brutal-sm-lime hover:-translate-y-0.5 transition-all duration-300"
                         >
                             {t('nav.login')}
                         </button>
@@ -288,7 +288,7 @@ export default function Navigation() {
                                     router.push('/auth')
                                     setIsMobileMenuOpen(false)
                                 }}
-                                className="btn-brutal btn-brutal-purple w-full mt-4"
+                                className="w-full mt-4 px-6 py-3 border-2 border-white rounded-button text-white font-bold"
                             >
                                 {t('nav.login')}
                             </button>

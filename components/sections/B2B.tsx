@@ -1,7 +1,7 @@
 'use client'
 
 import { businessIcons, functionalIcons } from '@/lib/assets'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useAuth } from '@/lib/auth-context'
 import { useTranslation } from '@/lib/i18n-context'
 import { useRouter } from 'next/navigation'
@@ -9,10 +9,7 @@ import { firmForm } from '@/lib/firmCount'
 
 /** T-106: firmCount = prawdziwa liczba firm z aktywnymi promocjami (serwer); null → licznik ukryty. */
 export default function B2B({ firmCount }: { firmCount: number | null }) {
-    const [count, setCount] = useState(0)
-    const [hasAnimated, setHasAnimated] = useState(false)
     const [isNavigating, setIsNavigating] = useState(false)
-    const sectionRef = useRef<HTMLElement>(null)
     const { user } = useAuth()
     const { t } = useTranslation()
     const router = useRouter()
@@ -33,40 +30,6 @@ export default function B2B({ firmCount }: { firmCount: number | null }) {
         setTimeout(() => setIsNavigating(false), 2000)
     }
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting && !hasAnimated && firmCount) {
-                    setHasAnimated(true)
-                    // Count-up animation
-                    let current = 0
-                    const target = firmCount
-                    const duration = 2000
-                    const increment = target / (duration / 16)
-
-                    const timer = setInterval(() => {
-                        current += increment
-                        if (current >= target) {
-                            setCount(target)
-                            clearInterval(timer)
-                        } else {
-                            setCount(Math.floor(current))
-                        }
-                    }, 16)
-
-                    return () => clearInterval(timer)
-                }
-            },
-            { threshold: 0.3 }
-        )
-
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current)
-        }
-
-        return () => observer.disconnect()
-    }, [hasAnimated, firmCount])
-
     const benefits = [
         t('b2b.benefit1'),
         t('b2b.benefit2'),
@@ -75,7 +38,7 @@ export default function B2B({ firmCount }: { firmCount: number | null }) {
     ]
 
     return (
-        <section ref={sectionRef} id="dla-biznesu" className="relative bg-pedro-lime py-section overflow-hidden">
+        <section id="dla-biznesu" className="relative bg-pedro-lime py-section overflow-hidden">
             {/* Purple Diagonal Clip */}
             <div
                 className="absolute top-0 right-0 w-1/3 h-1/3 bg-pedro-purple"
@@ -145,11 +108,11 @@ export default function B2B({ firmCount }: { firmCount: number | null }) {
                             </span>
                         </button>
 
-                        {/* Count-up Stats (T-106): tylko prawdziwa liczba; odmiana wg docelowej liczby */}
+                        {/* T-106: tylko prawdziwa liczba. T-163: od razu w HTML, bez liczenia od zera */}
                         {firmCount ? (
                             <div className="bg-white/80 backdrop-blur-sm brutal-border rounded-card p-6 inline-block">
                                 <p className="text-3xl font-bold text-pedro-purple">
-                                    {count.toLocaleString('pl-PL')} {t(`b2b.firms.${firmForm(firmCount)}`)}
+                                    {firmCount.toLocaleString('pl-PL')} {t(`b2b.firms.${firmForm(firmCount)}`)}
                                 </p>
                                 <p className="text-sm text-gray-600 mt-2">{t(`b2b.firmsTail.${firmForm(firmCount)}`)}</p>
                             </div>
