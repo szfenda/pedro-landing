@@ -67,7 +67,7 @@ export default async function Home() {
                 <B2B firmCount={firmCount} />
                 <SocialProof />
                 <FAQ />
-                <Download />
+                <Download promoCount={promosToday?.total} />
                 <Contact />
             </main>
             <Footer />

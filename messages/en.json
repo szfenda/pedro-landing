@@ -109,7 +109,8 @@
   "download": {
     "title1": "Try PEDRO",
     "title2": "and hunt for deals",
-    "subtitle": "Join thousands of users already saving with Pedro",
+    "subtitle": "Over {count} deals from the Tricity area in one place",
+    "subtitleNoCount": "Deals from the Tricity area in one place",
     "benefit1": "100% free",
     "benefit2": "No ads",
     "benefit3": "Always up to date"

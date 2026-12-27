@@ -109,7 +109,8 @@
   "download": {
     "title1": "Wypróbuj PEDRO",
     "title2": "i poluj na promki",
-    "subtitle": "Dołącz do tysięcy użytkowników, którzy już oszczędzają z Pedrem",
+    "subtitle": "Ponad {count} promocji z Trójmiasta w jednym miejscu",
+    "subtitleNoCount": "Promocje z Trójmiasta w jednym miejscu",
     "benefit1": "100% za darmo",
     "benefit2": "Bez reklam",
     "benefit3": "Zawsze aktualne"

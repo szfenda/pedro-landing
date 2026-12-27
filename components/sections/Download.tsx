@@ -6,9 +6,12 @@ import { useRipple } from '@/hooks/useRipple'
 import { useTranslation } from '@/lib/i18n-context'
 import { webAppLink, webAppLinkClick } from '@/lib/appLink'
 
-export default function Download() {
+/** `promoCount`: liczba aktualnych promocji (Z-171), zaokrąglana w dół do setek; brak danych → zdanie bez liczby. */
+export default function Download({ promoCount }: { promoCount?: number }) {
     const createRipple = useRipple()
     const { t } = useTranslation()
+
+    const hundreds = Math.floor(((promoCount ?? 0) - 1) / 100) * 100
 
     const benefits = [
         t('download.benefit1'),
@@ -35,7 +38,7 @@ export default function Download() {
                     </h2>
 
                     <p className="text-xl text-white/90 mb-12 max-w-2xl mx-auto">
-                        {t('download.subtitle')}
+                        {hundreds > 0 ? t('download.subtitle', { count: hundreds }) : t('download.subtitleNoCount')}
                     </p>
 
                     {/* CTA: web-app (T-004). Sklepy — wkrótce (D-001) */}
