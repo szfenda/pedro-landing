@@ -12,21 +12,22 @@ import sharp from 'sharp'
 
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const root = resolve(import.meta.dirname, '../..')
-const mascot = (name) => `data:image/png;base64,${readFileSync(join(root, `public/assets/images/mascots/${name}.png`)).toString('base64')}`
+const szop = `data:image/webp;base64,${readFileSync(join(root, 'public/assets/images/szop/szop.webp')).toString('base64')}`
 
+/** Barwy jak w lib/okazje.ts */
 const IMAGES = {
-    pedro: { title: 'Promocje lokalnych firm', sub: 'Gdańsk, Gdynia, Sopot i okolice', bg: '#6C5CE7', fg: '#fff', mascot: 'pedro_thumbs_up' },
-    ferie: { title: 'Ferie 2027 w Trójmieście', sub: '1–14 lutego: gdzie taniej z dziećmi', bg: '#BFE6FF', fg: '#2D3436', mascot: 'pedro_thumbs_up' },
-    walentynki: { title: 'Walentynki 2027 w Trójmieście', sub: 'Niedziela, 14 lutego: oferty dla dwojga', bg: '#FF7675', fg: '#2D3436', mascot: 'pedro_thumbs_up' },
-    szop: { title: 'Poszukiwany szop', sub: 'Kradnie ceny w Gdańsku, Gdyni i Sopocie', bg: '#F7F9FC', fg: '#2D3436', mascot: 'pedro_hunting' },
+    pedro: { title: 'Promocje lokalnych firm', sub: 'Gdańsk, Gdynia, Sopot i okolice', bg: '#6C5CE7' },
+    ferie: { title: 'Ferie 2027 w Trójmieście', sub: '1–14 lutego: gdzie taniej z dziećmi', bg: '#0A5F94' },
+    walentynki: { title: 'Walentynki 2027 w Trójmieście', sub: 'Niedziela, 14 lutego: oferty dla dwojga', bg: '#B80F3E' },
+    szop: { title: 'Poszukiwany szop', sub: 'Kradnie ceny w Gdańsku, Gdyni i Sopocie', bg: '#16102B' },
 }
 
-const html = ({ title, sub, bg, fg, mascot: m }) => `<!doctype html><html lang="pl"><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@700&display=block" rel="stylesheet">
-<style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:${bg};color:${fg};border:14px solid #2D3436;display:flex;align-items:center;overflow:hidden;font-family:Inter}
-div{width:700px;padding-left:56px}h1{font:400 74px/1.12 'Dela Gothic One'}p{font-size:32px;line-height:1.3;margin-top:26px}
-b{display:inline-block;margin-top:34px;background:#CCFF00;color:#2D3436;border:4px solid #2D3436;border-radius:14px;padding:12px 26px;font-size:32px}
-img{width:460px;height:560px;object-fit:contain}</style><div><h1>${title}</h1><p>${sub}</p><b>pedro.app</b></div><img src="${mascot(m)}">`
+const html = ({ title, sub, bg }) => `<!doctype html><html lang="pl"><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&display=block" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:${bg};color:#fff;display:flex;overflow:hidden;font-family:'Schibsted Grotesk'}
+div{width:700px;padding:0 40px 0 64px;align-self:center}h1{font-size:88px;font-weight:800;line-height:.96;letter-spacing:-.045em}p{font-size:32px;font-weight:600;line-height:1.3;margin-top:28px}
+b{display:inline-block;margin-top:36px;background:#CCFF00;color:#16102B;border-radius:3px;padding:12px 22px;font-size:32px;font-weight:800;letter-spacing:-.02em}
+figure{width:500px;height:630px;overflow:hidden;background:#f1eff0}img{width:700px;margin-left:-98px}</style><div><h1>${title}</h1><p>${sub}</p><b>pedro.app</b></div><figure><img src="${szop}"></figure>`
 
 const dir = mkdtempSync(join(tmpdir(), 'pedro-og-'))
 for (const [name, def] of Object.entries(IMAGES)) {
