@@ -461,6 +461,9 @@
     "support": "Masz pytania? Skontaktuj się z nami:"
   },
   "settingsPage": {
+    "deletedTitle": "Konto usunięte",
+    "deletedText": "Twoje konto i dane zostały trwale usunięte.",
+    "deletedLink": "Strona główna",
     "title": "Ustawienia konta",
     "subtitle": "Zarządzaj swoimi danymi osobowymi, bezpieczeństwem i ustawieniami biznesu",
     "loading": "Ładowanie ustawień...",

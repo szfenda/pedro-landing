@@ -1,8 +1,9 @@
 'use client'
 
 import { useAuth } from '@/lib/auth-context'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { EmailAuthProvider, reauthenticateWithCredential, signOut } from 'firebase/auth'
 import { auth, db } from '@/lib/firebase'
 import { doc, query, where, collection, getDocs } from 'firebase/firestore'
@@ -22,9 +23,12 @@ export default function SettingsPage() {
   const [partner, setPartner] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  // Po usunięciu konta zostajemy na potwierdzeniu zamiast przenosić na logowanie
+  const deletedRef = useRef(false)
+  const [deleted, setDeleted] = useState(false)
 
   useEffect(() => {
-    if (authLoading) return
+    if (authLoading || deletedRef.current) return
 
     if (!user) {
       router.push('/auth')
@@ -170,9 +174,22 @@ export default function SettingsPage() {
     }
     if (!ok) throw new Error(result?.message || 'Wystąpił błąd podczas usuwania konta')
 
+    deletedRef.current = true
+    setDeleted(true)
     await signOut(auth).catch(() => {})
-    router.push('/')
     return result
+  }
+
+  if (deleted) {
+    return (
+      <main className="min-h-screen bg-pedro-light flex items-center justify-center px-6">
+        <div className="text-center" role="status">
+          <h1 className="font-headline text-3xl font-bold text-pedro-dark mb-4">{t('settingsPage.deletedTitle')}</h1>
+          <p className="text-lg text-gray-600 mb-8">{t('settingsPage.deletedText')}</p>
+          <Link href="/" className="text-pedro-purple font-bold underline">{t('settingsPage.deletedLink')}</Link>
+        </div>
+      </main>
+    )
   }
 
   if (authLoading || loading) {

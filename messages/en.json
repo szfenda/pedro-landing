@@ -461,6 +461,9 @@
     "support": "Have questions? Contact us:"
   },
   "settingsPage": {
+    "deletedTitle": "Account deleted",
+    "deletedText": "Your account and data have been permanently deleted.",
+    "deletedLink": "Home page",
     "title": "Account settings",
     "subtitle": "Manage your personal data, security, and business settings",
     "loading": "Loading settings...",
