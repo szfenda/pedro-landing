@@ -1,10 +1,12 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { auth } from '@/lib/firebase'
+import { setAuthCookie } from '@/lib/auth-context'
 import { loginSchema, type LoginFormData } from '@/lib/validations'
 import BrutalInput from '@/components/ui/BrutalInput'
 import BrutalButton from '@/components/ui/BrutalButton'
@@ -42,7 +44,9 @@ export default function LoginTab({
     setError(null)
 
     try {
-      await signInWithEmailAndPassword(auth, data.email, data.password)
+      const { user } = await signInWithEmailAndPassword(auth, data.email, data.password)
+      // ciasteczko przed przejściem dalej, inaczej middleware cofa do logowania
+      await setAuthCookie(user)
       onSuccess()
     } catch (error: any) {
       console.error('Login error:', error)
@@ -70,8 +74,8 @@ export default function LoginTab({
 
   return (
     <div className="space-y-6">
-      <div className="text-center">
-        <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-2">
+      <div>
+        <h2 className="text-xl font-bold text-pedro-dark mb-1">
           {t('auth.login.title')}
         </h2>
         <p className="text-gray-600">
@@ -139,15 +143,15 @@ export default function LoginTab({
         </p>
       </div>
 
-      <div className="text-xs text-gray-500 text-center">
+      <div className="text-sm text-gray-600">
         {t('auth.login.termsNotice')}{' '}
-        <a href="#" className="underline hover:text-pedro-purple">
+        <Link href="/legal/regulamin/" className="underline hover:text-pedro-purple">
           {t('auth.login.termsLink')}
-        </a>{' '}
+        </Link>{' '}
         {t('auth.login.and')}{' '}
-        <a href="#" className="underline hover:text-pedro-purple">
+        <Link href="/legal/polityka-prywatnosci/" className="underline hover:text-pedro-purple">
           {t('auth.login.privacyLink')}
-        </a>
+        </Link>
         .
       </div>
     </div>

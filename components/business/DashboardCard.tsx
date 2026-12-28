@@ -25,14 +25,14 @@ export default function DashboardCard({
   return (
     <div
       className={cn(
-        'bg-white brutal-border rounded-card shadow-brutal-purple p-6',
+        'bg-white brutal-border rounded-card p-6',
         'transition-all duration-300',
         className
       )}
     >
       {/* Card Header */}
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="font-headline text-xl font-bold text-pedro-dark">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h3 className="text-xl font-bold text-pedro-dark">
           {title}
         </h3>
         {actions && (
@@ -52,7 +52,6 @@ export default function DashboardCard({
 
         {error ? (
           <div className="text-center py-8">
-            <div className="text-4xl mb-4">⚠️</div>
             <p className="text-pedro-pink font-medium mb-2">{t('dashboardCard.error')}</p>
             <p className="text-gray-600 text-sm">{error}</p>
           </div>

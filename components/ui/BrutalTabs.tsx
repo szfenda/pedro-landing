@@ -18,12 +18,12 @@ interface BrutalTabsProps {
   className?: string
 }
 
-export default function BrutalTabs({ 
-  tabs, 
-  defaultTab, 
+export default function BrutalTabs({
+  tabs,
+  defaultTab,
   activeTab: controlledTab,
-  onTabChange, 
-  className 
+  onTabChange,
+  className
 }: BrutalTabsProps) {
   const [internalTab, setInternalTab] = useState(defaultTab || tabs[0]?.id)
   const activeTab = controlledTab ?? internalTab
@@ -37,34 +37,23 @@ export default function BrutalTabs({
 
   return (
     <div className={cn('space-y-6', className)}>
-      {/* Tab Navigation */}
-      <div className="flex gap-2 p-2 bg-gray-100 rounded-card brutal-border">
+      <div className="grid grid-flow-col auto-cols-fr border-b border-pedro-dark/20">
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            type="button"
+            aria-pressed={activeTab === tab.id}
             onClick={() => handleTabChange(tab.id)}
             className={cn(
-              'px-6 py-3 rounded-button font-bold transition-all duration-300',
-              'brutal-border',
-              activeTab === tab.id
-                ? 'bg-pedro-lime text-pedro-dark shadow-brutal-sm-purple'
-                : 'bg-white text-pedro-dark hover:-translate-y-1 hover:shadow-brutal-sm-lime'
+              'min-h-[48px] px-3 font-bold border-b-[3px] -mb-px',
+              activeTab === tab.id ? 'border-pedro-purple text-pedro-dark' : 'border-transparent text-gray-600 hover:text-pedro-dark'
             )}
           >
             {tab.label}
           </button>
         ))}
       </div>
-
-      {/* Tab Content */}
-      <div className="min-h-[400px]">
-        <div
-          key={activeTab}
-          className="animate-in fade-in slide-in-from-right-2 duration-300"
-        >
-          {activeTabContent}
-        </div>
-      </div>
+      <div key={activeTab}>{activeTabContent}</div>
     </div>
   )
 }

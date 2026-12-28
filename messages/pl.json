@@ -1,14 +1,5 @@
 {
   "nav": {
-    "promos": "Promocje",
-    "about": "O nas",
-    "features": "Funkcje",
-    "download": "Wypróbuj",
-    "contact": "Kontakt",
-    "login": "Zaloguj",
-    "myAccount": "Moje konto",
-    "dashboard": "Dashboard",
-    "settings": "Ustawienia",
     "logout": "Wyloguj",
     "backToHome": "Wróć na stronę główną"
   },
@@ -18,104 +9,7 @@
     "promos": "Zobacz promocje",
     "app": "Otwórz PEDRO w przeglądarce"
   },
-  "hero": {
-    "cta": "Zobacz promocje w Trójmieście",
-    "subtitle": {
-      "one": "{count} aktualna promocja",
-      "few": "{count} aktualne promocje",
-      "many": "{count} aktualnych promocji"
-    },
-    "subtitleTail": "z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
-    "subtitleNoCount": "Aktualne promocje z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
-    "insteadOf": "zamiast",
-    "phoneAlt": "Szop Pedro z telefonem, na ekranie aktualne promocje z Trójmiasta",
-    "line1": "PEDRO NIE",
-    "line2": "PRZEPŁACA.",
-    "line3": "PEDRO POLUJE",
-    "line4": "NA PROMKI",
-    "openWebApp": "Otwórz PEDRO w przeglądarce",
-    "openWebAppShort": "Otwórz PEDRO",
-    "storesSoon": "Aplikacje na Androida i iOS — wkrótce"
-  },
-  "promosToday": {
-    "title": "Promki na dziś",
-    "subtitle": "Prawdziwe promocje z Gdańska, sprawdzone u źródła. Teraz aktualnych: {count}.",
-    "until": "do {date}",
-    "untilFurtherNotice": "do odwołania",
-    "seeAll": "Zobacz wszystkie {count} →"
-  },
-  "about": {
-    "title": "Co to jest PEDRO?",
-    "description1": "PEDRO to twój osobisty asystent promocji, który pokazuje Ci najlepsze okazje w Twojej okolicy.",
-    "description2": "Zapomnij o przeglądaniu dziesiątek aplikacji i gazetach reklamowych. Pedro poluje na promki za Ciebie!",
-    "benefit1": "Lokalnie (Twoja dzielnica)",
-    "benefit2": "Bez spamu (tylko realne promki)",
-    "benefit3": "Prosto do źródła (warunki sprawdzisz na stronie firmy)"
-  },
-  "features": {
-    "title": "Trzy proste kroki do oszczędności",
-    "search": {
-      "title1": "Lokalny",
-      "title2": "Radar",
-      "badge": "Twoja dzielnica",
-      "description": "Tylko promocje w Twoim otoczeniu. Zero spamu, zero przejażdżek na drugi koniec miasta."
-    },
-    "wallet": {
-      "title1": "Tylko",
-      "title2": "aktualne",
-      "description": "Sprawdzamy promocje u źródła i usuwamy te, które się skończyły."
-    },
-    "qr": {
-      "title1": "Wybierasz",
-      "title2": "i idziesz",
-      "description": "Przy ofercie masz warunki i link do firmy. Niektóre firmy dają też kupon z kodem QR."
-    }
-  },
-  "b2b": {
-    "title1": "Masz lokalny biznes?",
-    "title2": "Zatrudnij Pedra.",
-    "description": "Pedro znajduje dla Ciebie klientów, którzy są tuż obok. Żadnych banerów, żadnej nachodliwej reklamy – tylko ludzie szukający właśnie Twojej oferty.",
-    "benefit1": "Płacisz tylko za efekt, nie za klik",
-    "benefit2": "Docierasz do klientów w Twojej okolicy",
-    "benefit3": "Prosty panel – dodajesz promkę w 2 minuty",
-    "benefit4": "Widzisz na żywo, kto skanuje Twoje kody",
-    "cta": "Dodaj swoją firmę",
-    "redirecting": "Przekierowywanie...",
-    "firms": {
-      "one": "lokalna firma",
-      "few": "lokalne firmy",
-      "many": "lokalnych firm"
-    },
-    "firmsTail": {
-      "one": "z Trójmiasta ma już promocje w PEDRO",
-      "few": "z Trójmiasta mają już promocje w PEDRO",
-      "many": "z Trójmiasta ma już promocje w PEDRO"
-    }
-  },
-  "faq": {
-    "title": "Często zadawane pytania",
-    "subtitle": "Wszystko, co musisz wiedzieć o PEDRO",
-    "questions": {
-      "q1": { "question": "Jak działa PEDRO?", "answer": "PEDRO automatycznie znajduje najlepsze promocje w Twojej okolicy. Wystarczy otworzyć aplikację, a Pedro pokaże Ci aktualne okazje w pobliskich sklepach i lokalach." },
-      "q2": { "question": "Czy aplikacja jest darmowa?", "answer": "Tak! PEDRO jest całkowicie darmowy dla użytkowników. Zarabiamy na partnerstwach z lokalnymi biznesami." },
-      "q3": { "question": "Jak skorzystać z promocji?", "answer": "Otwórz ofertę, sprawdź warunki i pokaż się w firmie albo wejdź na jej stronę. Kupon z kodem QR mają tylko oferty dodane przez firmy w PEDRO." },
-      "q4": { "question": "Czy mogę korzystać offline?", "answer": "Zapisane kupony możesz używać offline. Do przeglądania nowych promocji potrzebne jest połączenie z internetem." },
-      "q5": { "question": "Jak mogę dodać swoją firmę?", "answer": "Kliknij \"Dodaj swoją firmę\" w sekcji dla biznesu lub skontaktuj się z nami. Proces dodawania promocji jest prosty i zajmuje około 2 minut." },
-      "q6": { "question": "Czy PEDRO jest dostępne poza Trójmiastem?", "answer": "Obecnie skupiamy się na Gdańsku, Gdyni i Sopocie. Jednak już niedługo rozszerzamy działalność na inne miasta w Polsce!" }
-    }
-  },
-  "download": {
-    "title1": "Wypróbuj PEDRO",
-    "title2": "i poluj na promki",
-    "subtitle": "Ponad {count} promocji z Trójmiasta w jednym miejscu",
-    "subtitleNoCount": "Promocje z Trójmiasta w jednym miejscu",
-    "benefit1": "100% za darmo",
-    "benefit2": "Bez reklam",
-    "benefit3": "Zawsze aktualne"
-  },
   "contact": {
-    "title": "Skontaktuj się",
-    "subtitle": "Masz pytania? Chętnie pomożemy!",
     "form": {
       "name": "Imię",
       "namePlaceholder": "Twoje imię",
@@ -128,12 +22,10 @@
       "sent": "Wysłano ✓"
     },
     "success": {
-      "title": "Dziękujemy! 🎉",
+      "title": "Dziękujemy!",
       "message": "Twoja wiadomość została wysłana. Odpowiemy najszybciej jak to możliwe."
     },
-    "error": "Wystąpił błąd. Spróbuj ponownie.",
-    "reportBusiness": "Brakuje firmy w PEDRO?",
-    "reportBusinessLink": "Zgłoś ją tutaj →"
+    "error": "Wystąpił błąd. Spróbuj ponownie."
   },
   "zglos": {
     "badge": "Zgłoś biznes",
@@ -166,7 +58,7 @@
     "privacy": "E-mail jest nieobowiązkowy i używamy go tylko do podziękowania. Szczegóły:",
     "privacyLink": "polityka prywatności",
     "success": {
-      "title": "Dzięki! Pedro już węszy 🦝",
+      "title": "Dzięki! Pedro już węszy",
       "message": "Zgłoszenie dotarło. Sprawdzimy stronę firmy i jej promocje — jeśli są aktualne, pojawią się w PEDRO.",
       "open": "Otwórz PEDRO",
       "another": "Zgłoś kolejną firmę"
@@ -181,19 +73,7 @@
     }
   },
   "footer": {
-    "description1": "Twój osobisty asystent promocji.",
-    "description2": "Poluj na promki, oszczędzaj pieniądze.",
-    "links": "Linki",
-    "terms": "Regulamin",
-    "privacy": "Polityka Prywatności",
-    "contact": "Kontakt",
-    "forBusiness": "Dla Biznesu",
-    "followUs": "Śledź nas",
-    "madeWith": "Made with 🍕 in Gdańsk",
-    "promos": "Promocje w Trójmieście",
-    "report": "Zgłoś firmę",
-    "dbProtected": "Baza promocji chroniona prawem",
-    "pedroBubble": "Do zobaczenia! 👋"
+    "promos": "Promocje w Trójmieście"
   },
   "auth": {
     "joinTitle": "Dołącz do PEDRO",
@@ -272,6 +152,13 @@
       "genericRegister": "Wystąpił błąd podczas rejestracji. Spróbuj ponownie.",
       "resetTooMany": "Zbyt wiele prób. Spróbuj ponownie później.",
       "genericReset": "Wystąpił błąd. Spróbuj ponownie."
+    },
+    "intro": {
+      "introTitle": "Wróć po swoje promocje",
+      "introText": "Konto zapamięta Twoje ulubione oferty i kupony.",
+      "chip1": "Za darmo",
+      "chip2": "Jedno konto na stronie i w aplikacji",
+      "chip3": "Oferty obejrzysz też bez konta"
     }
   },
   "business": {
@@ -332,7 +219,7 @@
         "descriptionHelper": "Minimum 10 znaków"
       },
       "cancel": "Anuluj",
-      "submitCreate": "Zapisz i przejdź do płatności",
+      "submitCreate": "Zapisz firmę",
       "submitEdit": "Zapisz zmiany",
       "configLoading": "Ładowanie konfiguracji systemu...",
       "loginRequired": "Musisz być zalogowany aby dodać biznes.",
@@ -385,8 +272,8 @@
       "allSettings": "Wszystkie ustawienia",
       "manageData": "Zarządzaj danymi biznesu",
       "manageDescription": "Edytuj informacje o firmie, dane kontaktowe i opis biznesu.",
-      "editBusiness": "✏️ Edytuj dane biznesu",
-      "accountSettings": "⚙️ Ustawienia konta",
+      "editBusiness": "Edytuj dane biznesu",
+      "accountSettings": "Ustawienia konta",
       "tip": "Regularne aktualizowanie danych biznesu pomaga klientom znaleźć Cię łatwiej."
     },
     "info": {
@@ -470,7 +357,9 @@
     "businessData": "Dane biznesu",
     "dangerZone": "Strefa niebezpieczna",
     "loadError": "Wystąpił błąd podczas ładowania danych.",
-    "support": "Masz pytania? Skontaktuj się z nami:"
+    "support": "Masz pytania? Skontaktuj się z nami:",
+    "wrongPassword": "Obecne hasło jest nieprawidłowe.",
+    "confirmFailed": "Nie udało się potwierdzić hasła. Spróbuj ponownie za chwilę."
   },
   "userSettings": {
     "currentEmail": "Aktualny email",
@@ -517,7 +406,7 @@
     "strengthGood": "Dobre",
     "strengthVeryGood": "Bardzo dobre",
     "strengthTip": "Wskazówki: użyj dużych i małych liter, cyfr oraz znaków specjalnych",
-    "tipsTitle": "💡 Wskazówki bezpieczeństwa",
+    "tipsTitle": "Wskazówki bezpieczeństwa",
     "tip1": "Używaj unikalnego hasła dla każdego konta",
     "tip2": "Hasło powinno mieć co najmniej 12 znaków",
     "tip3": "Włącz dwuskładnikową autoryzację (wkrótce dostępna)",
@@ -540,9 +429,9 @@
     "betaFree": "Beta Free",
     "verificationPending": "Weryfikacja w toku",
     "businessDescription": "Opis biznesu",
-    "editBusiness": "✏️ Edytuj dane biznesu",
-    "goToDashboard": "📊 Przejdź do dashboardu",
-    "infoTitle": "ℹ️ Informacje",
+    "editBusiness": "Edytuj dane biznesu",
+    "goToDashboard": "Przejdź do dashboardu",
+    "infoTitle": "Informacje",
     "info1": "Dane biznesu można edytować w dowolnym momencie",
     "info2": "Zmiany w danych mogą wymagać ponownej weryfikacji",
     "info3": "Promocje i kupony dodajesz w aplikacji PEDRO: app.pedro.app (działa w przeglądarce)",
@@ -551,18 +440,18 @@
   "dangerZone": {
     "deleteBusiness": "Usuń biznes",
     "deleteBusinessDescription": "Usuwa dane biznesu, anuluje subskrypcję, ale zachowuje konto użytkownika.",
-    "deleteBusinessConfirmTitle": "⚠️ Potwierdzenie usunięcia biznesu",
+    "deleteBusinessConfirmTitle": "Potwierdzenie usunięcia biznesu",
     "deleteBusinessWarning": "Ta operacja spowoduje:",
     "deleteBusinessItem1": "Usunięcie wszystkich danych biznesu",
     "deleteBusinessItem2": "Anulowanie aktywnej subskrypcji Stripe",
     "deleteBusinessItem3": "Utratę dostępu do dashboardu biznesu",
     "deleteBusinessItem4": "Usunięcie wszystkich ofert i kuponów",
-    "deleteBusinessSafe": "✅ Twoje konto użytkownika zostanie zachowane",
+    "deleteBusinessSafe": "Twoje konto użytkownika zostanie zachowane",
     "deleteBusinessInput": "Wpisz 'USUŃ BIZNES' aby potwierdzić",
-    "deleteBusinessSubmit": "🗑️ Usuń biznes",
+    "deleteBusinessSubmit": "Usuń biznes",
     "deleteAccount": "Usuń konto",
     "deleteAccountDescription": "Trwale usuwa konto i wszystkie powiązane dane. Ta operacja jest nieodwracalna.",
-    "deleteAccountConfirmTitle": "⚠️ UWAGA: Ta operacja jest nieodwracalna!",
+    "deleteAccountConfirmTitle": "UWAGA: Ta operacja jest nieodwracalna!",
     "deleteAccountWarning": "Usunięcie konta spowoduje:",
     "deleteAccountItem1": "Trwałe usunięcie konta użytkownika",
     "deleteAccountItem2": "Usunięcie wszystkich danych osobowych",
@@ -574,9 +463,9 @@
     "deleteAccountPasswordPlaceholder": "Wpisz swoje hasło",
     "deleteAccountPasswordHelper": "Wymagane do potwierdzenia tożsamości",
     "deleteAccountInput": "Wpisz 'USUŃ' aby potwierdzić",
-    "deleteAccountSubmit": "🗑️ Usuń konto na zawsze",
+    "deleteAccountSubmit": "Usuń konto na zawsze",
     "cancel": "Anuluj",
-    "safetyTitle": "🛡️ Bezpieczeństwo danych",
+    "safetyTitle": "Bezpieczeństwo danych",
     "safetyDescription": "Wszystkie operacje usuwania są nieodwracalne i wykonywane natychmiast. Upewnij się, że masz kopie zapasowe ważnych danych przed kontynuowaniem."
   },
   "noBusiness": {
@@ -636,5 +525,217 @@
     "close": "Zamknij",
     "retry": "Spróbuj ponownie",
     "required": "*"
+  },
+  "strona": {
+    "kategorie": {
+      "1": "Restauracje",
+      "2": "Uroda",
+      "3": "Zdrowie",
+      "4": "Rozrywka",
+      "5": "Sport",
+      "6": "Turystyka",
+      "7": "Zakupy",
+      "8": "Usługi",
+      "9": "Auto"
+    },
+    "miasta": {
+      "": "Całe Trójmiasto",
+      "gdansk": "Gdańsk",
+      "gdynia": "Gdynia",
+      "sopot": "Sopot",
+      "okolice": "Okolice"
+    },
+    "wMiescie": {
+      "gdansk": "w Gdańsku",
+      "gdynia": "w Gdyni",
+      "sopot": "w Sopocie",
+      "okolice": "w okolicach"
+    },
+    "menu": {
+      "glowne": "Główne",
+      "promocje": "Promocje",
+      "okazje": "Okazje",
+      "mapa": "Mapa",
+      "firmy": "Dla firm",
+      "otworz": "Otwórz PEDRO",
+      "zaloguj": "Zaloguj się",
+      "konto": "Moje konto",
+      "jezyk": "Zmień język na angielski",
+      "jezykSkrot": "EN",
+      "rozwin": "Otwórz menu",
+      "zwin": "Zamknij menu",
+      "start": "PEDRO, strona główna"
+    },
+    "zKarta": "Potrzebna {karta}",
+    "doDnia": "do {data}",
+    "doOdwolania": "do odwołania",
+    "promocje": {
+      "one": "{count} promocja",
+      "few": "{count} promocje",
+      "many": "{count} promocji"
+    },
+    "oferty": {
+      "one": "{count} oferta",
+      "few": "{count} oferty",
+      "many": "{count} ofert"
+    },
+    "start": {
+      "opis": "z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
+      "opisBezLiczby": "Promocje lokalnych firm z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
+      "wszystkie": "Zobacz wszystkie oferty",
+      "miasto": "Wybierz miasto",
+      "naDzis": "Oferty na dziś",
+      "dolny": {
+        "one": "Zobacz ofertę",
+        "few": "Zobacz wszystkie {count} oferty",
+        "many": "Zobacz wszystkie {count} ofert"
+      }
+    },
+    "okazja": {
+      "pomysl": "Wybierz pomysł",
+      "pomysly": "Pomysły",
+      "oferty": "Oferty",
+      "lista": "Zobacz całą listę",
+      "poprzednie": "Poprzednie",
+      "nastepne": "Następne",
+      "nadchodzi": "Co nas czeka",
+      "nadchodziOpis": "Na każdą okazję zbieramy osobną listę ofert. Te już się zapełniają.",
+      "dochodza": "Nowe oferty dochodzą na bieżąco."
+    },
+    "rubryki": {
+      "tytul": "Dziś w każdej kategorii"
+    },
+    "gdzie": {
+      "tytul": "Wybierz miasto",
+      "mapa": "Zobacz oferty na mapie"
+    },
+    "coTo": {
+      "tytul": "Co to jest PEDRO",
+      "definicja": "PEDRO to darmowa strona i aplikacja z aktualnymi promocjami lokalnych firm z Gdańska, Gdyni, Sopotu i okolic. Zbieramy je ze stron i ogłoszeń firm, sprawdzamy codziennie i usuwamy, gdy się kończą.",
+      "szop": "Szop Pedro w fioletowej bluzie z kapturem",
+      "k1": "Wybierz miasto albo okazję",
+      "k1o": "Oferty z okolicy zobaczysz na liście albo na mapie.",
+      "k2": "Sprawdź cenę, warunki i datę",
+      "k2o": "Przy każdej ofercie jest link do źródła i dzień, w którym ją sprawdziliśmy.",
+      "k3": "Idź do firmy albo wejdź na jej stronę",
+      "k3o": "Płacisz w firmie, nie u nas. Niektóre firmy dają też kupon z kodem QR."
+    },
+    "firmy": {
+      "tytul": "Masz firmę w Trójmieście? Dodaj swoją promocję",
+      "licznik": {
+        "one": "W PEDRO są dziś promocje {count} firmy.",
+        "few": "W PEDRO są dziś promocje {count} firm.",
+        "many": "W PEDRO są dziś promocje {count} firm."
+      },
+      "beta": "W becie bezpłatnie, bez zobowiązań.",
+      "dodaj": "Dodaj swoją firmę",
+      "popraw": "Twoja promocja już tu jest? Popraw ją lub usuń",
+      "p1": "Oferta trafia do ludzi, którzy szukają czegoś w okolicy.",
+      "p2": "Dodanie promocji w panelu zajmuje około 2 minut.",
+      "p3": "Możesz dać klientom kupon z kodem QR i widzieć, ile osób z niego skorzystało."
+    },
+    "faq": {
+      "tytul": "Częste pytania",
+      "q1": "Co to jest PEDRO?",
+      "a1": "To strona i aplikacja z aktualnymi promocjami lokalnych firm: restauracji, salonów, siłowni, muzeów, sklepów i hoteli z Trójmiasta i okolic.",
+      "q2": "Czy PEDRO jest darmowe i czy trzeba mieć konto?",
+      "a2": "Jest darmowe. Oferty obejrzysz bez konta i bez instalowania, w telefonie i na komputerze. Konto przydaje się do zapisywania ulubionych i kuponów.",
+      "q3": "Skąd są promocje i jak je sprawdzacie?",
+      "a3": "Ze stron i ogłoszeń samych firm. Przy każdej ofercie jest link do źródła i data sprawdzenia. Gdy firma kończy promocję, usuwamy ją z listy.",
+      "q4": "W jakich miastach działa PEDRO?",
+      "a4": "W Gdańsku, Gdyni i Sopocie oraz w okolicy, między innymi w Rumi, Redzie, Wejherowie i Pruszczu Gdańskim.",
+      "q5": "Jak skorzystać z promocji?",
+      "a5": "Otwórz ofertę, sprawdź warunki i pokaż się w firmie albo wejdź na jej stronę. Kupon z kodem QR mają tylko oferty dodane przez firmy w PEDRO.",
+      "q6": "Jak dodać, poprawić lub usunąć promocję firmy?",
+      "a6": "Załóż konto firmy i dodaj promocję w panelu, w becie bezpłatnie. Żeby poprawić lub usunąć ofertę, którą znaleźliśmy sami, napisz na kontakt@pedro.app."
+    },
+    "final": {
+      "tytul": "Wszystkie oferty w Twoim telefonie",
+      "opis": "PEDRO działa w przeglądarce. Możesz dodać je do ekranu głównego i otwierać jak zwykłą aplikację.",
+      "wkrotce": "Aplikacje na Androida i iOS wkrótce."
+    },
+    "stopka": {
+      "opis": "Promocje lokalnych firm z Trójmiasta.",
+      "strona": "Strona",
+      "firma": "Dla firm",
+      "my": "PEDRO w sieci",
+      "kontakt": "Kontakt",
+      "zglos": "Zgłoś firmę",
+      "panel": "Panel firmy",
+      "regulamin": "Regulamin",
+      "prywatnosc": "Polityka prywatności",
+      "cookies": "Ustawienia cookies",
+      "baza": "Baza promocji chroniona prawem",
+      "szop": "Szop kradnie ceny"
+    },
+    "kontakt": {
+      "tytul": "Napisz do nas",
+      "opis": "Pytanie, błąd w ofercie, współpraca? Napisz.",
+      "email": "Możesz też napisać na",
+      "firma": "Brakuje firmy w PEDRO?",
+      "firmaLink": "Zgłoś ją tutaj"
+    },
+    "mapa": {
+      "tytul": "Mapa promocji w Trójmieście",
+      "opis": "na mapie. Dotknij ceny albo kropki, żeby zobaczyć ofertę.",
+      "kategoria": "Kategoria",
+      "okazja": "Okazja",
+      "wszystkieKat": "Wszystkie kategorie",
+      "wszystkieOk": "Wszystkie oferty",
+      "pusto": "Tu nie ma dziś takich ofert. Zmień kategorię albo wybierz całe Trójmiasto.",
+      "wczytuje": "Wczytuję oferty…",
+      "blad": "Nie udało się wczytać mapy. Listy ofert są niżej.",
+      "jeszcze": "Spróbuj ponownie",
+      "legenda": "Jedna kropka to jedna oferta",
+      "przyblizone": "Położenie przybliżone, dokładny adres jest w ofercie.",
+      "linia": "Linia brzegowa: ©",
+      "przybliz": "Przybliż",
+      "oddal": "Oddal",
+      "obszar": "Mapa ofert",
+      "lista": "Oferty na mapie",
+      "zatoka": "Zatoka Gdańska",
+      "bezMapy": "Wolisz listę?",
+      "wiecej": {
+        "one": "Pokazujemy {pokazane} z {count} oferty. Przybliż mapę.",
+        "few": "Pokazujemy {pokazane} z {count} ofert. Przybliż mapę.",
+        "many": "Pokazujemy {pokazane} z {count} ofert. Przybliż mapę."
+      },
+      "zamiast": "zamiast"
+    }
+  },
+  "okazje": {
+    "zwykly": {
+      "naglowek": "Trójmiasto za mniej"
+    },
+    "ferie": {
+      "nazwa": "Ferie",
+      "naglowek": "Ferie w Trójmieście",
+      "termin": "1–14 lutego 2027",
+      "wstep": "Lodowiska, sale zabaw, muzea i noclegi taniej. Dla mieszkańców i dla gości.",
+      "sekcje": {
+        "za-darmo": "Za darmo",
+        "z-dzieckiem": "Z dzieckiem",
+        "pod-dachem": "Pod dachem",
+        "sport": "Sport i ruch",
+        "noclegi": "Noclegi",
+        "pozostale": "Pozostałe"
+      }
+    },
+    "walentynki": {
+      "nazwa": "Walentynki",
+      "naglowek": "Walentynki we dwoje",
+      "termin": "14 lutego 2027",
+      "wstep": "Kolacja, masaż, wspólne wyjście. Zaplanuj wieczór i nie przepłacaj.",
+      "sekcje": {
+        "wyjscie": "Wspólne wyjście",
+        "masaz-spa": "Masaż i SPA",
+        "noclegi": "Nocleg we dwoje",
+        "pozostale": "Pozostałe"
+      }
+    },
+    "sylwester": {
+      "nazwa": "Sylwester",
+      "termin": "31 grudnia"
+    }
   }
 }

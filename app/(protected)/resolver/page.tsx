@@ -102,8 +102,8 @@ export default function ResolverPage() {
             {t('resolver.checkingSubtitle')}
           </p>
           {error && (
-            <div className="mt-4 p-4 bg-red-100 border-2 border-red-300 rounded-card max-w-md mx-auto">
-              <p className="text-red-700 text-sm">{error}</p>
+            <div className="mt-4 p-4 bg-red-100 border border-red-300 rounded-card max-w-md mx-auto">
+ <p className="text-red-700 text-sm">{error}</p>
             </div>
           )}
         </div>
@@ -112,13 +112,13 @@ export default function ResolverPage() {
   }
 
   return (
-    <div className="min-h-screen bg-pedro-light flex items-center justify-center">
-      <div className="text-center">
-        <h2 className="font-headline text-xl font-bold text-pedro-dark mb-2">
+ <div className="min-h-screen bg-pedro-light flex items-center justify-center">
+ <div className="text-center">
+ <h2 className="font-headline text-xl font-bold text-pedro-dark mb-2">
           {t('resolver.redirecting')}
         </h2>
-        <p className="text-gray-600">
-          {t('resolver.redirectNotice')} <a href="/auth" className="text-pedro-purple underline">{t('resolver.redirectLink')}</a>
+ <p className="text-gray-600">
+ {t('resolver.redirectNotice')} <a href="/auth" className="text-pedro-purple underline">{t('resolver.redirectLink')}</a>
         </p>
       </div>
     </div>

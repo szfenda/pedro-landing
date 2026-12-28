@@ -35,8 +35,8 @@ export default function ProgressIndicator({
                   'flex items-center justify-center',
                   isCompleted && 'bg-pedro-lime border-pedro-dark text-pedro-dark',
                   isCurrent && !isCompleted && 'bg-pedro-purple border-pedro-dark text-white',
-                  !isCurrent && !isCompleted && 'bg-white border-gray-300 text-gray-400',
-                  isClickable && 'hover:-translate-y-1 hover:shadow-brutal-sm-lime cursor-pointer',
+                  !isCurrent && !isCompleted && 'bg-white border-gray-300 text-gray-600',
+                  isClickable && ' cursor-pointer',
                   !isClickable && 'cursor-not-allowed'
                 )}
               >
@@ -48,7 +48,7 @@ export default function ProgressIndicator({
                 <p
                   className={cn(
                     'text-sm font-medium',
-                    (isCurrent || isCompleted) ? 'text-pedro-dark' : 'text-gray-400'
+                    (isCurrent || isCompleted) ? 'text-pedro-dark' : 'text-gray-600'
                   )}
                 >
                   {step}
@@ -74,7 +74,7 @@ export default function ProgressIndicator({
       </div>
 
       {/* Mobile - Vertical */}
-      <div className="md:hidden space-y-4 mb-8">
+      <div className="md:hidden grid grid-cols-2 gap-3 mb-6">
         {steps.map((step, index) => {
           const stepNumber = index + 1
           const isCompleted = completedSteps.includes(stepNumber)
@@ -93,8 +93,8 @@ export default function ProgressIndicator({
                   'flex items-center justify-center flex-shrink-0',
                   isCompleted && 'bg-pedro-lime border-pedro-dark text-pedro-dark',
                   isCurrent && !isCompleted && 'bg-pedro-purple border-pedro-dark text-white',
-                  !isCurrent && !isCompleted && 'bg-white border-gray-300 text-gray-400',
-                  isClickable && 'hover:-translate-y-1 hover:shadow-brutal-sm-lime cursor-pointer',
+                  !isCurrent && !isCompleted && 'bg-white border-gray-300 text-gray-600',
+                  isClickable && ' cursor-pointer',
                   !isClickable && 'cursor-not-allowed'
                 )}
               >
@@ -106,24 +106,12 @@ export default function ProgressIndicator({
                 <p
                   className={cn(
                     'text-sm font-medium',
-                    (isCurrent || isCompleted) ? 'text-pedro-dark' : 'text-gray-400'
+                    (isCurrent || isCompleted) ? 'text-pedro-dark' : 'text-gray-600'
                   )}
                 >
                   {step}
                 </p>
               </div>
-
-              {/* Progress Line (vertical) */}
-              {index < steps.length - 1 && (
-                <div className="absolute left-5 mt-10 w-0.5 h-8 bg-gray-200">
-                  <div
-                    className={cn(
-                      'w-full transition-all duration-500',
-                      isCompleted ? 'bg-pedro-lime h-full' : 'bg-gray-200 h-0'
-                    )}
-                  />
-                </div>
-              )}
             </div>
           )
         })}

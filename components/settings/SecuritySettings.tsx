@@ -79,7 +79,7 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
       t('securitySettings.strengthGood'),
       t('securitySettings.strengthVeryGood'),
     ]
-    const colors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-blue-500', 'bg-green-500']
+    const colors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-pedro-light0', 'bg-green-500']
 
     return {
       strength,
@@ -91,7 +91,7 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
   const passwordStrength = getPasswordStrength(newPassword)
 
   return (
-    <div className="space-y-6">
+ <div className="space-y-6">
       {success && (
         <BrutalAlert
           type="success"
@@ -111,14 +111,14 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
       )}
 
       {/* Password Section */}
-      <div className="space-y-4">
-        <div className="flex justify-between items-center p-4 bg-gray-50 rounded-button border-2 border-gray-200">
+ <div className="space-y-4">
+ <div className="flex flex-wrap gap-3 justify-between items-center p-4 bg-gray-50 rounded-button border border-gray-200">
           <div>
-            <label className="block text-sm font-bold text-pedro-dark mb-1">
+ <label className="block text-sm font-bold text-pedro-dark mb-1">
               {t('securitySettings.password')}
             </label>
-            <span className="text-gray-600">••••••••••••</span>
-            <p className="text-xs text-gray-500 mt-1">
+ <span className="text-gray-600">••••••••••••</span>
+ <p className="text-xs text-gray-500 mt-1">
               {t('securitySettings.lastChanged')}
             </p>
           </div>
@@ -136,8 +136,8 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
 
         {/* Password Change Form */}
         {showPasswordForm && (
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-4 bg-blue-50 rounded-button border-2 border-blue-200">
-            <h3 className="font-bold text-pedro-dark mb-4">{t('securitySettings.changePasswordTitle')}</h3>
+ <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-4 bg-pedro-light rounded-button border border-pedro-purple/20">
+ <h3 className="font-bold text-pedro-dark mb-4">{t('securitySettings.changePasswordTitle')}</h3>
             
             <BrutalInput
               label={t('securitySettings.currentPassword')}
@@ -160,9 +160,9 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
 
             {/* Password Strength Indicator */}
             {newPassword && (
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">{t('securitySettings.strengthLabel')}</span>
+ <div className="space-y-2">
+ <div className="flex justify-between text-sm">
+ <span className="text-gray-600">{t('securitySettings.strengthLabel')}</span>
                   <span className={`font-medium ${
                     passwordStrength.strength >= 4 ? 'text-green-600' :
                     passwordStrength.strength >= 3 ? 'text-blue-600' :
@@ -172,13 +172,13 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
                     {passwordStrength.label}
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+ <div className="w-full bg-gray-200 rounded-full h-2">
                   <div 
                     className={`h-2 rounded-full transition-all duration-300 ${passwordStrength.color}`}
                     style={{ width: `${(passwordStrength.strength / 5) * 100}%` }}
                   ></div>
                 </div>
-                <div className="text-xs text-gray-600">
+ <div className="text-xs text-gray-600">
                   {t('securitySettings.strengthTip')}
                 </div>
               </div>
@@ -193,7 +193,7 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
               {...register('confirmPassword')}
             />
 
-            <div className="flex gap-3">
+ <div className="flex gap-3">
               <BrutalButton
                 type="submit"
                 variant="primary"
@@ -215,7 +215,7 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
               </BrutalButton>
             </div>
 
-            <div className="text-xs text-gray-600 bg-white p-3 rounded border">
+ <div className="text-xs text-gray-600 bg-white p-3 rounded border">
               <strong>Uwaga:</strong> {t('securitySettings.passwordNotice')}
             </div>
           </form>
@@ -223,9 +223,9 @@ export default function SecuritySettings({ onPasswordChange }: SecuritySettingsP
       </div>
 
       {/* Security Tips */}
-      <div className="p-4 bg-blue-50 rounded-button border-2 border-blue-200">
-        <h3 className="font-bold text-pedro-dark mb-3">{t('securitySettings.tipsTitle')}</h3>
-        <ul className="text-sm text-gray-700 space-y-1">
+ <div className="p-4 bg-pedro-light rounded-button border border-pedro-purple/20">
+ <h3 className="font-bold text-pedro-dark mb-3">{t('securitySettings.tipsTitle')}</h3>
+ <ul className="text-sm text-gray-700 space-y-1">
           <li>• {t('securitySettings.tip1')}</li>
           <li>• {t('securitySettings.tip2')}</li>
           <li>• {t('securitySettings.tip3')}</li>

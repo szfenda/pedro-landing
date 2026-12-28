@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import BrutalCard from '@/components/ui/BrutalCard'
 import BrutalTabs from '@/components/ui/BrutalTabs'
@@ -9,6 +9,8 @@ import RegisterTab from './RegisterTab'
 import ResetPasswordTab from './ResetPasswordTab'
 import { useTranslation } from '@/lib/i18n-context'
 import type { SafeRedirect } from '@/lib/safeRedirect'
+import { setAuthCookie } from '@/lib/auth-context'
+import { auth } from '@/lib/firebase'
 
 interface AuthCardProps {
   defaultTab?: 'login' | 'register' | 'reset'
@@ -37,6 +39,25 @@ export default function AuthCard({
     // T-137: firma bez biznesu → formularz firmy (resolver ponownie sprawdza białą listę).
     router.push(redirectTo ? `/resolver/?next=${encodeURIComponent(redirectTo)}` : '/resolver')
   }
+
+  // T-165: ktoś już zalogowany (ciasteczko dla middleware żyje godzinę, sesja dłużej) nie loguje się drugi raz
+  useEffect(() => {
+    let active = true
+    auth
+      .authStateReady()
+      .then(async () => {
+        if (!active || !auth.currentUser) return
+        await setAuthCookie(auth.currentUser)
+        // bez działających ciasteczek zostajemy tutaj, żeby nie krążyć między stronami
+        if (active && document.cookie.includes('firebase-auth-token=')) handleAuthSuccess()
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+    // tylko przy wejściu na stronę
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const handleSwitchToReset = () => {
     setCurrentView('reset')
@@ -93,8 +114,8 @@ export default function AuthCard({
 
   return (
     <BrutalCard size="lg" className="w-full max-w-2xl mx-auto">
-      <div className="mb-6 text-center">
-        <h1 className="font-headline text-3xl font-bold text-pedro-dark mb-2">
+      <div className="mb-6">
+        <h1 className="text-h3 font-extrabold text-pedro-dark mb-2">
           {t(businessMode ? 'auth.business.joinTitle' : 'auth.joinTitle')}
         </h1>
         <p className="text-gray-600">

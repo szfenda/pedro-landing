@@ -7,10 +7,10 @@ export default function LegalLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen bg-pedro-light">
+    <div>
       <Navigation />
-      <main className="pt-20">
-        <div className="container mx-auto px-4 py-8">
+      <main className="strona">
+        <div className="szer podstrona [&>*]:max-w-4xl">
           {children}
         </div>
       </main>

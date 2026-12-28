@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Breadcrumbs, LinkChips, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
-import SeasonBar from '@/components/sections/SeasonBar'
 import { buildPages, cityLabel, getSeoData, promoWord, seoMetadata } from '@/lib/seoPromos'
 
 // T-079: spis stron „promocje <miasto> <kategoria>” — ISR (T-089: cron raz na dobę)
@@ -33,34 +32,32 @@ export default async function PromocjePage() {
                 updatedAt={data.updatedAt}
                 campaign="spis"
             />
-            <SeasonBar className="mb-8 bg-pedro-lime brutal-border rounded-card p-4" />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ol className="spis-miast">
                 {cities.map(({ city, count, path, categories }) => (
-                    <section key={city.slug} className="bg-white brutal-border rounded-card p-5 shadow-brutal-sm-dark">
-                        <h2 className="text-2xl text-pedro-dark">
-                            <Link href={path} className="hover:text-pedro-purple">
-                                Promocje — {cityLabel(city)}
-                            </Link>
+                    <li key={city.slug}>
+                        <h2>
+                            <Link href={path}>Promocje — {cityLabel(city)}</Link>
+                            <span>
+                                {count} {promoWord(count)}
+                            </span>
                         </h2>
-                        <p className="text-sm text-gray-600 mb-3">
-                            {count} {promoWord(count)}
-                        </p>
-                        <ul className="flex flex-wrap gap-2">
+                        <ul className="zetony">
                             {categories.map((l) => (
                                 <li key={l.path}>
-                                    <Link
-                                        href={l.path}
-                                        className="inline-block bg-pedro-light brutal-border rounded-full px-3 py-1 text-sm text-pedro-dark hover:bg-pedro-lime transition-colors"
-                                    >
-                                        {l.label} <span className="text-gray-500">({l.count})</span>
+                                    <Link href={l.path}>
+                                        {l.label} <span>{l.count}</span>
                                     </Link>
                                 </li>
                             ))}
                         </ul>
-                    </section>
+                    </li>
                 ))}
-            </div>
+            </ol>
+            <p className="mt-10">
+                <Link href="/mapa/" className="przycisk">
+                    Zobacz oferty na mapie
+                </Link>
+            </p>
 
             <LinkChips title="Okazje" links={occasions} />
         </SeoShell>

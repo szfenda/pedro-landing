@@ -330,9 +330,8 @@ export default function BusinessForm({
                 'w-full brutal-border rounded-button px-4 py-3',
                 'bg-white text-pedro-dark',
                 'transition-all duration-300',
-                'focus:outline-none focus:ring-4 focus:ring-pedro-lime focus:ring-opacity-50',
-                'focus:-translate-y-1 focus:shadow-brutal-lime',
-                errors.businessType && 'border-pedro-pink shadow-brutal-pink'
+                'focus:outline-none focus:ring-2 focus:ring-pedro-purple',
+                errors.businessType && 'border-pedro-pink'
               )}
               disabled={configLoading}
             >
@@ -403,9 +402,8 @@ export default function BusinessForm({
                   'w-full brutal-border rounded-button px-4 py-3',
                   'bg-white text-pedro-dark',
                   'transition-all duration-300',
-                  'focus:outline-none focus:ring-4 focus:ring-pedro-lime focus:ring-opacity-50',
-                  'focus:-translate-y-1 focus:shadow-brutal-lime',
-                  errors.address?.city && 'border-pedro-pink shadow-brutal-pink'
+                  'focus:outline-none focus:ring-2 focus:ring-pedro-purple',
+                  errors.address?.city && 'border-pedro-pink'
                 )}
                 disabled={configLoading}
               >
@@ -516,10 +514,9 @@ export default function BusinessForm({
                 'w-full brutal-border rounded-button px-4 py-3',
                 'bg-white text-pedro-dark placeholder-gray-500',
                 'transition-all duration-300',
-                'focus:outline-none focus:ring-4 focus:ring-pedro-lime focus:ring-opacity-50',
-                'focus:-translate-y-1 focus:shadow-brutal-lime',
+                'focus:outline-none focus:ring-2 focus:ring-pedro-purple',
                 'resize-none',
-                errors.description && 'border-pedro-pink shadow-brutal-pink'
+                errors.description && 'border-pedro-pink'
               )}
             />
             {errors.description && (

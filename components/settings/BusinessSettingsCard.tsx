@@ -26,7 +26,6 @@ export default function BusinessSettingsCard({ partner, loading }: BusinessSetti
   if (!partner) {
     return (
       <div className="text-center py-8">
-        <div className="text-4xl mb-4">🏢</div>
         <h3 className="font-bold text-pedro-dark mb-2">
           {t('businessSettings.noBusinessTitle')}
         </h3>
@@ -120,9 +119,11 @@ export default function BusinessSettingsCard({ partner, loading }: BusinessSetti
           {isPPUActive ? t('businessSettings.ppuActive') : t('businessSettings.betaFree')}
         </span>
         
-        <span className="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-button font-bold text-sm">
-          {t('businessSettings.verificationPending')}
-        </span>
+        {partner.verificationStatus === 'pending' && (
+          <span className="px-3 py-1 bg-yellow-100 text-yellow-900 rounded-button font-bold text-sm">
+            {t('businessSettings.verificationPending')}
+          </span>
+        )}
       </div>
 
       {/* Business Description */}
@@ -158,9 +159,9 @@ export default function BusinessSettingsCard({ partner, loading }: BusinessSetti
       </div>
 
       {/* Business Info */}
-      <div className="bg-blue-50 border-2 border-blue-200 rounded-button p-4">
-        <h4 className="font-bold text-pedro-dark mb-2">{t('businessSettings.infoTitle')}</h4>
-        <ul className="text-sm text-gray-700 space-y-1">
+      <div className="bg-pedro-light border border-pedro-purple/20 rounded-button p-4">
+ <h4 className="font-bold text-pedro-dark mb-2">{t('businessSettings.infoTitle')}</h4>
+ <ul className="text-sm text-gray-700 space-y-1">
           <li>• {t('businessSettings.info1')}</li>
           <li>• {t('businessSettings.info2')}</li>
           <li>• {t('businessSettings.info3')}</li>

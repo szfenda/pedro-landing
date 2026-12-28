@@ -1,14 +1,5 @@
 {
   "nav": {
-    "promos": "Deals",
-    "about": "About",
-    "features": "Features",
-    "download": "Try it",
-    "contact": "Contact",
-    "login": "Log in",
-    "myAccount": "My account",
-    "dashboard": "Dashboard",
-    "settings": "Settings",
     "logout": "Log out",
     "backToHome": "Back to homepage"
   },
@@ -18,104 +9,7 @@
     "promos": "See deals",
     "app": "Open PEDRO in your browser"
   },
-  "hero": {
-    "cta": "See deals in Tricity",
-    "subtitle": {
-      "one": "{count} current deal",
-      "few": "{count} current deals",
-      "many": "{count} current deals"
-    },
-    "subtitleTail": "from Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
-    "subtitleNoCount": "Current deals from Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
-    "insteadOf": "was",
-    "phoneAlt": "Pedro the raccoon with a phone showing current deals from Tricity",
-    "line1": "PEDRO DOESN'T",
-    "line2": "OVERPAY.",
-    "line3": "PEDRO HUNTS",
-    "line4": "FOR DEALS",
-    "openWebApp": "Open PEDRO in your browser",
-    "openWebAppShort": "Open PEDRO",
-    "storesSoon": "Android & iOS apps — coming soon"
-  },
-  "promosToday": {
-    "title": "Today's deals",
-    "subtitle": "Real deals from Gdańsk, checked at the source. Live right now: {count}.",
-    "until": "until {date}",
-    "untilFurtherNotice": "until further notice",
-    "seeAll": "See all {count} →"
-  },
-  "about": {
-    "title": "What is PEDRO?",
-    "description1": "PEDRO is your personal deals assistant that shows you the best offers in your area.",
-    "description2": "Forget browsing dozens of apps and flyers. Pedro hunts for deals for you!",
-    "benefit1": "Local (your neighborhood)",
-    "benefit2": "No spam (only real deals)",
-    "benefit3": "Straight to the source (check the terms on the business's website)"
-  },
-  "features": {
-    "title": "Three simple steps to savings",
-    "search": {
-      "title1": "Local",
-      "title2": "Radar",
-      "badge": "Your neighborhood",
-      "description": "Only deals in your area. Zero spam, zero trips across town."
-    },
-    "wallet": {
-      "title1": "Only",
-      "title2": "current deals",
-      "description": "We check deals at the source and remove the ones that have ended."
-    },
-    "qr": {
-      "title1": "Pick a deal",
-      "title2": "and go",
-      "description": "Each deal shows its terms and a link to the business. Some businesses also offer a coupon with a QR code."
-    }
-  },
-  "b2b": {
-    "title1": "Got a local business?",
-    "title2": "Hire Pedro.",
-    "description": "Pedro finds customers who are right next door. No banners, no intrusive ads — just people looking for exactly your offer.",
-    "benefit1": "Pay only for results, not clicks",
-    "benefit2": "Reach customers in your area",
-    "benefit3": "Simple panel — add a deal in 2 minutes",
-    "benefit4": "See in real-time who scans your codes",
-    "cta": "Add your business",
-    "redirecting": "Redirecting...",
-    "firms": {
-      "one": "local business",
-      "few": "local businesses",
-      "many": "local businesses"
-    },
-    "firmsTail": {
-      "one": "from the Tricity already has deals on PEDRO",
-      "few": "from the Tricity already have deals on PEDRO",
-      "many": "from the Tricity already have deals on PEDRO"
-    }
-  },
-  "faq": {
-    "title": "Frequently asked questions",
-    "subtitle": "Everything you need to know about PEDRO",
-    "questions": {
-      "q1": { "question": "How does PEDRO work?", "answer": "PEDRO automatically finds the best deals in your area. Just open the app and Pedro will show you current offers at nearby shops and venues." },
-      "q2": { "question": "Is the app free?", "answer": "Yes! PEDRO is completely free for users. We earn through partnerships with local businesses." },
-      "q3": { "question": "How do I use a deal?", "answer": "Open the deal, check the terms and visit the business or its website. Only deals added by businesses in PEDRO come with a QR code coupon." },
-      "q4": { "question": "Can I use it offline?", "answer": "Saved coupons can be used offline. Browsing new deals requires an internet connection." },
-      "q5": { "question": "How can I add my business?", "answer": "Click \"Add your business\" in the business section or contact us. Adding deals is simple and takes about 2 minutes." },
-      "q6": { "question": "Is PEDRO available outside Tricity?", "answer": "We're currently focused on Gdańsk, Gdynia, and Sopot. But we'll be expanding to other cities in Poland soon!" }
-    }
-  },
-  "download": {
-    "title1": "Try PEDRO",
-    "title2": "and hunt for deals",
-    "subtitle": "Over {count} deals from the Tricity area in one place",
-    "subtitleNoCount": "Deals from the Tricity area in one place",
-    "benefit1": "100% free",
-    "benefit2": "No ads",
-    "benefit3": "Always up to date"
-  },
   "contact": {
-    "title": "Get in touch",
-    "subtitle": "Have questions? We're happy to help!",
     "form": {
       "name": "Name",
       "namePlaceholder": "Your name",
@@ -128,12 +22,10 @@
       "sent": "Sent ✓"
     },
     "success": {
-      "title": "Thank you! 🎉",
+      "title": "Thank you!",
       "message": "Your message has been sent. We'll reply as soon as possible."
     },
-    "error": "An error occurred. Please try again.",
-    "reportBusiness": "Business missing in PEDRO?",
-    "reportBusinessLink": "Suggest it here →"
+    "error": "An error occurred. Please try again."
   },
   "zglos": {
     "badge": "Suggest a business",
@@ -166,7 +58,7 @@
     "privacy": "Email is optional and used only to say thank you. Details:",
     "privacyLink": "privacy policy",
     "success": {
-      "title": "Thanks! Pedro is on the scent 🦝",
+      "title": "Thanks! Pedro is on the scent",
       "message": "We got your suggestion. We'll check the business website and its deals — if they're current, they'll appear in PEDRO.",
       "open": "Open PEDRO",
       "another": "Suggest another business"
@@ -181,19 +73,7 @@
     }
   },
   "footer": {
-    "description1": "Your personal deals assistant.",
-    "description2": "Hunt for deals, save money.",
-    "links": "Links",
-    "terms": "Terms of Service",
-    "privacy": "Privacy Policy",
-    "contact": "Contact",
-    "forBusiness": "For Business",
-    "followUs": "Follow us",
-    "madeWith": "Made with 🍕 in Gdańsk",
-    "promos": "Deals in Tricity",
-    "report": "Suggest a business",
-    "dbProtected": "Promo database protected by law",
-    "pedroBubble": "See you! 👋"
+    "promos": "Deals in Tricity"
   },
   "auth": {
     "joinTitle": "Join PEDRO",
@@ -272,6 +152,13 @@
       "genericRegister": "An error occurred during registration. Please try again.",
       "resetTooMany": "Too many attempts. Please try again later.",
       "genericReset": "An error occurred. Please try again."
+    },
+    "intro": {
+      "introTitle": "Come back for your deals",
+      "introText": "Your account remembers your favourite offers and coupons.",
+      "chip1": "Free",
+      "chip2": "One account for the website and the app",
+      "chip3": "You can browse offers without an account"
     }
   },
   "business": {
@@ -332,7 +219,7 @@
         "descriptionHelper": "Minimum 10 characters"
       },
       "cancel": "Cancel",
-      "submitCreate": "Save and proceed to payment",
+      "submitCreate": "Save business",
       "submitEdit": "Save changes",
       "configLoading": "Loading system configuration...",
       "loginRequired": "You must be logged in to add a business.",
@@ -385,8 +272,8 @@
       "allSettings": "All settings",
       "manageData": "Manage business data",
       "manageDescription": "Edit company info, contact details, and business description.",
-      "editBusiness": "✏️ Edit business data",
-      "accountSettings": "⚙️ Account settings",
+      "editBusiness": "Edit business data",
+      "accountSettings": "Account settings",
       "tip": "Regularly updating your business data helps customers find you more easily."
     },
     "info": {
@@ -470,7 +357,9 @@
     "businessData": "Business data",
     "dangerZone": "Danger zone",
     "loadError": "An error occurred while loading data.",
-    "support": "Have questions? Contact us:"
+    "support": "Have questions? Contact us:",
+    "wrongPassword": "The current password is incorrect.",
+    "confirmFailed": "Could not confirm your password. Please try again in a moment."
   },
   "userSettings": {
     "currentEmail": "Current email",
@@ -517,7 +406,7 @@
     "strengthGood": "Good",
     "strengthVeryGood": "Very good",
     "strengthTip": "Tips: use uppercase and lowercase letters, numbers, and special characters",
-    "tipsTitle": "💡 Security tips",
+    "tipsTitle": "Security tips",
     "tip1": "Use a unique password for each account",
     "tip2": "Password should be at least 12 characters",
     "tip3": "Enable two-factor authentication (coming soon)",
@@ -540,9 +429,9 @@
     "betaFree": "Beta Free",
     "verificationPending": "Verification pending",
     "businessDescription": "Business description",
-    "editBusiness": "✏️ Edit business data",
-    "goToDashboard": "📊 Go to dashboard",
-    "infoTitle": "ℹ️ Information",
+    "editBusiness": "Edit business data",
+    "goToDashboard": "Go to dashboard",
+    "infoTitle": "Information",
     "info1": "Business data can be edited at any time",
     "info2": "Data changes may require re-verification",
     "info3": "You add promotions and coupons in the PEDRO app: app.pedro.app (runs in your browser)",
@@ -551,18 +440,18 @@
   "dangerZone": {
     "deleteBusiness": "Delete business",
     "deleteBusinessDescription": "Deletes business data, cancels subscription, but keeps user account.",
-    "deleteBusinessConfirmTitle": "⚠️ Confirm business deletion",
+    "deleteBusinessConfirmTitle": "Confirm business deletion",
     "deleteBusinessWarning": "This operation will:",
     "deleteBusinessItem1": "Delete all business data",
     "deleteBusinessItem2": "Cancel active Stripe subscription",
     "deleteBusinessItem3": "Remove access to business dashboard",
     "deleteBusinessItem4": "Delete all offers and coupons",
-    "deleteBusinessSafe": "✅ Your user account will be preserved",
+    "deleteBusinessSafe": "Your user account will be preserved",
     "deleteBusinessInput": "Type 'USUŃ BIZNES' to confirm",
-    "deleteBusinessSubmit": "🗑️ Delete business",
+    "deleteBusinessSubmit": "Delete business",
     "deleteAccount": "Delete account",
     "deleteAccountDescription": "Permanently deletes account and all associated data. This action is irreversible.",
-    "deleteAccountConfirmTitle": "⚠️ WARNING: This action is irreversible!",
+    "deleteAccountConfirmTitle": "WARNING: This action is irreversible!",
     "deleteAccountWarning": "Deleting your account will:",
     "deleteAccountItem1": "Permanently delete user account",
     "deleteAccountItem2": "Delete all personal data",
@@ -574,9 +463,9 @@
     "deleteAccountPasswordPlaceholder": "Enter your password",
     "deleteAccountPasswordHelper": "Required to confirm your identity",
     "deleteAccountInput": "Type 'USUŃ' to confirm",
-    "deleteAccountSubmit": "🗑️ Delete account forever",
+    "deleteAccountSubmit": "Delete account forever",
     "cancel": "Cancel",
-    "safetyTitle": "🛡️ Data security",
+    "safetyTitle": "Data security",
     "safetyDescription": "All deletion operations are irreversible and executed immediately. Make sure you have backups of important data before proceeding."
   },
   "noBusiness": {
@@ -636,5 +525,217 @@
     "close": "Close",
     "retry": "Try again",
     "required": "*"
+  },
+  "strona": {
+    "kategorie": {
+      "1": "Restaurants",
+      "2": "Beauty",
+      "3": "Health",
+      "4": "Entertainment",
+      "5": "Sport",
+      "6": "Travel",
+      "7": "Shopping",
+      "8": "Services",
+      "9": "Auto"
+    },
+    "miasta": {
+      "": "All Tricity",
+      "gdansk": "Gdańsk",
+      "gdynia": "Gdynia",
+      "sopot": "Sopot",
+      "okolice": "Nearby"
+    },
+    "wMiescie": {
+      "gdansk": "in Gdańsk",
+      "gdynia": "in Gdynia",
+      "sopot": "in Sopot",
+      "okolice": "nearby"
+    },
+    "menu": {
+      "glowne": "Main",
+      "promocje": "Deals",
+      "okazje": "Occasions",
+      "mapa": "Map",
+      "firmy": "For business",
+      "otworz": "Open PEDRO",
+      "zaloguj": "Log in",
+      "konto": "My account",
+      "jezyk": "Switch to Polish",
+      "jezykSkrot": "PL",
+      "rozwin": "Open menu",
+      "zwin": "Close menu",
+      "start": "PEDRO, home page"
+    },
+    "zKarta": "Requires {karta}",
+    "doDnia": "until {data}",
+    "doOdwolania": "until further notice",
+    "promocje": {
+      "one": "{count} deal",
+      "few": "{count} deals",
+      "many": "{count} deals"
+    },
+    "oferty": {
+      "one": "{count} offer",
+      "few": "{count} offers",
+      "many": "{count} offers"
+    },
+    "start": {
+      "opis": "from Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
+      "opisBezLiczby": "Deals from local businesses in Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
+      "wszystkie": "See all offers",
+      "miasto": "Choose a city",
+      "naDzis": "Today’s offers",
+      "dolny": {
+        "one": "See the offer",
+        "few": "See all {count} offers",
+        "many": "See all {count} offers"
+      }
+    },
+    "okazja": {
+      "pomysl": "Pick an idea",
+      "pomysly": "Ideas",
+      "oferty": "Offers",
+      "lista": "See the full list",
+      "poprzednie": "Previous",
+      "nastepne": "Next",
+      "nadchodzi": "Coming up",
+      "nadchodziOpis": "We collect a separate list of offers for every occasion. These are already filling up.",
+      "dochodza": "New offers are added all the time."
+    },
+    "rubryki": {
+      "tytul": "Today in every category"
+    },
+    "gdzie": {
+      "tytul": "Choose a city",
+      "mapa": "See offers on the map"
+    },
+    "coTo": {
+      "tytul": "What is PEDRO",
+      "definicja": "PEDRO is a free website and app with current deals from local businesses in Gdańsk, Gdynia, Sopot and nearby. We collect them from the businesses’ own pages, check them daily and remove them when they end.",
+      "szop": "Pedro the raccoon in a purple hoodie",
+      "k1": "Choose a city or an occasion",
+      "k1o": "See local offers on a list or on the map.",
+      "k2": "Check the price, terms and date",
+      "k2o": "Every offer has a link to its source and the day we checked it.",
+      "k3": "Go there or visit the website",
+      "k3o": "You pay the business, not us. Some businesses also give a coupon with a QR code."
+    },
+    "firmy": {
+      "tytul": "Run a business in Tricity? Add your deal",
+      "licznik": {
+        "one": "PEDRO shows deals from {count} business today.",
+        "few": "PEDRO shows deals from {count} businesses today.",
+        "many": "PEDRO shows deals from {count} businesses today."
+      },
+      "beta": "Free during beta, no commitment.",
+      "dodaj": "Add your business",
+      "popraw": "Is your deal already here? Correct or remove it",
+      "p1": "Your offer reaches people looking for something nearby.",
+      "p2": "Adding a deal in the panel takes about 2 minutes.",
+      "p3": "You can give customers a QR coupon and see how many people used it."
+    },
+    "faq": {
+      "tytul": "Common questions",
+      "q1": "What is PEDRO?",
+      "a1": "A website and app with current deals from local businesses: restaurants, salons, gyms, museums, shops and hotels in Tricity and nearby.",
+      "q2": "Is PEDRO free and do I need an account?",
+      "a2": "It is free. You can browse offers without an account and without installing anything, on your phone or computer. An account helps you save favourites and coupons.",
+      "q3": "Where do the deals come from and how do you check them?",
+      "a3": "From the businesses’ own pages and announcements. Every offer has a link to its source and the date we checked it. When a deal ends, we remove it.",
+      "q4": "Which cities does PEDRO cover?",
+      "a4": "Gdańsk, Gdynia and Sopot, plus nearby towns including Rumia, Reda, Wejherowo and Pruszcz Gdański.",
+      "q5": "How do I use a deal?",
+      "a5": "Open the offer, check the terms and go to the business or its website. Only offers added by businesses in PEDRO have a QR coupon.",
+      "q6": "How do I add, correct or remove a business deal?",
+      "a6": "Create a business account and add your deal in the panel, free during beta. To correct or remove an offer we found ourselves, write to kontakt@pedro.app."
+    },
+    "final": {
+      "tytul": "Every offer on your phone",
+      "opis": "PEDRO works in the browser. You can add it to your home screen and open it like any app.",
+      "wkrotce": "Android and iOS apps coming soon."
+    },
+    "stopka": {
+      "opis": "Deals from local businesses in Tricity.",
+      "strona": "Site",
+      "firma": "For business",
+      "my": "Follow PEDRO",
+      "kontakt": "Contact",
+      "zglos": "Suggest a business",
+      "panel": "Business panel",
+      "regulamin": "Terms",
+      "prywatnosc": "Privacy policy",
+      "cookies": "Cookie settings",
+      "baza": "The deals database is protected by law",
+      "szop": "The price-stealing raccoon"
+    },
+    "kontakt": {
+      "tytul": "Write to us",
+      "opis": "A question, a mistake in an offer, a partnership? Write to us.",
+      "email": "You can also write to",
+      "firma": "Is a business missing from PEDRO?",
+      "firmaLink": "Suggest it here"
+    },
+    "mapa": {
+      "tytul": "Map of deals in Tricity",
+      "opis": "on the map. Tap a price or a dot to see the offer.",
+      "kategoria": "Category",
+      "okazja": "Occasion",
+      "wszystkieKat": "All categories",
+      "wszystkieOk": "All offers",
+      "pusto": "No such offers here today. Change the category or choose all Tricity.",
+      "wczytuje": "Loading offers…",
+      "blad": "The map could not be loaded. Offer lists are below.",
+      "jeszcze": "Try again",
+      "legenda": "One dot is one offer",
+      "przyblizone": "Locations are approximate, the exact address is in the offer.",
+      "linia": "Coastline: ©",
+      "przybliz": "Zoom in",
+      "oddal": "Zoom out",
+      "obszar": "Map of offers",
+      "lista": "Offers on the map",
+      "zatoka": "Gdańsk Bay",
+      "bezMapy": "Prefer a list?",
+      "wiecej": {
+        "one": "Showing {pokazane} of {count} offer. Zoom in.",
+        "few": "Showing {pokazane} of {count} offers. Zoom in.",
+        "many": "Showing {pokazane} of {count} offers. Zoom in."
+      },
+      "zamiast": "instead of"
+    }
+  },
+  "okazje": {
+    "zwykly": {
+      "naglowek": "Tricity for less"
+    },
+    "ferie": {
+      "nazwa": "Winter break",
+      "naglowek": "Winter break in Tricity",
+      "termin": "1–14 February 2027",
+      "wstep": "Ice rinks, playrooms, museums and stays for less. For locals and visitors.",
+      "sekcje": {
+        "za-darmo": "Free",
+        "z-dzieckiem": "With kids",
+        "pod-dachem": "Indoors",
+        "sport": "Sport",
+        "noclegi": "Stays",
+        "pozostale": "Other"
+      }
+    },
+    "walentynki": {
+      "nazwa": "Valentine’s Day",
+      "naglowek": "Valentine’s Day for two",
+      "termin": "14 February 2027",
+      "wstep": "Dinner, a massage, an evening out. Plan ahead and pay less.",
+      "sekcje": {
+        "wyjscie": "A night out",
+        "masaz-spa": "Massage and spa",
+        "noclegi": "A stay for two",
+        "pozostale": "Other"
+      }
+    },
+    "sylwester": {
+      "nazwa": "New Year’s Eve",
+      "termin": "31 December"
+    }
   }
 }

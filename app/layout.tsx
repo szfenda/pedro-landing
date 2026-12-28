@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { delaGothicOne, inter } from './fonts'
+import { schibsted } from './fonts'
 import { AuthProvider } from '@/lib/auth-context'
 import { I18nProvider } from '@/lib/i18n-context'
 import CookieConsent from '@/components/ui/CookieConsent'
 import './globals.css'
-import '../styles/animations.css'
+import '../styles/strona.css'
 
 const SITE_DESCRIPTION =
     'Aktualne promocje lokalnych firm z Gdańska, Gdyni, Sopotu i okolic w jednym miejscu. Za darmo, w przeglądarce: bez instalowania i bez zakładania konta.'
@@ -56,13 +56,13 @@ export default function RootLayout({
     children: React.ReactNode
 }) {
     return (
-        <html lang="pl" className={`${delaGothicOne.variable} ${inter.variable}`}>
+        <html lang="pl" className={schibsted.variable}>
             <head>
-                <meta name="theme-color" content="#6C5CE7" />
+                <meta name="theme-color" content="#FFFFFF" />
                 <meta name="msapplication-TileColor" content="#6C5CE7" />
                 <meta name="msapplication-config" content="/browserconfig.xml" />
             </head>
-            <body className={inter.className}>
+            <body>
                 <I18nProvider>
                     <AuthProvider>
                         {children}

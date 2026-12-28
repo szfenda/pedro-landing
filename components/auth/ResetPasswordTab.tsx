@@ -84,9 +84,8 @@ export default function ResetPasswordTab({ onBackToLogin }: ResetPasswordTabProp
   if (success) {
     return (
       <div className="space-y-6">
-        <div className="text-center">
-          <div className="text-6xl mb-4">📧</div>
-          <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-2">
+        <div>
+          <h2 className="text-xl font-bold text-pedro-dark mb-1">
             {t('auth.resetPassword.successTitle')}
           </h2>
           <p className="text-gray-600 mb-6">
@@ -126,8 +125,8 @@ export default function ResetPasswordTab({ onBackToLogin }: ResetPasswordTabProp
 
   return (
     <div className="space-y-6">
-      <div className="text-center">
-        <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-2">
+      <div>
+        <h2 className="text-xl font-bold text-pedro-dark mb-1">
           {t('auth.resetPassword.title')}
         </h2>
         <p className="text-gray-600">
@@ -173,7 +172,7 @@ export default function ResetPasswordTab({ onBackToLogin }: ResetPasswordTabProp
         </button>
       </div>
 
-      <div className="text-xs text-gray-500 text-center">
+      <div className="text-sm text-gray-600">
         {t('auth.resetPassword.notice')}
       </div>
     </div>

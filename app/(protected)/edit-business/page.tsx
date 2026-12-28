@@ -9,7 +9,6 @@ import { doc, query, where, collection, getDocs } from 'firebase/firestore'
 import AuthNavigation from '@/components/layout/AuthNavigation'
 import BusinessForm from '@/components/business/BusinessForm'
 import BrutalAlert from '@/components/ui/BrutalAlert'
-import { mascots } from '@/lib/assets'
 import { BusinessFormData } from '@/lib/validations'
 import { useTranslation } from '@/lib/i18n-context'
 
@@ -161,24 +160,14 @@ export default function EditBusinessPage() {
         onLogout={handleLogout}
       />
       
-      <div className="pt-20 pb-12">
-        <div className="container mx-auto px-6 max-w-4xl">
+      <div className="pt-10 md:pt-14 pb-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="mb-6">
-              <img
-                src={mascots.thumbsUp}
-                alt="Pedro thumbs up"
-                width={120}
-                height={120}
-                className="mx-auto animate-float"
-              />
-            </div>
-            
-            <h1 className="font-headline text-4xl md:text-5xl font-bold text-pedro-dark mb-4">
+          <div className="mb-10">
+            <h1 className="text-h2 font-extrabold text-pedro-dark mb-3">
               {t('editBusiness.title')}
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-700 max-w-2xl">
               {t('editBusiness.subtitle')}
             </p>
           </div>
@@ -195,14 +184,13 @@ export default function EditBusinessPage() {
           )}
 
           {/* Info Card */}
-          <div className="bg-blue-50 border-2 border-blue-200 rounded-card p-6 mb-8">
-            <div className="flex items-start gap-4">
-              <div className="text-2xl">ℹ️</div>
+          <div className="bg-pedro-light border border-pedro-purple/20 rounded-card p-6 mb-8">
+ <div className="flex items-start gap-4">
               <div>
-                <h3 className="font-bold text-pedro-dark mb-2">
+ <h3 className="font-bold text-pedro-dark mb-2">
                   {t('editBusiness.infoTitle')}
                 </h3>
-                <ul className="text-sm text-gray-700 space-y-1">
+ <ul className="text-sm text-gray-700 space-y-1">
                   <li>• {t('editBusiness.info1')}</li>
                   <li>• {t('editBusiness.info2')}</li>
                   <li>• {t('editBusiness.info3')}</li>
@@ -213,7 +201,7 @@ export default function EditBusinessPage() {
           </div>
 
           {/* Business Form */}
-          <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-8">
+ <div className="bg-white rounded-card brutal-border p-4 md:p-8">
             <BusinessForm 
               mode="edit"
               partnerId={partner.id}
@@ -224,10 +212,10 @@ export default function EditBusinessPage() {
           </div>
 
           {/* Footer Info */}
-          <div className="mt-8 text-center">
-            <p className="text-sm text-gray-600">
+ <div className="mt-8 text-center">
+ <p className="text-sm text-gray-600">
               {t('editBusiness.support')}{' '}
-              <a href="mailto:kontakt@pedro.app" className="text-pedro-purple underline">
+ <a href="mailto:kontakt@pedro.app" className="text-pedro-purple underline">
                 kontakt@pedro.app
               </a>
             </p>

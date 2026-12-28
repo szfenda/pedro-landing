@@ -8,7 +8,7 @@
  * `{WEB_APP_URL}/auth/handoff` (fragment nie trafia do serwera, logów ani GA).
  */
 import type { MouseEvent } from 'react'
-import { auth } from '@/lib/firebase'
+import { currentUser, loadAuth } from '@/lib/auth-lazy'
 
 /** Adres aplikacji web — lokalnie np. `NEXT_PUBLIC_WEB_APP_URL=http://localhost:8082`. */
 export const WEB_APP_URL = (process.env.NEXT_PUBLIC_WEB_APP_URL || 'https://app.pedro.app').replace(/\/+$/, '')
@@ -22,6 +22,8 @@ export type WebAppCtaPlace =
     | 'billing'
     | 'zglos'
     | 'not_found'
+    | 'header'
+    | 'map'
 
 /** Ścieżki w aplikacji, do których wolno przejść po przekazaniu logowania (kontrakt T-058). */
 export type WebAppNext = '/' | '/partner/dashboard' | '/partner/create-offer'
@@ -43,7 +45,16 @@ export function webAppHandoffUrl(place: WebAppCtaPlace, token: string, next: Web
  * gość albo jakikolwiek błąd → zwykły link (użytkownik zaloguje się w aplikacji ręcznie).
  */
 export async function openWebApp(place: WebAppCtaPlace, next: WebAppNext = '/'): Promise<void> {
-    const user = auth.currentUser
+    let user = currentUser()
+    if (!user) {
+        try {
+            const { auth } = await loadAuth()
+            await auth.authStateReady()
+            user = auth.currentUser
+        } catch {
+            // nie udało się wczytać logowania: przejście jako gość
+        }
+    }
     if (!user) {
         window.location.assign(webAppLink(place))
         return
@@ -71,7 +82,7 @@ export async function openWebApp(place: WebAppCtaPlace, next: WebAppNext = '/'):
  */
 export function webAppLinkClick(place: WebAppCtaPlace, next: WebAppNext = '/') {
     return (event: MouseEvent<HTMLElement>) => {
-        if (!auth.currentUser) return
+        if (!currentUser()) return
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
         event.preventDefault()
         void openWebApp(place, next)

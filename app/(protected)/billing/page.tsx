@@ -10,7 +10,6 @@ import AuthNavigation from '@/components/layout/AuthNavigation'
 import BillingCard from '@/components/business/BillingCard'
 import EmailVerifyNotice from '@/components/business/EmailVerifyNotice'
 import BrutalAlert from '@/components/ui/BrutalAlert'
-import { mascots } from '@/lib/assets'
 import { useTranslation } from '@/lib/i18n-context'
 
 function BillingContent() {
@@ -140,24 +139,14 @@ function BillingContent() {
         onLogout={handleLogout}
       />
       
-      <div className="pt-20 pb-12">
-        <div className="container mx-auto px-6 max-w-4xl">
+      <div className="pt-10 md:pt-14 pb-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="mb-6">
-              <img
-                src={mascots.smartphone}
-                alt="Pedro with smartphone"
-                width={120}
-                height={120}
-                className="mx-auto animate-float"
-              />
-            </div>
-            
-            <h1 className="font-headline text-4xl md:text-5xl font-bold text-pedro-dark mb-4">
+          <div className="mb-10">
+            <h1 className="text-h2 font-extrabold text-pedro-dark mb-3">
               {t('billingPage.title')}
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-700 max-w-2xl">
               {t('billingPage.subtitle')}
             </p>
           </div>
@@ -189,7 +178,7 @@ function BillingContent() {
           <EmailVerifyNotice partner={partner} />
 
           {/* Company Info */}
-          <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-6 mb-8">
+          <div className="bg-white rounded-card brutal-border p-6 mb-8">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-pedro-purple rounded-full flex items-center justify-center text-white font-bold text-xl">
                 {partner.companyName.charAt(0).toUpperCase()}

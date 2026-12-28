@@ -17,10 +17,10 @@ export function LegalDocumentComponent({ document }: LegalDocumentProps) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-4xl">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-4xl md:text-5xl font-bold text-pedro-dark mb-4 font-dela">
+        <h1 className="text-h2 font-extrabold text-pedro-dark mb-4">
           {document.title}
         </h1>
         <p className="text-lg text-gray-600 mb-6">
@@ -28,13 +28,11 @@ export function LegalDocumentComponent({ document }: LegalDocumentProps) {
         </p>
         
         {/* Metadata */}
-        <div className="flex flex-wrap gap-4 items-center text-sm text-gray-500 mb-6">
+        <div className="flex flex-wrap gap-4 items-center text-sm text-gray-600 mb-6">
           <div className="flex items-center gap-2">
-            <span className="text-lg">📅</span>
             <span>Ostatnia aktualizacja: {formatLegalDate(document.lastUpdated)}</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-lg">📄</span>
             <span>Wersja: {document.version}</span>
           </div>
         </div>
@@ -46,18 +44,17 @@ export function LegalDocumentComponent({ document }: LegalDocumentProps) {
             onClick={handleDownloadPDF}
             className="mb-8"
           >
-            <span className="mr-2">⬇️</span>
             Pobierz PDF
           </BrutalButton>
         )}
       </div>
 
       {/* Content */}
-      <BrutalCard className="p-8">
+      <BrutalCard size="lg">
         <div className="prose prose-lg max-w-none">
           {document.content.map((section) => (
             <div key={section.id} id={section.id} className="mb-8 scroll-mt-28">
-              <h2 className="text-2xl font-bold text-pedro-dark mb-4 font-dela">
+              <h2 className="!text-2xl font-bold mb-4">
                 {section.title}
               </h2>
               
@@ -73,7 +70,7 @@ export function LegalDocumentComponent({ document }: LegalDocumentProps) {
               {section.subsections && section.subsections.length > 0 && (
                 <div className="space-y-4">
                   {section.subsections.map((subsection) => (
-                    <div key={subsection.id} className="ml-4">
+                    <div key={subsection.id} className="sm:flex sm:gap-3">
                       {subsection.title && (
                         <h3 className="font-semibold text-pedro-dark mb-2">
                           {subsection.title}
@@ -97,14 +94,13 @@ export function LegalDocumentComponent({ document }: LegalDocumentProps) {
       </BrutalCard>
 
       {/* Footer Actions */}
-      <div className="mt-8 text-center">
+      <div className="mt-8">
         {hasPdf && (
           <BrutalButton
             variant="primary"
             onClick={handleDownloadPDF}
             className="mr-4"
           >
-            <span className="mr-2">⬇️</span>
             Pobierz PDF
           </BrutalButton>
         )}

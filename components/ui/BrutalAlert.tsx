@@ -11,34 +11,10 @@ interface BrutalAlertProps {
 }
 
 const alertStyles = {
-  success: {
-    bg: 'bg-green-50',
-    border: 'border-green-500',
-    shadow: 'shadow-brutal-sm-lime',
-    icon: '✅',
-    textColor: 'text-green-800',
-  },
-  error: {
-    bg: 'bg-red-50',
-    border: 'border-pedro-pink',
-    shadow: 'shadow-brutal-sm-pink',
-    icon: '❌',
-    textColor: 'text-red-800',
-  },
-  warning: {
-    bg: 'bg-yellow-50',
-    border: 'border-yellow-500',
-    shadow: 'shadow-brutal-sm-yellow',
-    icon: '⚠️',
-    textColor: 'text-yellow-800',
-  },
-  info: {
-    bg: 'bg-blue-50',
-    border: 'border-pedro-purple',
-    shadow: 'shadow-brutal-sm-purple',
-    icon: 'ℹ️',
-    textColor: 'text-blue-800',
-  },
+  success: { box: 'bg-green-50 border-green-700 text-green-900', icon: 'M5 12.5l4.5 4.5L19 7.5' },
+  error: { box: 'bg-red-50 border-pedro-pink text-red-900', icon: 'M12 6v8M12 17.5v.5' },
+  warning: { box: 'bg-yellow-50 border-yellow-600 text-yellow-900', icon: 'M12 6v8M12 17.5v.5' },
+  info: { box: 'bg-pedro-light border-pedro-purple text-pedro-dark', icon: 'M12 10.5V18M12 6v.5' },
 }
 
 export default function BrutalAlert({
@@ -60,41 +36,17 @@ export default function BrutalAlert({
   if (!isVisible) return null
 
   return (
-    <div
-      className={cn(
-        'p-4 rounded-card brutal-border',
-        styles.bg,
-        styles.border,
-        styles.shadow,
-        'animate-in slide-in-from-top-2 duration-300',
-        className
-      )}
-    >
+    <div role={type === 'error' ? 'alert' : 'status'} className={cn('p-4 rounded-card border-l-4', styles.box, className)}>
       <div className="flex items-start gap-3">
-        <span className="text-xl flex-shrink-0 mt-0.5">
-          {styles.icon}
-        </span>
-        
+        <svg className="shrink-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+          <path d={styles.icon} />
+        </svg>
         <div className="flex-1 min-w-0">
-          {title && (
-            <h4 className={cn('font-bold text-sm mb-1', styles.textColor)}>
-              {title}
-            </h4>
-          )}
-          <p className={cn('text-sm', styles.textColor)}>
-            {message}
-          </p>
+          {title && <h4 className="font-bold">{title}</h4>}
+          <p>{message}</p>
         </div>
-
         {dismissible && (
-          <button
-            onClick={handleDismiss}
-            className={cn(
-              'flex-shrink-0 p-1 rounded hover:bg-black/10 transition-colors',
-              styles.textColor
-            )}
-            aria-label="Zamknij alert"
-          >
+          <button type="button" onClick={handleDismiss} className="shrink-0 -m-2 w-11 h-11 rounded hover:bg-black/10" aria-label="Zamknij komunikat">
             ✕
           </button>
         )}

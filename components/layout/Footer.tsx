@@ -1,197 +1,67 @@
-'use client'
-
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
-import { logos, mascots, socialIcons, socialLinks } from '@/lib/assets'
-import { smoothScrollTo } from '@/lib/utils'
-import { useTranslation } from '@/lib/i18n-context'
-import { COOKIE_CONSENT_KEY, disableAnalytics } from '@/lib/analytics'
+import CookieSettings from './CookieSettings'
+import LinkFirmy from '@/components/strona/LinkFirmy'
+import T from '@/components/strona/T'
+import { socialLinks } from '@/lib/assets'
+
+const IKONY = {
+    instagram: 'M7.5 2.5h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5Zm4.5 5.3a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4ZM17.3 6.7h.01',
+    tiktok: 'M14 3v12.2a3.8 3.8 0 1 1-3.8-3.8M14 3c.3 2.7 2.2 4.7 5 5',
+    facebook: 'M14.5 21.5v-8h3l.5-3.5h-3.5V8c0-1 .4-1.7 1.9-1.7H18V3.2c-.4 0-1.3-.2-2.4-.2-2.7 0-4.3 1.6-4.3 4.5V10H8.5v3.5h2.8v8',
+}
+const NAZWY = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook' }
 
 export default function Footer() {
-    const [showBubble, setShowBubble] = useState(false)
-    const { t } = useTranslation()
-    const pathname = usePathname()
-    // Poza stroną główną (regulamin, /promocje/) sekcje są na stronie głównej → /#sekcja
-    const isHome = pathname === '/'
-    // Wejście na /#sekcja z innej strony: przewiń po załadowaniu (animacje zmieniają wysokość sekcji)
-    useEffect(() => {
-        if (!isHome) return
-        const id = window.location.hash.slice(1)
-        if (!id) return
-        const timer = window.setTimeout(() => smoothScrollTo(id), 400)
-        return () => window.clearTimeout(timer)
-    }, [isHome])
-    const goToSection = (id: string) => {
-        if (isHome) smoothScrollTo(id)
-        else window.location.href = id === 'top' ? '/' : `/#${id}`
-    }
-
-    const footerLinks = [
-        // T-079: strony SEO z promocjami
-        { label: t('footer.promos'), href: '/promocje/' },
-        // T-096: zgłoszenie firmy
-        { label: t('footer.report'), href: '/zglos/' },
-        { label: t('footer.terms'), href: '/legal/regulamin' },
-        { label: t('footer.privacy'), href: '/legal/polityka-prywatnosci' },
-        { label: t('cookies.settings'), onClick: () => {
-            // Ponowny wybór: usuwamy decyzję i ciasteczka GA, po przeładowaniu GA nie startuje bez nowej zgody
-            try {
-                localStorage.removeItem(COOKIE_CONSENT_KEY)
-            } catch {
-                // ignorujemy
-            }
-            disableAnalytics()
-            window.location.reload()
-        }},
-        { label: t('footer.contact'), onClick: () => goToSection('kontakt') },
-        { label: t('footer.forBusiness'), onClick: () => goToSection('dla-biznesu') },
-    ]
-
     return (
-        <footer className="relative bg-pedro-dark border-t-4 border-pedro-lime pt-12 pb-32 md:pb-12 overflow-hidden">
-            <div className="container-pedro">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
-                    {/* Column 1 - Logo & Description */}
-                    <div className="space-y-4">
-                        <button
-                            onClick={() => goToSection('top')}
-                            className="text-white font-headline text-3xl font-bold transition-all duration-300 hover:text-pedro-lime hover:rotate-6 inline-block"
-                        >
-                            PEDRO
-                        </button>
-                        <p className="text-gray-400 text-sm leading-relaxed">
-                            {t('footer.description1')}<br />
-                            {t('footer.description2')}
-                        </p>
-                    </div>
-
-                    {/* Column 2 - Links */}
+        <footer className="stopka" id="kontakt">
+            <div className="szer">
+                <div className="kolumny">
                     <div>
-                        <h3 className="text-white font-bold mb-4">{t('footer.links')}</h3>
-                        <div className="flex flex-col gap-3">
-                            {footerLinks.map((link, index) => (
-                                link.href ? (
-                                    <Link
-                                        key={index}
-                                        href={link.href}
-                                        className="text-gray-400 hover:text-pedro-lime transition-colors text-left text-sm"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                ) : (
-                                    <button
-                                        key={index}
-                                        onClick={link.onClick}
-                                        className="text-gray-400 hover:text-pedro-lime transition-colors text-left text-sm"
-                                    >
-                                        {link.label}
-                                    </button>
-                                )
+                        <span className="logo-pedro" role="img" aria-label="PEDRO" />
+                        <p className="mt-4"><T k="strona.stopka.opis" /></p>
+                        <p><a href="mailto:kontakt@pedro.app" className="odsylacz">kontakt@pedro.app</a></p>
+                    </div>
+                    <div>
+                        <h2><T k="strona.stopka.strona" /></h2>
+                        <ul>
+                            <li><Link href="/promocje/"><T k="footer.promos" /></Link></li>
+                            <li><Link href="/mapa/"><T k="strona.menu.mapa" /></Link></li>
+                            <li><Link href="/szop/"><T k="strona.stopka.szop" /></Link></li>
+                            <li><Link href="/#pytania"><T k="strona.faq.tytul" /></Link></li>
+                            <li><Link href="/kontakt/"><T k="strona.stopka.kontakt" /></Link></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2><T k="strona.stopka.firma" /></h2>
+                        <ul>
+                            <li><LinkFirmy><T k="strona.firmy.dodaj" /></LinkFirmy></li>
+                            <li><Link href="/resolver/" prefetch={false}><T k="strona.stopka.panel" /></Link></li>
+                            <li><Link href="/zglos/"><T k="strona.stopka.zglos" /></Link></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2><T k="strona.stopka.my" /></h2>
+                        <ul>
+                            {(Object.keys(NAZWY) as (keyof typeof NAZWY)[]).map((s) => (
+                                <li key={s}>
+                                    <a href={socialLinks[s]} target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                                            <path d={IKONY[s]} />
+                                        </svg>
+                                        {NAZWY[s]}
+                                    </a>
+                                </li>
                             ))}
-                        </div>
-                    </div>
-
-                    {/* Column 3 - Social */}
-                    <div>
-                        <h3 className="text-white font-bold mb-4">{t('footer.followUs')}</h3>
-                        <div className="flex gap-4">
-                            <a
-                                href={socialLinks.instagram}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Instagram"
-                                className="transition-all duration-300 hover:scale-110 hover:rotate-6"
-                            >
-                                <img
-                                    loading="lazy"
-                                    decoding="async"
-                                    src={socialIcons.instagram}
-                                    alt="Instagram"
-                                    width={32}
-                                    height={32}
-                                    className="opacity-70 hover:opacity-100 transition-opacity"
-                                />
-                            </a>
-                            <a
-                                href={socialLinks.tiktok}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="TikTok"
-                                className="transition-all duration-300 hover:scale-110 hover:rotate-6"
-                            >
-                                <img
-                                    loading="lazy"
-                                    decoding="async"
-                                    src={socialIcons.tiktok}
-                                    alt="TikTok"
-                                    width={32}
-                                    height={32}
-                                    className="opacity-70 hover:opacity-100 transition-opacity"
-                                />
-                            </a>
-                            <a
-                                href={socialLinks.facebook}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Facebook"
-                                className="transition-all duration-300 hover:scale-110 hover:rotate-6"
-                            >
-                                <img
-                                    loading="lazy"
-                                    decoding="async"
-                                    src={socialIcons.facebook}
-                                    alt="Facebook"
-                                    width={32}
-                                    height={32}
-                                    className="opacity-70 hover:opacity-100 transition-opacity"
-                                />
-                            </a>
-                        </div>
+                        </ul>
                     </div>
                 </div>
-
-                {/* Bottom Bar */}
-                <div className="border-t border-gray-700 pt-8 text-center px-20 md:px-0">
-                    <p className="text-gray-400 text-sm">
-                        {t('footer.madeWith')}
-                    </p>
-                    {/* T-078: informacja o ochronie bazy promocji (regulamin §8) */}
-                    <p className="text-gray-400 text-sm mt-2">
-                        © {new Date().getFullYear()} PEDRO · {t('footer.dbProtected')} ·{' '}
-                        <Link href="/legal/regulamin/#baza-promocji" className="underline hover:text-pedro-lime transition-colors">
-                            {t('footer.terms')}
-                        </Link>
-                    </p>
+                <div className="drobne lista-linkow">
+                    <span className="py-[7px]">© {new Date().getFullYear()} PEDRO</span>
+                    <Link href="/legal/regulamin/#baza-promocji"><T k="strona.stopka.baza" /></Link>
+                    <Link href="/legal/regulamin/"><T k="strona.stopka.regulamin" /></Link>
+                    <Link href="/legal/polityka-prywatnosci/"><T k="strona.stopka.prywatnosc" /></Link>
+                    <CookieSettings />
                 </div>
-            </div>
-
-            {/* Pedro Peeking - Bottom Right Corner */}
-            <div
-                className="absolute bottom-0 right-4 md:right-8 cursor-pointer"
-                onMouseEnter={() => setShowBubble(true)}
-                onMouseLeave={() => setShowBubble(false)}
-            >
-                <img
-                    loading="lazy"
-                    decoding="async"
-                    src={mascots.peeking}
-                    alt="Pedro peeking"
-                    width={120}
-                    height={150}
-                    className="animate-wave transition-transform hover:-translate-y-3 w-16 h-20 md:w-[120px] md:h-[150px]"
-                />
-
-                {/* Speech Bubble */}
-                {showBubble && (
-                    <div className="absolute bottom-full right-0 mb-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                        <div className="bg-white brutal-border rounded-button px-4 py-2 shadow-brutal-sm-lime">
-                            <p className="text-sm font-bold text-pedro-dark whitespace-nowrap">
-                                {t('footer.pedroBubble')}
-                            </p>
-                        </div>
-                    </div>
-                )}
             </div>
         </footer>
     )

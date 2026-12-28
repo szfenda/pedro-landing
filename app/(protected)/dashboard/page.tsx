@@ -11,7 +11,6 @@ import DashboardCard from '@/components/business/DashboardCard'
 import EmailVerifyNotice from '@/components/business/EmailVerifyNotice'
 import BrutalButton from '@/components/ui/BrutalButton'
 import BrutalAlert from '@/components/ui/BrutalAlert'
-import { mascots } from '@/lib/assets'
 import { useTranslation } from '@/lib/i18n-context'
 import { betaTrialInfo } from '@/lib/betaLimits'
 import { openWebApp } from '@/lib/appLink'
@@ -153,24 +152,14 @@ export default function DashboardPage() {
         onLogout={handleLogout}
       />
       
-      <div className="pt-20 pb-12">
-        <div className="container mx-auto px-6 max-w-6xl">
+      <div className="pt-10 md:pt-14 pb-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="mb-6">
-              <img
-                src={mascots.thumbsUp}
-                alt="Pedro thumbs up"
-                width={120}
-                height={120}
-                className="mx-auto animate-float"
-              />
-            </div>
-            
-            <h1 className="font-headline text-4xl md:text-5xl font-bold text-pedro-dark mb-4">
+          <div className="mb-10">
+            <h1 className="text-h2 font-extrabold text-pedro-dark mb-3">
               {t('dashboard.title')}
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-700 max-w-2xl">
               {t('dashboard.subtitle')}
             </p>
           </div>
@@ -190,10 +179,10 @@ export default function DashboardPage() {
           <EmailVerifyNotice partner={partner} />
 
           {/* Company Header */}
-          <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-6 mb-8">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-pedro-purple rounded-full flex items-center justify-center text-white font-bold text-2xl">
+          <div className="bg-white rounded-card brutal-border p-6 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="w-16 h-16 shrink-0 bg-pedro-purple rounded-full flex items-center justify-center text-white font-bold text-2xl">
                   {partner.companyName.charAt(0).toUpperCase()}
                 </div>
                 <div>
@@ -237,7 +226,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Dashboard Cards Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6">
             {/* Status Biznesu Card */}
             <DashboardCard title={t('dashboard.status.title')}>
               <div className="space-y-4">
@@ -377,7 +366,6 @@ export default function DashboardPage() {
               }
             >
               <div className="text-center py-4">
-                <div className="text-4xl mb-4">📱</div>
                 <h4 className="font-bold text-pedro-dark mb-2">
                   {t('dashboard.offers.mobileNotice')}
                 </h4>
@@ -387,15 +375,15 @@ export default function DashboardPage() {
                 
                 <div className="space-y-3">
                   <div className="flex items-center gap-3 text-sm">
-                    <span className="text-pedro-lime text-lg">📝</span>
+                    <span className="text-pedro-purple font-bold">✓</span>
                     <span>{t('dashboard.offers.createPromo')}</span>
                   </div>
                   <div className="flex items-center gap-3 text-sm">
-                    <span className="text-pedro-lime text-lg">🎫</span>
+                    <span className="text-pedro-purple font-bold">✓</span>
                     <span>{t('dashboard.offers.manageCoupons')}</span>
                   </div>
                   <div className="flex items-center gap-3 text-sm">
-                    <span className="text-pedro-lime text-lg">📊</span>
+                    <span className="text-pedro-purple font-bold">✓</span>
                     <span>{t('dashboard.offers.salesStats')}</span>
                   </div>
                 </div>
@@ -429,7 +417,6 @@ export default function DashboardPage() {
             >
               <div className="space-y-4">
                 <div className="text-center">
-                  <div className="text-4xl mb-4">⚙️</div>
                   <h4 className="font-bold text-pedro-dark mb-2">
                     {t('dashboard.settings.manageData')}
                   </h4>
@@ -466,14 +453,13 @@ export default function DashboardPage() {
           </div>
 
           {/* Info Banner */}
-          <div className="mt-12 bg-pedro-purple/10 border-2 border-pedro-purple/20 rounded-card p-6">
-            <div className="flex items-start gap-4">
-              <div className="text-2xl">💡</div>
+          <div className="mt-12 bg-pedro-purple/10 border border-pedro-purple/20 rounded-card p-6">
+ <div className="flex items-start gap-4">
               <div>
-                <h3 className="font-bold text-pedro-dark mb-2">
+ <h3 className="font-bold text-pedro-dark mb-2">
                   {t('dashboard.info.title')}
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-700">
+ <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-700">
                   <div>
                     <strong>{t('dashboard.info.webLabel')}</strong><br />
                     {t('dashboard.info.web')}
@@ -492,10 +478,10 @@ export default function DashboardPage() {
           </div>
 
           {/* Footer Info */}
-          <div className="mt-8 text-center">
-            <p className="text-sm text-gray-600">
+ <div className="mt-8 text-center">
+ <p className="text-sm text-gray-600">
               {t('dashboard.support')}{' '}
-              <a href="mailto:kontakt@pedro.app" className="text-pedro-purple underline">
+ <a href="mailto:kontakt@pedro.app" className="text-pedro-purple underline">
                 kontakt@pedro.app
               </a>
             </p>

@@ -7,7 +7,6 @@ import { auth } from '@/lib/firebase'
 import BrutalCard from '@/components/ui/BrutalCard'
 import BrutalButton from '@/components/ui/BrutalButton'
 import AuthNavigation from '@/components/layout/AuthNavigation'
-import { mascots } from '@/lib/assets'
 import { useTranslation } from '@/lib/i18n-context'
 import { openWebApp } from '@/lib/appLink'
 
@@ -37,20 +36,20 @@ export default function NoBusinessPage() {
         onLogout={handleLogout}
       />
       
-      <div className="pt-20 pb-12">
-        <div className="container mx-auto px-6 max-w-6xl">
+      <div className="pt-10 md:pt-14 pb-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
           {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="font-headline text-4xl md:text-5xl font-bold text-pedro-dark mb-4">
+          <div className="mb-10">
+            <h1 className="text-h2 font-extrabold text-pedro-dark mb-3">
               {t('noBusiness.title')}
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-700 max-w-2xl">
               {t('noBusiness.subtitle')}
             </p>
           </div>
 
           {/* User info badge */}
-          <div className="text-center mb-12">
+          <div className="mb-10">
             <div className="inline-flex items-center gap-2 bg-pedro-purple text-white px-4 py-2 rounded-button font-bold">
               <span>{t('noBusiness.loggedAs')}</span>
               <span>{user?.email}</span>
@@ -58,19 +57,9 @@ export default function NoBusinessPage() {
           </div>
 
           {/* Two main cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 ">
             {/* Card 1: User App */}
-            <BrutalCard size="lg" hover className="text-center">
-              <div className="mb-6">
-                <img
-                  src={mascots.smartphone}
-                  alt="Pedro with smartphone"
-                  width={120}
-                  height={120}
-                  className="mx-auto animate-float"
-                />
-              </div>
-              
+            <BrutalCard size="lg" className="flex flex-col [&>button]:mt-auto">
               <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-4">
                 {t('noBusiness.userCard.title')}
               </h2>
@@ -81,15 +70,15 @@ export default function NoBusinessPage() {
 
               <div className="space-y-3 mb-6">
                 <div className="flex items-center gap-3 text-sm">
-                  <span className="text-pedro-lime text-lg">✓</span>
+                  <span className="text-pedro-purple font-bold">✓</span>
                   <span>{t('noBusiness.userCard.benefit1')}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm">
-                  <span className="text-pedro-lime text-lg">✓</span>
+                  <span className="text-pedro-purple font-bold">✓</span>
                   <span>{t('noBusiness.userCard.benefit2')}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm">
-                  <span className="text-pedro-lime text-lg">✓</span>
+                  <span className="text-pedro-purple font-bold">✓</span>
                   <span>{t('noBusiness.userCard.benefit3')}</span>
                 </div>
               </div>
@@ -108,18 +97,7 @@ export default function NoBusinessPage() {
             </BrutalCard>
 
             {/* Card 2: Business */}
-            <BrutalCard size="lg" hover className="text-center">
-              <div className="mb-6">
-                <img
-                  src={mascots.thumbsUp}
-                  alt="Pedro thumbs up"
-                  width={120}
-                  height={120}
-                  className="mx-auto animate-float"
-                  style={{ animationDelay: '0.5s' }}
-                />
-              </div>
-              
+            <BrutalCard size="lg" className="flex flex-col [&>button]:mt-auto">
               <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-4">
                 {t('noBusiness.businessCard.title')}
               </h2>
@@ -130,15 +108,15 @@ export default function NoBusinessPage() {
 
               <div className="space-y-3 mb-6">
                 <div className="flex items-center gap-3 text-sm">
-                  <span className="text-pedro-purple text-lg">🏪</span>
+                  <span className="text-pedro-purple font-bold">✓</span>
                   <span>{t('noBusiness.businessCard.benefit1')}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm">
-                  <span className="text-pedro-purple text-lg">📊</span>
+                  <span className="text-pedro-purple font-bold">✓</span>
                   <span>{t('noBusiness.businessCard.benefit2')}</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm">
-                  <span className="text-pedro-purple text-lg">💰</span>
+                  <span className="text-pedro-purple font-bold">✓</span>
                   <span>{t('noBusiness.businessCard.benefit3')}</span>
                 </div>
               </div>
@@ -156,11 +134,11 @@ export default function NoBusinessPage() {
 
           {/* Info section */}
           <div className="mt-12 text-center">
-            <div className="bg-pedro-light border-2 border-pedro-purple/20 rounded-card p-6 max-w-2xl mx-auto">
-              <h3 className="font-bold text-pedro-dark mb-2">
+            <div className="bg-pedro-light border border-pedro-purple/20 rounded-card p-6 max-w-2xl mx-auto">
+ <h3 className="font-bold text-pedro-dark mb-2">
                 {t('noBusiness.platformInfo.title')}
               </h3>
-              <p className="text-sm text-gray-600">
+ <p className="text-sm text-gray-600">
                 {t('noBusiness.platformInfo.description')}
               </p>
             </div>

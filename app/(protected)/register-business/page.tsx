@@ -6,7 +6,6 @@ import { signOut } from 'firebase/auth'
 import { auth } from '@/lib/firebase'
 import AuthNavigation from '@/components/layout/AuthNavigation'
 import BusinessForm from '@/components/business/BusinessForm'
-import { mascots } from '@/lib/assets'
 import { useTranslation } from '@/lib/i18n-context'
 
 export default function RegisterBusinessPage() {
@@ -35,37 +34,26 @@ export default function RegisterBusinessPage() {
         onLogout={handleLogout}
       />
       
-      <div className="pt-20 pb-12">
-        <div className="container mx-auto px-6 max-w-4xl">
+      <div className="pt-10 md:pt-14 pb-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="mb-6">
-              <img
-                src={mascots.thumbsUp}
-                alt="Pedro thumbs up"
-                width={120}
-                height={120}
-                className="mx-auto animate-float"
-              />
-            </div>
-            
-            <h1 className="font-headline text-4xl md:text-5xl font-bold text-pedro-dark mb-4">
+          <div className="mb-10">
+            <h1 className="text-h2 font-extrabold text-pedro-dark mb-3">
               {t('registerBusiness.title')}
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-700 max-w-2xl">
               {t('registerBusiness.subtitle')}
             </p>
           </div>
 
           {/* Info Card */}
-          <div className="bg-pedro-purple/10 border-2 border-pedro-purple/20 rounded-card p-6 mb-8">
-            <div className="flex items-start gap-4">
-              <div className="text-2xl">💡</div>
+          <div className="bg-pedro-purple/10 border border-pedro-purple/20 rounded-card p-6 mb-8">
+ <div className="flex items-start gap-4">
               <div>
-                <h3 className="font-bold text-pedro-dark mb-2">
+ <h3 className="font-bold text-pedro-dark mb-2">
                   {t('registerBusiness.howItWorks')}
                 </h3>
-                <ul className="text-sm text-gray-700 space-y-1">
+ <ul className="text-sm text-gray-700 space-y-1">
                   <li>• {t('registerBusiness.step1')}</li>
                   <li>• {t('registerBusiness.step2')}</li>
                   <li>• {t('registerBusiness.step3')}</li>
@@ -76,15 +64,15 @@ export default function RegisterBusinessPage() {
           </div>
 
           {/* Business Form */}
-          <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-8">
+ <div className="bg-white rounded-card brutal-border p-4 md:p-8">
             <BusinessForm onCancel={handleCancel} />
           </div>
 
           {/* Footer Info */}
-          <div className="mt-8 text-center">
-            <p className="text-sm text-gray-600">
+ <div className="mt-8 text-center">
+ <p className="text-sm text-gray-600">
               {t('registerBusiness.support')}{' '}
-              <a href="mailto:kontakt@pedro.app" className="text-pedro-purple underline">
+ <a href="mailto:kontakt@pedro.app" className="text-pedro-purple underline">
                 kontakt@pedro.app
               </a>
             </p>

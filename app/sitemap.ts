@@ -9,6 +9,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const base: MetadataRoute.Sitemap = [
         { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'daily', priority: 1 },
         { url: `${SITE_URL}/szop/`, changeFrequency: 'daily', priority: 0.6 }, // T-161
+        { url: `${SITE_URL}/mapa/`, changeFrequency: 'daily', priority: 0.7 }, // T-165
+        { url: `${SITE_URL}/kontakt/`, changeFrequency: 'yearly', priority: 0.3 }, // T-165
         { url: `${SITE_URL}/zglos/`, changeFrequency: 'monthly', priority: 0.5 }, // T-096
         { url: `${SITE_URL}/legal/regulamin/`, changeFrequency: 'yearly', priority: 0.2 },
         { url: `${SITE_URL}/legal/polityka-prywatnosci/`, changeFrequency: 'yearly', priority: 0.2 },

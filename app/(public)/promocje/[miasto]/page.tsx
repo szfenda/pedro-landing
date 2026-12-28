@@ -56,8 +56,10 @@ export default async function CityPage({ params }: { params: Params }) {
                 campaign={campaign}
             />
             <LinkChips title={`Kategorie ${city.inName}`} links={categories} />
-            <h2 className="text-xl md:text-2xl text-pedro-dark mt-10 mb-4">Najnowsze promocje</h2>
-            <PromoGrid promos={promos.slice(0, CITY_LIMIT)} campaign={campaign} />
+            <section className="sekcja">
+                <h2 className="srodtytul">Najnowsze promocje</h2>
+                <PromoGrid promos={promos.slice(0, CITY_LIMIT)} campaign={campaign} />
+            </section>
             <LinkChips title="Inne miasta" links={otherCities} />
             <LinkChips title="Okazje" links={pages.occasions} />
         </SeoShell>

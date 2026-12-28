@@ -12,8 +12,9 @@ import SecuritySettings from '@/components/settings/SecuritySettings'
 import BusinessSettingsCard from '@/components/settings/BusinessSettingsCard'
 import DangerZone from '@/components/settings/DangerZone'
 import BrutalAlert from '@/components/ui/BrutalAlert'
-import { mascots } from '@/lib/assets'
 import { useTranslation } from '@/lib/i18n-context'
+import { WrongPasswordError, confirmPassword, signInAgain } from '@/lib/reauth'
+import { sendBusinessVerifyEmail } from '@/lib/businessVerify'
 
 export default function SettingsPage() {
   const { t } = useTranslation()
@@ -67,14 +68,20 @@ export default function SettingsPage() {
     }
   }
 
-  const handleEmailUpdate = async (newEmail: string) => {
+  const accountError = (error: any, fallback: string) => {
+    if (error instanceof WrongPasswordError) return new Error(t('settingsPage.wrongPassword'))
+    return new Error(error?.code ? t('settingsPage.confirmFailed') : error?.message || fallback)
+  }
+
+  const handleEmailUpdate = async (newEmail: string, password: string) => {
     try {
+      await confirmPassword(password)
       const response = await fetch('/api/user/update-email', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ newEmail }),
+        body: JSON.stringify({ newEmail, password }),
       })
 
       const result = await response.json()
@@ -83,20 +90,25 @@ export default function SettingsPage() {
         throw new Error(result.message || 'Wystąpił błąd podczas aktualizacji emaila')
       }
 
+      await signInAgain(newEmail, password)
+      // link potwierdzający na nowy adres; błąd wysyłki nie cofa zmiany (w panelu jest „Wyślij ponownie”)
+      await sendBusinessVerifyEmail().catch((sendError) => console.warn('Send verification email failed:', sendError))
       return result
     } catch (error: any) {
-      throw new Error(error.message || 'Wystąpił błąd podczas aktualizacji emaila')
+      throw accountError(error, 'Wystąpił błąd podczas aktualizacji emaila')
     }
   }
 
   const handlePasswordChange = async (currentPassword: string, newPassword: string) => {
     try {
+      const email = user?.email
+      await confirmPassword(currentPassword)
       const response = await fetch('/api/user/change-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ currentPassword, newPassword }),
+        body: JSON.stringify({ currentPassword, newPassword, confirmPassword: newPassword }),
       })
 
       const result = await response.json()
@@ -105,9 +117,10 @@ export default function SettingsPage() {
         throw new Error(result.message || 'Wystąpił błąd podczas zmiany hasła')
       }
 
+      if (email) await signInAgain(email, newPassword)
       return result
     } catch (error: any) {
-      throw new Error(error.message || 'Wystąpił błąd podczas zmiany hasła')
+      throw accountError(error, 'Wystąpił błąd podczas zmiany hasła')
     }
   }
 
@@ -141,14 +154,16 @@ export default function SettingsPage() {
     }
   }
 
-  const handleDeleteAccount = async () => {
+  const handleDeleteAccount = async (password: string) => {
     try {
+      await confirmPassword(password)
       const response = await fetch('/api/user/delete-account', {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ 
+          password,
           confirmation: 'USUŃ'
         }),
       })
@@ -159,12 +174,12 @@ export default function SettingsPage() {
         throw new Error(result.message || 'Wystąpił błąd podczas usuwania konta')
       }
 
-      // User will be automatically logged out
+      await signOut(auth)
       router.push('/')
       
       return result
     } catch (error: any) {
-      throw new Error(error.message || 'Wystąpił błąd podczas usuwania konta')
+      throw accountError(error, 'Wystąpił błąd podczas usuwania konta')
     }
   }
 
@@ -194,24 +209,14 @@ export default function SettingsPage() {
         onLogout={handleLogout}
       />
       
-      <div className="pt-20 pb-12">
-        <div className="container mx-auto px-6 max-w-4xl">
+      <div className="pt-10 md:pt-14 pb-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="mb-6">
-              <img
-                src={mascots.thumbsUp}
-                alt="Pedro thumbs up"
-                width={120}
-                height={120}
-                className="mx-auto animate-float"
-              />
-            </div>
-            
-            <h1 className="font-headline text-4xl md:text-5xl font-bold text-pedro-dark mb-4">
+          <div className="mb-10">
+            <h1 className="text-h2 font-extrabold text-pedro-dark mb-3">
               {t('settingsPage.title')}
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-700 max-w-2xl">
               {t('settingsPage.subtitle')}
             </p>
           </div>
@@ -230,7 +235,7 @@ export default function SettingsPage() {
           {/* Settings Sections */}
           <div className="space-y-8">
             {/* User Settings */}
-            <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-8">
+            <div className="bg-white rounded-card brutal-border p-4 md:p-8">
               <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-6">
                 {t('settingsPage.personalData')}
               </h2>
@@ -241,7 +246,7 @@ export default function SettingsPage() {
             </div>
 
             {/* Security Settings */}
-            <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-8">
+            <div className="bg-white rounded-card brutal-border p-4 md:p-8">
               <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-6">
                 {t('settingsPage.security')}
               </h2>
@@ -252,7 +257,7 @@ export default function SettingsPage() {
 
             {/* Business Settings (if user has business) */}
             {partner && (
-              <div className="bg-white rounded-card brutal-border shadow-brutal-purple p-8">
+              <div className="bg-white rounded-card brutal-border p-4 md:p-8">
                 <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-6">
                   {t('settingsPage.businessData')}
                 </h2>
@@ -264,7 +269,7 @@ export default function SettingsPage() {
             )}
 
             {/* Danger Zone */}
-            <div className="bg-red-50 border-3 border-red-200 rounded-card p-8">
+            <div className="bg-red-50 border-3 border-red-200 rounded-card p-4 md:p-8">
               <h2 className="font-headline text-2xl font-bold text-red-700 mb-6">
                 {t('settingsPage.dangerZone')}
               </h2>

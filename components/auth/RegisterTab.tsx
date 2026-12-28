@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
 import { doc, setDoc } from 'firebase/firestore'
 import { auth, db } from '@/lib/firebase'
+import { setAuthCookie } from '@/lib/auth-context'
 import { registerSchema, type RegisterFormData } from '@/lib/validations'
 import BrutalInput from '@/components/ui/BrutalInput'
 import BrutalButton from '@/components/ui/BrutalButton'
@@ -69,6 +70,7 @@ export default function RegisterTab({
         createdAt: new Date(),
       })
 
+      await setAuthCookie(user)
       setSuccess(true)
       
       // Redirect after short delay to show success message
@@ -104,8 +106,7 @@ export default function RegisterTab({
   if (success) {
     return (
       <div className="space-y-6 text-center">
-        <div className="text-6xl mb-4">🎉</div>
-        <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-2">
+        <h2 className="text-xl font-bold text-pedro-dark mb-1">
           {t('auth.register.successTitle')}
         </h2>
         <p className="text-gray-600 mb-6">
@@ -118,8 +119,8 @@ export default function RegisterTab({
 
   return (
     <div className="space-y-6">
-      <div className="text-center">
-        <h2 className="font-headline text-2xl font-bold text-pedro-dark mb-2">
+      <div>
+        <h2 className="text-xl font-bold text-pedro-dark mb-1">
           {t(businessMode ? 'auth.business.registerTitle' : 'auth.register.title')}
         </h2>
         <p className="text-gray-600">
@@ -173,8 +174,8 @@ export default function RegisterTab({
           {...register('password')}
         />
 
-        <div className="bg-pedro-light p-4 rounded-card border-2 border-pedro-purple/20">
-          <p className="text-sm text-gray-700">
+        <div className="bg-pedro-light p-4 rounded-card border border-pedro-purple/20">
+ <p className="text-sm text-gray-700">
             <strong>{t('auth.register.infoLabel')}</strong> {t(businessMode ? 'auth.business.infoNotice' : 'auth.register.infoNotice')}
           </p>
         </div>
@@ -190,8 +191,8 @@ export default function RegisterTab({
         </BrutalButton>
       </form>
 
-      <div className="text-center">
-        <p className="text-gray-600">
+ <div className="text-center">
+ <p className="text-gray-600">
           {t('auth.register.hasAccount')}{' '}
           <button
             onClick={onSwitchToLogin}
@@ -202,13 +203,13 @@ export default function RegisterTab({
         </p>
       </div>
 
-      <div className="text-xs text-gray-500 text-center">
+ <div className="text-sm text-gray-600">
         {t('auth.register.termsNotice')}{' '}
-        <Link href="/legal/regulamin" className="underline hover:text-pedro-purple">
+ <Link href="/legal/regulamin" className="underline hover:text-pedro-purple">
           {t('auth.login.termsLink')}
         </Link>{' '}
         {t('auth.login.and')}{' '}
-        <Link href="/legal/polityka-prywatnosci" className="underline hover:text-pedro-purple">
+ <Link href="/legal/polityka-prywatnosci" className="underline hover:text-pedro-purple">
           {t('auth.login.privacyLink')}
         </Link>
         .

@@ -83,7 +83,7 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="fixed bottom-0 inset-x-0 z-50 bg-white border-t-3 border-pedro-dark animate-in slide-in-from-bottom-4 duration-500"
+      className="fixed bottom-0 inset-x-0 z-50 bg-white border-t-3 border-pedro-dark duration-500"
       role="dialog"
       aria-label={t('cookies.title')}
     >

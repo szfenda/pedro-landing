@@ -100,7 +100,7 @@ export default function EmailVerifyNotice({ partner }: Props) {
 
   return (
     <div className="mb-8 bg-yellow-50 brutal-border border-yellow-500 rounded-card p-5">
-      <h3 className="font-headline text-lg font-bold text-pedro-dark mb-1">📧 Potwierdź e-mail, żeby dodawać oferty</h3>
+      <h3 className="text-lg font-bold text-pedro-dark mb-1">Potwierdź e-mail, żeby dodawać oferty</h3>
       <p className="text-gray-700 mb-3">
         Wysłaliśmy link na <strong>{email}</strong>. Kliknij go, żeby dodawać oferty.
       </p>

@@ -7,7 +7,8 @@
  * bez obejścia przez REST.
  *
  * Na stronach pokazujemy MNIEJ niż aplikacja: tytuł, firma, rabat, dzielnica, ważność.
- * Bez współrzędnych, adresów, opisów i linków do źródeł (T-077 — mniej do kopiowania).
+ * Bez adresów, opisów i linków do źródeł (T-077 — mniej do kopiowania). Zdjęcie to link do strony firmy (D-042).
+ * Położenie (T-165) zaokrąglone do ok. 100 m, tylko dla /mapa/; na strony /promocje/ nie trafia.
  * Moduł tylko serwerowy (firebase-admin). `sourceUrl` czytamy tylko do filtra widoczności (jak aplikacja), nigdy nie wychodzi na stronę.
  */
 import { unstable_cache } from 'next/cache'
@@ -133,6 +134,10 @@ export interface SeoPromo {
     stay: boolean
     /** T-161: „Karta Mieszkańca Gdańska” itp. albo null */
     residentCard: string | null
+    /** T-165: link do zdjęcia na serwerze firmy (tylko imageKind `photo`) albo null */
+    imageUrl: string | null
+    /** T-165: [długość, szerokość] zaokrąglone do 0,001° albo null (tylko /mapa/) */
+    geo: [number, number] | null
 }
 
 export interface SeoData {
@@ -181,7 +186,11 @@ async function readFromFirestore(): Promise<SeoData | null> {
             'publishedAt',
             'campaigns',
             'featured',
-            'featuredUntil'
+            'featuredUntil',
+            'imageUrl',
+            'imageKind',
+            'latitude',
+            'longitude'
         )
         .get()
 
@@ -220,6 +229,11 @@ async function readFromFirestore(): Promise<SeoData | null> {
             // opis i warunki służą tylko do tych dwóch pól, nie trafiają na stronę
             stay: isStay(categoryId, [title, businessName, str(f.summary), requirements, str(f.sourceUrl)].join(' ')),
             residentCard: residentCardLabel(title, requirements, campaigns),
+            imageUrl: f.imageKind === 'photo' && str(f.imageUrl).startsWith('https://') ? str(f.imageUrl) : null,
+            geo:
+                typeof f.latitude === 'number' && typeof f.longitude === 'number'
+                    ? [Number(f.longitude.toFixed(3)), Number(f.latitude.toFixed(3))]
+                    : null,
         })
     })
     promos.sort((a, b) => b.publishedAt - a.publishedAt)
@@ -230,7 +244,7 @@ async function readFromFirestore(): Promise<SeoData | null> {
  * Jeden odczyt kolekcji na okres odświeżania — wspólny dla wszystkich stron i sitemap
  * (cache danych Next.js), a w obrębie procesu dodatkowo zapamiętana obietnica (build).
  */
-const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v3'], {
+const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v4'], {
     revalidate: SEO_REVALIDATE_SECONDS,
     tags: [PROMOS_CACHE_TAG],
 })

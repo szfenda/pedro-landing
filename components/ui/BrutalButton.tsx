@@ -9,16 +9,16 @@ interface BrutalButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: 'bg-pedro-purple text-white shadow-brutal-dark hover:shadow-brutal-lime',
-  secondary: 'bg-white text-pedro-dark shadow-brutal-purple hover:shadow-brutal-lime',
-  lime: 'bg-pedro-lime text-pedro-dark shadow-brutal-purple hover:shadow-brutal-dark',
-  outline: 'bg-transparent text-pedro-dark border-pedro-dark hover:bg-pedro-lime hover:shadow-brutal-purple',
+  primary: 'bg-pedro-dark border-pedro-dark text-white hover:bg-pedro-purple hover:border-pedro-purple',
+  secondary: 'bg-white border-pedro-dark text-pedro-dark hover:bg-pedro-light',
+  lime: 'bg-pedro-lime border-pedro-lime text-pedro-dark hover:bg-pedro-dark hover:border-pedro-dark hover:text-white',
+  outline: 'bg-transparent border-pedro-dark text-pedro-dark hover:bg-pedro-light',
 }
 
 const sizes = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-8 py-4 text-lg',
+  sm: 'min-h-[44px] px-4 py-2 text-[15px]',
+  md: 'min-h-[48px] px-6 py-2.5 text-base',
+  lg: 'min-h-[54px] px-8 py-3 text-lg',
 }
 
 const BrutalButton = forwardRef<HTMLButtonElement, BrutalButtonProps>(
@@ -27,25 +27,18 @@ const BrutalButton = forwardRef<HTMLButtonElement, BrutalButtonProps>(
       <button
         ref={ref}
         disabled={disabled || loading}
+        aria-busy={loading || undefined}
         className={cn(
-          'brutal-border rounded-button font-bold transition-all duration-300',
-          'hover:-translate-y-1 active:scale-98',
-          'disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none',
-          'focus:outline-none focus:ring-4 focus:ring-pedro-lime focus:ring-opacity-50',
+          'inline-flex items-center justify-center gap-2 border rounded-button font-bold text-center transition-colors duration-200',
+          'disabled:opacity-50 disabled:cursor-not-allowed',
           variants[variant],
           sizes[size],
           className
         )}
         {...props}
       >
-        {loading ? (
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
-            Loading...
-          </div>
-        ) : (
-          children
-        )}
+        {loading && <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" aria-hidden="true" />}
+        {children}
       </button>
     )
   }

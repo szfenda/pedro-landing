@@ -1,6 +1,5 @@
 import AuthCard from '@/components/auth/AuthCard'
 import AuthShell from '@/components/auth/AuthShell'
-import BusinessAuthIntro from '@/components/auth/BusinessAuthIntro'
 import { safeRedirectPath } from '@/lib/safeRedirect'
 
 export const metadata = {
@@ -24,7 +23,7 @@ export default async function AuthPage({ searchParams }: AuthPageProps) {
   const businessMode = redirectTo === '/register-business'
 
   return (
-    <AuthShell leftContent={businessMode ? <BusinessAuthIntro /> : undefined}>
+    <AuthShell businessMode={businessMode}>
       <AuthCard
         defaultTab={businessMode ? 'register' : 'login'}
         redirectTo={redirectTo}

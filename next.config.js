@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // T-165: przełącznik testowej bazy ma zawsze wartość, więc bez niego kod testowy znika przy budowaniu
+    env: { NEXT_PUBLIC_FIREBASE_EMULATOR: process.env.NEXT_PUBLIC_FIREBASE_EMULATOR || '0' },
     trailingSlash: true,
     images: {
         domains: ['firebasestorage.googleapis.com'],

@@ -182,11 +182,11 @@ export default function BillingCard({
           {/* Features List */}
           <div className="space-y-2">
             <div className="flex items-center gap-3 text-sm">
-              <span className="text-pedro-lime text-lg">✓</span>
+              <span className="text-pedro-purple font-bold">✓</span>
               <span>{t('billingPage.addPromo')}</span>
             </div>
             <div className="flex items-center gap-3 text-sm">
-              <span className="text-pedro-lime text-lg">✓</span>
+              <span className="text-pedro-purple font-bold">✓</span>
               <span>{t('billingPage.manageCoupons')}</span>
             </div>
             <div className="flex items-center gap-3 text-sm">

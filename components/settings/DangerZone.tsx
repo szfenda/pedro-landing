@@ -12,7 +12,7 @@ import { useTranslation } from '@/lib/i18n-context'
 interface DangerZoneProps {
   hasPartner: boolean
   onDeleteBusiness: () => Promise<any>
-  onDeleteAccount: () => Promise<any>
+  onDeleteAccount: (password: string) => Promise<any>
 }
 
 export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccount }: DangerZoneProps) {
@@ -62,7 +62,7 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
     setError(null)
 
     try {
-      await onDeleteAccount()
+      await onDeleteAccount(data.password)
       // User will be redirected automatically
     } catch (error: any) {
       setError(error.message)
@@ -96,7 +96,7 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
       {/* Delete Business Section */}
       {hasPartner && (
         <div className="space-y-4">
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-6 justify-between items-start [&>button]:shrink-0">
             <div>
               <h3 className="font-bold text-red-700 mb-2">{t('dangerZone.deleteBusiness')}</h3>
               <p className="text-sm text-gray-600 mb-4">
@@ -117,19 +117,19 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
           </div>
 
           {showDeleteBusiness && (
-            <form onSubmit={handleSubmitBusiness(handleDeleteBusiness)} className="space-y-4 p-4 bg-red-50 border-2 border-red-200 rounded-button">
-              <div className="space-y-3">
-                <h4 className="font-bold text-red-700">{t('dangerZone.deleteBusinessConfirmTitle')}</h4>
+            <form onSubmit={handleSubmitBusiness(handleDeleteBusiness)} className="space-y-4 p-4 bg-red-50 border border-red-200 rounded-button">
+ <div className="space-y-3">
+ <h4 className="font-bold text-red-700">{t('dangerZone.deleteBusinessConfirmTitle')}</h4>
                 
-                <div className="bg-white p-3 rounded border text-sm">
-                  <p className="font-medium text-red-700 mb-2">{t('dangerZone.deleteBusinessWarning')}</p>
-                  <ul className="text-gray-700 space-y-1">
+ <div className="bg-white p-3 rounded border text-sm">
+ <p className="font-medium text-red-700 mb-2">{t('dangerZone.deleteBusinessWarning')}</p>
+ <ul className="text-gray-700 space-y-1">
                     <li>• {t('dangerZone.deleteBusinessItem1')}</li>
                     <li>• {t('dangerZone.deleteBusinessItem2')}</li>
                     <li>• {t('dangerZone.deleteBusinessItem3')}</li>
                     <li>• {t('dangerZone.deleteBusinessItem4')}</li>
                   </ul>
-                  <p className="font-medium text-green-700 mt-2">
+ <p className="font-medium text-green-700 mt-2">
                     {t('dangerZone.deleteBusinessSafe')}
                   </p>
                 </div>
@@ -144,12 +144,12 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
                 />
               </div>
 
-              <div className="flex gap-3">
+ <div className="flex gap-3">
                 <BrutalButton
                   type="submit"
                   size="sm"
                   loading={loading}
-                  className="flex-1 bg-red-600 text-white border-red-600 hover:bg-red-700 hover:shadow-brutal-red"
+                  className="flex-1 bg-red-600 text-white border-red-600 hover:bg-red-700"
                 >
                   {t('dangerZone.deleteBusinessSubmit')}
                 </BrutalButton>
@@ -170,11 +170,11 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
       )}
 
       {/* Delete Account Section */}
-      <div className="space-y-4 border-t pt-6">
-        <div className="flex justify-between items-start">
+ <div className="space-y-4 border-t pt-6">
+ <div className="flex flex-col sm:flex-row gap-2 sm:gap-6 justify-between items-start [&>button]:shrink-0">
           <div>
-            <h3 className="font-bold text-red-700 mb-2">{t('dangerZone.deleteAccount')}</h3>
-            <p className="text-sm text-gray-600 mb-4">
+ <h3 className="font-bold text-red-700 mb-2">{t('dangerZone.deleteAccount')}</h3>
+ <p className="text-sm text-gray-600 mb-4">
               {t('dangerZone.deleteAccountDescription')}
             </p>
           </div>
@@ -192,13 +192,13 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
         </div>
 
         {showDeleteAccount && (
-          <form onSubmit={handleSubmitAccount(handleDeleteAccount)} className="space-y-4 p-4 bg-red-50 border-2 border-red-200 rounded-button">
-            <div className="space-y-3">
-              <h4 className="font-bold text-red-700">{t('dangerZone.deleteAccountConfirmTitle')}</h4>
+ <form onSubmit={handleSubmitAccount(handleDeleteAccount)} className="space-y-4 p-4 bg-red-50 border border-red-200 rounded-button">
+ <div className="space-y-3">
+ <h4 className="font-bold text-red-700">{t('dangerZone.deleteAccountConfirmTitle')}</h4>
               
-              <div className="bg-white p-3 rounded border text-sm">
-                <p className="font-medium text-red-700 mb-2">{t('dangerZone.deleteAccountWarning')}</p>
-                <ul className="text-gray-700 space-y-1">
+ <div className="bg-white p-3 rounded border text-sm">
+ <p className="font-medium text-red-700 mb-2">{t('dangerZone.deleteAccountWarning')}</p>
+ <ul className="text-gray-700 space-y-1">
                   <li>• {t('dangerZone.deleteAccountItem1')}</li>
                   <li>• {t('dangerZone.deleteAccountItem2')}</li>
                   {hasPartner && <li>• {t('dangerZone.deleteAccountItem3')}</li>}
@@ -228,12 +228,12 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
               />
             </div>
 
-            <div className="flex gap-3">
+ <div className="flex gap-3">
               <BrutalButton
                 type="submit"
                 size="sm"
                 loading={loading}
-                className="flex-1 bg-red-600 text-white border-red-600 hover:bg-red-700 hover:shadow-brutal-red"
+                className="flex-1 bg-red-600 text-white border-red-600 hover:bg-red-700"
               >
                 {t('dangerZone.deleteAccountSubmit')}
               </BrutalButton>
@@ -253,9 +253,9 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
       </div>
 
       {/* Safety Notice */}
-      <div className="bg-yellow-50 border-2 border-yellow-200 rounded-button p-4">
-        <h4 className="font-bold text-yellow-800 mb-2">{t('dangerZone.safetyTitle')}</h4>
-        <p className="text-sm text-yellow-700">
+ <div className="bg-yellow-50 border border-yellow-200 rounded-button p-4">
+ <h4 className="font-bold text-yellow-800 mb-2">{t('dangerZone.safetyTitle')}</h4>
+ <p className="text-sm text-yellow-700">
           {t('dangerZone.safetyDescription')}
         </p>
       </div>

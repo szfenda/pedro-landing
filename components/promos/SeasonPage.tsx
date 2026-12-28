@@ -5,13 +5,14 @@
 import Link from 'next/link'
 import JsonLd from '@/components/seo/JsonLd'
 import UtmLink from '@/components/promos/UtmLink'
-import { Breadcrumbs, LinkChips, PromoGrid, SeoShell, type Crumb } from '@/components/promos/SeoPromoPage'
-import { buildPages, cityLabel, formatUpdated, promoWord, seoAppUrl, seoPromoUrl, type SeoData, type SeoPromo } from '@/lib/seoPromos'
+import { Breadcrumbs, LinkChips, PromoGrid, SeoShell, Stan, type Crumb } from '@/components/promos/SeoPromoPage'
+import { buildPages, cityLabel, seoAppUrl, seoPromoUrl, type SeoData, type SeoPromo } from '@/lib/seoPromos'
+import { bezSierot } from '@/lib/cena'
 import type { SeasonDef, SeasonSection } from '@/lib/season'
 import type { FaqItem } from '@/lib/seasonCopy'
 
 /** Tyle kart od razu, reszta pod „Pokaż więcej” (jest w HTML, widzi ją też Google). */
-const VISIBLE = 6
+const VISIBLE = 8
 
 export function SeasonHeader({
     title,
@@ -29,32 +30,25 @@ export function SeasonHeader({
     campaign: string
 }) {
     return (
-        <header className="mb-8">
-            <h1 className="text-h3 md:text-h2 text-pedro-dark leading-tight">{title}</h1>
-            <div className="mt-3 max-w-3xl space-y-2 text-gray-700">
+        <header className="czolo">
+            <h1>{bezSierot(title)}</h1>
+            <div>
                 {lead.map((text) => (
-                    <p key={text}>{text}</p>
+                    <p key={text}>{bezSierot(text)}</p>
                 ))}
+                {source && (
+                    <p className="stan">
+                        Źródło terminu:{' '}
+                        <a href={source.href} className="underline">
+                            {source.label}
+                        </a>
+                    </p>
+                )}
+                {updatedAt && <Stan count={count} updatedAt={updatedAt} />}
+                <UtmLink href={seoAppUrl(campaign)} className="przycisk">
+                    Otwórz w aplikacji
+                </UtmLink>
             </div>
-            {source && (
-                <p className="mt-2 text-sm text-gray-600">
-                    Źródło terminu:{' '}
-                    <a href={source.href} className="underline hover:text-pedro-purple">
-                        {source.label}
-                    </a>
-                </p>
-            )}
-            {updatedAt && (
-                <p className="text-sm text-gray-600 mt-2">
-                    <strong className="text-pedro-dark">
-                        {count} {promoWord(count)}
-                    </strong>{' '}
-                    · zaktualizowano {formatUpdated(updatedAt)}
-                </p>
-            )}
-            <UtmLink href={seoAppUrl(campaign)} className="btn-brutal btn-brutal-lime inline-block mt-5 px-6 py-3 font-bold">
-                Otwórz w aplikacji →
-            </UtmLink>
         </header>
     )
 }
@@ -62,14 +56,11 @@ export function SeasonHeader({
 export function SectionNav({ links }: { links: { href: string; label: string; count: number }[] }) {
     if (links.length < 2) return null
     return (
-        <ul className="flex flex-wrap gap-2 mb-10" aria-label="Na tej stronie">
+        <ul className="zetony" aria-label="Na tej stronie">
             {links.map((l) => (
                 <li key={l.href}>
-                    <a
-                        href={l.href}
-                        className="inline-block bg-white brutal-border rounded-full px-4 py-2 text-sm font-medium text-pedro-dark hover:bg-pedro-lime transition-colors"
-                    >
-                        {l.label} <span className="text-gray-500">({l.count})</span>
+                    <a href={l.href}>
+                        {l.label} <span>{l.count}</span>
                     </a>
                 </li>
             ))}
@@ -81,16 +72,13 @@ export function SeasonSections({ sections, campaign }: { sections: SeasonSection
     return (
         <>
             {sections.map((s) => (
-                <section key={s.id} id={s.id} className="mb-12 scroll-mt-24">
-                    <h2 className="text-xl md:text-2xl text-pedro-dark">{s.title}</h2>
-                    {s.note && <p className="text-gray-600 mt-1">{s.note}</p>}
-                    <div className="mt-4" />
+                <section key={s.id} id={s.id} className="sekcja">
+                    <h2 className="srodtytul">{bezSierot(s.title)}</h2>
+                    {s.note && <p className="uwaga">{bezSierot(s.note)}</p>}
                     <PromoGrid promos={s.promos.slice(0, VISIBLE)} campaign={campaign} seasonal />
                     {s.promos.length > VISIBLE && (
-                        <details className="mt-6">
-                            <summary className="cursor-pointer font-bold text-pedro-purple mb-6">
-                                Pokaż więcej: {s.promos.length - VISIBLE}
-                            </summary>
+                        <details className="wiecej">
+                            <summary>Pokaż więcej: {s.promos.length - VISIBLE}</summary>
                             <PromoGrid promos={s.promos.slice(VISIBLE)} campaign={campaign} seasonal />
                         </details>
                     )}
@@ -104,12 +92,12 @@ export function SeasonSections({ sections, campaign }: { sections: SeasonSection
 export function CityList({ id, title, promos, campaign }: { id: string; title: string; promos: SeoPromo[]; campaign: string }) {
     if (!promos.length) return null
     return (
-        <section id={id} className="mb-10 scroll-mt-24">
-            <h2 className="text-xl md:text-2xl text-pedro-dark mb-3">{title}</h2>
-            <ul className="space-y-2">
+        <section id={id} className="sekcja">
+            <h2 className="srodtytul">{bezSierot(title)}</h2>
+            <ul className="mt-5 space-y-2">
                 {promos.map((p) => (
-                    <li key={p.id} className="text-gray-700">
-                        <UtmLink href={seoPromoUrl(p.id, campaign)} className="font-medium text-pedro-dark underline hover:text-pedro-purple">
+                    <li key={p.id}>
+                        <UtmLink href={seoPromoUrl(p.id, campaign)} className="font-semibold underline underline-offset-4 hover:text-pedro-purple">
                             {p.title}
                         </UtmLink>
                         {` · ${p.businessName}`}
@@ -125,7 +113,7 @@ export function CityList({ id, title, promos, campaign }: { id: string; title: s
 export function Faq({ items }: { items: FaqItem[] }) {
     if (!items.length) return null
     return (
-        <section id="pytania" className="mt-12 scroll-mt-24 max-w-3xl">
+        <section id="pytania" className="sekcja max-w-3xl">
             <JsonLd
                 data={{
                     '@type': 'FAQPage',
@@ -136,15 +124,13 @@ export function Faq({ items }: { items: FaqItem[] }) {
                     })),
                 }}
             />
-            <h2 className="text-xl md:text-2xl text-pedro-dark mb-4">Częste pytania</h2>
-            <dl className="space-y-4">
-                {items.map((i) => (
-                    <div key={i.question} className="bg-white brutal-border rounded-card p-4">
-                        <dt className="font-bold text-pedro-dark">{i.question}</dt>
-                        <dd className="mt-1 text-gray-700">{i.answer}</dd>
-                    </div>
-                ))}
-            </dl>
+            <h2 className="srodtytul mb-5">Częste pytania</h2>
+            {items.map((i) => (
+                <details className="pytanie" key={i.question} open>
+                    <summary>{bezSierot(i.question)}</summary>
+                    <p>{bezSierot(i.answer)}</p>
+                </details>
+            ))}
         </section>
     )
 }
@@ -175,14 +161,18 @@ export function SeasonOver({ season, data, crumbs }: { season: SeasonDef; data: 
     return (
         <SeoShell>
             <Breadcrumbs items={crumbs} />
-            <h1 className="text-h3 md:text-h2 text-pedro-dark leading-tight">{season.label} w Trójmieście już za nami</h1>
-            <p className="text-gray-700 mt-3 max-w-3xl">
-                Sezon skończył się 14 lutego 2027, więc nie pokazujemy tu już ofert. Aktualne promocje lokalnych firm z Gdańska,
-                Gdyni, Sopotu i okolic znajdziesz poniżej.
-            </p>
-            <Link href="/promocje/" className="btn-brutal btn-brutal-lime inline-block mt-5 px-6 py-3 font-bold">
-                Zobacz aktualne promocje →
-            </Link>
+            <header className="czolo">
+                <h1>{season.label} w Trójmieście już za nami</h1>
+                <div>
+                    <p>
+                        Sezon skończył się 14 lutego 2027, więc nie pokazujemy tu już ofert. Aktualne promocje lokalnych firm z Gdańska,
+                        Gdyni, Sopotu i okolic znajdziesz poniżej.
+                    </p>
+                    <Link href="/promocje/" className="przycisk">
+                        Zobacz aktualne promocje
+                    </Link>
+                </div>
+            </header>
             {pages && (
                 <>
                     <LinkChips

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useAuth } from '@/lib/auth-context'
 import { useTranslation } from '@/lib/i18n-context'
 import { signOut } from 'firebase/auth'
@@ -12,13 +13,14 @@ interface AuthNavigationProps {
   onLogout?: () => void
 }
 
-export default function AuthNavigation({ 
+/** Pasek stron konta i panelu firmy. */
+export default function AuthNavigation({
   showBackToLanding = true,
   userEmail,
-  onLogout 
+  onLogout
 }: AuthNavigationProps) {
   const { user } = useAuth()
-  const { t } = useTranslation()
+  const { t, locale, setLocale } = useTranslation()
   const router = useRouter()
 
   const handleLogout = async () => {
@@ -32,49 +34,29 @@ export default function AuthNavigation({
   }
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 h-16 md:h-20 bg-gradient-to-b from-black/20 via-black/10 to-transparent backdrop-blur-md border-b border-white/20">
-      <div className="h-full flex items-center justify-between px-6 md:px-12">
-        {/* Logo */}
-        <div className="flex items-center">
-          <a
-            href="/"
-            className="text-white font-headline text-2xl md:text-3xl font-bold transition-all duration-300 hover:rotate-2 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-pedro-lime focus:ring-offset-2 focus:ring-offset-transparent rounded-lg p-1"
-          >
-            PEDRO
-          </a>
-        </div>
-
-        {/* Right side actions */}
-        <div className="flex items-center gap-4">
+    <header className="naglowek">
+      <div className="szer">
+        <Link href="/" className="logo-link" aria-label={t('strona.menu.start')}>
+          <span className="logo-pedro" />
+        </Link>
+        <div className="prawa">
+          <button type="button" onClick={() => setLocale(locale === 'pl' ? 'en' : 'pl')} aria-label={t('strona.menu.jezyk')}>
+            {t('strona.menu.jezykSkrot')}
+          </button>
           {user ? (
             <>
-              {/* User info */}
               {(userEmail || user.email) && (
-                <span className="hidden md:block text-white text-sm bg-black/20 px-3 py-1 rounded-button">
-                  {userEmail || user.email}
-                </span>
+                <span className="hidden md:block font-normal text-gray-600">{userEmail || user.email}</span>
               )}
-              
-              {/* Logout button */}
-              <button
-                onClick={handleLogout}
-                className="btn-brutal btn-brutal-purple px-4 py-2 text-sm hover:-translate-y-1 hover:shadow-brutal-lime transition-all duration-300"
-              >
+              <button type="button" onClick={handleLogout}>
                 {t('nav.logout')}
               </button>
             </>
           ) : (
-            showBackToLanding && (
-              <a
-                href="/"
-                className="btn-brutal btn-brutal-purple px-4 py-2 text-sm hover:-translate-y-1 hover:shadow-brutal-lime transition-all duration-300"
-              >
-                {t('nav.backToHome')}
-              </a>
-            )
+            showBackToLanding && <Link href="/">{t('nav.backToHome')}</Link>
           )}
         </div>
       </div>
-    </nav>
+    </header>
   )
 }

@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { zglosSchema, ZglosFormData, ZGLOS_NOTE_MAX } from '@/lib/validations'
-import { mascots } from '@/lib/assets'
 import { webAppLink, webAppLinkClick } from '@/lib/appLink'
 import BrutalAlert from '@/components/ui/BrutalAlert'
 import BrutalInput from '@/components/ui/BrutalInput'
@@ -62,15 +61,11 @@ export default function ZglosForm() {
     const optional = <span className="font-normal text-gray-500 ml-1">{t('zglos.form.optional')}</span>
 
     const header = (
-        <header className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-            <span className="inline-block bg-pedro-lime text-pedro-dark brutal-border rounded-full px-4 py-1 text-sm font-bold mb-4 -rotate-2">
-                {t('zglos.badge')}
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-h2 text-pedro-dark leading-tight mb-4">
-                {t('zglos.title')}{' '}
-                <span className="text-pedro-purple">{t('zglos.titleAccent')}</span>
+        <header className="max-w-4xl mb-8 md:mb-12">
+            <h1 className="text-h2 mb-4">
+                {t('zglos.title')} {t('zglos.titleAccent')}
             </h1>
-            <p className="text-body text-gray-600">{t('zglos.subtitle')}</p>
+            <p className="text-body">{t('zglos.subtitle')}</p>
         </header>
     )
 
@@ -78,17 +73,10 @@ export default function ZglosForm() {
         return (
             <>
             {header}
-            <div data-success-message className="max-w-xl mx-auto text-center bg-white brutal-border rounded-card p-6 md:p-10 shadow-brutal-lime">
-                <img
-                    src={mascots.thumbsUp}
-                    alt=""
-                    width={140}
-                    height={140}
-                    className="mx-auto mb-4 w-28 h-28 md:w-36 md:h-36 object-contain"
-                />
+            <div data-success-message className="max-w-xl bg-white brutal-border rounded-card p-6 md:p-10">
                 <h2 className="text-h3 text-pedro-dark mb-3">{t('zglos.success.title')}</h2>
                 <p className="text-body text-gray-600 mb-8">{t('zglos.success.message')}</p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="flex flex-col sm:flex-row gap-4">
                     <a
                         href={webAppLink('zglos')}
                         onClick={webAppLinkClick('zglos')}
@@ -117,7 +105,7 @@ export default function ZglosForm() {
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 noValidate
-                className="lg:col-span-3 bg-white brutal-border rounded-card p-5 md:p-8 shadow-brutal-sm-dark space-y-6"
+                className="lg:col-span-3 bg-white brutal-border rounded-card p-5 md:p-8 space-y-6"
             >
                 {error && <BrutalAlert type="error" message={error} />}
 
@@ -170,9 +158,9 @@ export default function ZglosForm() {
                         id="zglos-note"
                         rows={3}
                         maxLength={ZGLOS_NOTE_MAX}
-                        className={`w-full brutal-border rounded-button px-4 py-3 bg-white text-pedro-dark placeholder-gray-500 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-pedro-lime focus:ring-opacity-50 focus:-translate-y-1 focus:shadow-brutal-lime resize-none ${
+                        className={`w-full brutal-border rounded-button px-4 py-3 bg-white text-pedro-dark placeholder-gray-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-pedro-purple resize-none ${
                             loading ? 'opacity-50 cursor-not-allowed' : ''
-                        } ${errors.note ? 'border-pedro-pink shadow-brutal-pink' : ''}`}
+                        } ${errors.note ? 'border-pedro-pink' : ''}`}
                         placeholder={t('zglos.form.notePlaceholder')}
                         disabled={loading}
                         {...register('note')}
@@ -219,12 +207,12 @@ export default function ZglosForm() {
                     type="submit"
                     disabled={loading}
                     className={`btn-brutal btn-brutal-lime w-full text-lg transition-all duration-200 ${
-                        loading ? 'opacity-50 cursor-not-allowed' : 'hover:transform hover:-translate-y-1'
+                        loading ? 'opacity-50 cursor-not-allowed' : ''
                     }`}
                 >
                     {loading ? (
                         <span className="flex items-center justify-center gap-2">
-                            <span className="w-4 h-4 border-2 border-pedro-dark border-t-transparent rounded-full animate-spin"></span>
+                            <span className="w-4 h-4 border border-pedro-dark border-t-transparent rounded-full animate-spin"></span>
                             {t('zglos.form.sending')}
                         </span>
                     ) : (
@@ -232,9 +220,9 @@ export default function ZglosForm() {
                     )}
                 </button>
 
-                <p className="text-xs text-gray-600 leading-relaxed">
+ <p className="text-xs text-gray-600 leading-relaxed">
                     {t('zglos.privacy')}{' '}
-                    <Link href="/legal/polityka-prywatnosci/" className="underline hover:text-pedro-purple">
+ <Link href="/legal/polityka-prywatnosci/" className="underline hover:text-pedro-purple">
                         {t('zglos.privacyLink')}
                     </Link>
                     .
@@ -242,20 +230,12 @@ export default function ZglosForm() {
             </form>
 
             {/* Co dalej */}
-            <aside className="lg:col-span-2 bg-pedro-purple text-white brutal-border rounded-card p-5 md:p-8 shadow-brutal-sm-lime">
-                <img
-                    src={mascots.hunting}
-                    alt=""
-                    width={160}
-                    height={160}
-                    decoding="async"
-                    className="w-24 h-24 md:w-32 md:h-32 object-contain mb-4"
-                />
-                <h2 className="text-2xl mb-4">{t('zglos.nextTitle')}</h2>
-                <ol className="space-y-3 text-sm md:text-base">
+ <aside className="lg:col-span-2 bg-pedro-light brutal-border rounded-card p-5 md:p-8">
+ <h2 className="text-2xl mb-4">{t('zglos.nextTitle')}</h2>
+ <ol className="space-y-3 text-sm md:text-base">
                     {['next1', 'next2', 'next3'].map((key, i) => (
-                        <li key={key} className="flex gap-3">
-                            <span className="shrink-0 w-7 h-7 rounded-full bg-pedro-lime text-pedro-dark font-bold flex items-center justify-center">
+ <li key={key} className="flex gap-3">
+ <span className="shrink-0 w-7 h-7 rounded-full bg-pedro-purple text-white font-bold flex items-center justify-center">
                                 {i + 1}
                             </span>
                             <span>{t(`zglos.${key}`)}</span>
