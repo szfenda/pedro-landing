@@ -3,7 +3,7 @@
 import { useAuth } from '@/lib/auth-context'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { signOut } from 'firebase/auth'
+import { EmailAuthProvider, reauthenticateWithCredential, signOut } from 'firebase/auth'
 import { auth, db } from '@/lib/firebase'
 import { doc, query, where, collection, getDocs } from 'firebase/firestore'
 import AuthNavigation from '@/components/layout/AuthNavigation'
@@ -141,31 +141,38 @@ export default function SettingsPage() {
     }
   }
 
-  const handleDeleteAccount = async () => {
+  // T-167: hasło potwierdza Firebase; serwer dostaje świeży token (logowanie sprzed najwyżej 5 minut)
+  const handleDeleteAccount = async (password: string) => {
+    if (!user?.email) throw new Error('Zaloguj się ponownie i spróbuj jeszcze raz')
+
     try {
-      const response = await fetch('/api/user/delete-account', {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ 
-          confirmation: 'USUŃ'
-        }),
-      })
-
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Wystąpił błąd podczas usuwania konta')
-      }
-
-      // User will be automatically logged out
-      router.push('/')
-      
-      return result
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password))
     } catch (error: any) {
-      throw new Error(error.message || 'Wystąpił błąd podczas usuwania konta')
+      const code = error?.code
+      if (code === 'auth/too-many-requests') throw new Error('Za dużo prób. Spróbuj ponownie za kilka minut')
+      if (code === 'auth/network-request-failed') throw new Error('Brak połączenia z internetem')
+      throw new Error('Nieprawidłowe hasło')
     }
+
+    const token = await user.getIdToken(true)
+    let result: any = null
+    let ok = false
+    try {
+      const response = await fetch('/api/user/delete-account/', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ confirmation: 'USUŃ' }),
+      })
+      ok = response.ok
+      result = await response.json().catch(() => null)
+    } catch {
+      throw new Error('Nie udało się połączyć z serwerem. Spróbuj ponownie')
+    }
+    if (!ok) throw new Error(result?.message || 'Wystąpił błąd podczas usuwania konta')
+
+    await signOut(auth).catch(() => {})
+    router.push('/')
+    return result
   }
 
   if (authLoading || loading) {

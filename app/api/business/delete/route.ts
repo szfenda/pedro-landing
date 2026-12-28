@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { adminAuth, adminDb } from '@/lib/firebase-admin'
+import { adminAuth, adminDb, getAdminBucket } from '@/lib/firebase-admin'
+import { DemoAccountError, deletePartnerData } from '@/lib/accountDeletion'
+import { closeBilling } from '@/lib/closeBilling'
 import { deleteBusinessSchema } from '@/lib/validations'
-import Stripe from 'stripe'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2023-10-16',
-})
+export const maxDuration = 60
 
 export async function DELETE(request: NextRequest) {
   try {
@@ -56,49 +55,27 @@ export async function DELETE(request: NextRequest) {
       )
     }
 
-    // Get Stripe customer ID for cleanup
-    const stripeCustomerId = partnerData?.billing?.stripeCustomerId
-
-    // Cleanup Stripe data if customer exists
-    if (stripeCustomerId) {
-      try {
-        // Cancel all active subscriptions
-        const subscriptions = await stripe.subscriptions.list({
-          customer: stripeCustomerId,
-          status: 'active',
-        })
-
-        for (const subscription of subscriptions.data) {
-          await stripe.subscriptions.cancel(subscription.id)
-          console.log(`Cancelled subscription: ${subscription.id}`)
-        }
-
-        // Delete Stripe customer
-        await stripe.customers.del(stripeCustomerId)
-        console.log(`Deleted Stripe customer: ${stripeCustomerId}`)
-      } catch (error) {
-        console.error('Error cleaning up Stripe data:', error)
-        // Continue with business deletion even if Stripe cleanup fails
-      }
-    }
-
-    // Delete partner document
-    await adminDb.collection('partners').doc(partnerId).delete()
-    
-    console.log(`Deleted partner: ${partnerId}`)
+    // T-167: firma razem z ofertami i niewykorzystanymi kuponami (tak obiecuje okno „Usuń biznes”)
+    await deletePartnerData({ db: adminDb, bucket: getAdminBucket(), closeBilling }, partnerDoc)
 
     return NextResponse.json({
       success: true,
       message: 'Biznes został pomyślnie usunięty. Twoje konto użytkownika zostało zachowane.',
       data: {
         businessDeleted: true,
-        stripeCleanup: !!stripeCustomerId,
         userAccountPreserved: true,
       }
     })
 
   } catch (error: any) {
     console.error('Error deleting business:', error)
+
+    if (error instanceof DemoAccountError) {
+      return NextResponse.json(
+        { success: false, message: 'Firmy pokazowej DEMO nie można usunąć automatycznie. Napisz na kontakt@pedro.app' },
+        { status: 409 }
+      )
+    }
 
     // Handle validation errors
     if (error.name === 'ZodError') {

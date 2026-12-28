@@ -12,7 +12,8 @@ import { useTranslation } from '@/lib/i18n-context'
 interface DangerZoneProps {
   hasPartner: boolean
   onDeleteBusiness: () => Promise<any>
-  onDeleteAccount: () => Promise<any>
+  /** hasło trafia tylko do Firebase, nie na nasz serwer */
+  onDeleteAccount: (password: string) => Promise<any>
 }
 
 export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccount }: DangerZoneProps) {
@@ -62,7 +63,7 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
     setError(null)
 
     try {
-      await onDeleteAccount()
+      await onDeleteAccount(data.password)
       // User will be redirected automatically
     } catch (error: any) {
       setError(error.message)
@@ -201,6 +202,7 @@ export default function DangerZone({ hasPartner, onDeleteBusiness, onDeleteAccou
                 <ul className="text-gray-700 space-y-1">
                   <li>• {t('dangerZone.deleteAccountItem1')}</li>
                   <li>• {t('dangerZone.deleteAccountItem2')}</li>
+                  <li>• {t('dangerZone.deleteAccountItemCoupons')}</li>
                   {hasPartner && <li>• {t('dangerZone.deleteAccountItem3')}</li>}
                   {hasPartner && <li>• {t('dangerZone.deleteAccountItem4')}</li>}
                   <li>• {t('dangerZone.deleteAccountItem5')}</li>

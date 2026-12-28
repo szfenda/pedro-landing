@@ -10,6 +10,12 @@
     "app/api/contact/route.ts": {
       "maxDuration": 15
     },
+    "app/api/user/delete-account/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/business/delete/route.ts": {
+      "maxDuration": 60
+    },
     "app/api/business/locate/route.ts": {
       "maxDuration": 20
     }

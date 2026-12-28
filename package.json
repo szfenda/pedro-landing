@@ -11,6 +11,7 @@
     "test:geocode": "node --experimental-strip-types --test lib/geocode.test.mjs",
     "test:cities": "node --test scripts/test-region-cities.mjs",
     "test:website": "node --experimental-strip-types --test scripts/test-business-website.mjs",
+    "test:account-deletion": "node --experimental-strip-types --test scripts/test-account-deletion.mjs",
     "test:season": "node --experimental-strip-types --test lib/season.test.mjs",
     "vercel:deploy": "vercel --prod",
     "vercel:preview": "vercel"
