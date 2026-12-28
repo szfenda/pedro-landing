@@ -1,146 +1,69 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { adminAuth, adminDb } from '@/lib/firebase-admin'
-import { deleteAccountSchema } from '@/lib/validations'
-import Stripe from 'stripe'
+import { adminAuth, adminDb, getAdminBucket } from '@/lib/firebase-admin'
+import { DemoAccountError, deleteUserData, isRecentLogin } from '@/lib/accountDeletion'
+import { closeBilling } from '@/lib/closeBilling'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2023-10-16',
-})
+/**
+ * T-167: trwałe usunięcie konta (landing → Ustawienia, aplikacja → Profil).
+ *
+ * Nagłówek `Authorization: Bearer <Firebase ID token>`, treść `{ "confirmation": "USUŃ" }`.
+ * Hasła nie przyjmujemy: klient potwierdza je w Firebase (reauthenticate), a my wymagamy
+ * tokenu z logowania sprzed najwyżej 5 minut (`auth_time`). Samo ciasteczko sesji nie wystarcza.
+ * Tokenów, adresów i UID nie logujemy.
+ */
+export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
+export const maxDuration = 60
 
-export async function DELETE(request: NextRequest) {
-  try {
-    const body = await request.json()
-    
-    // Validate request body
-    const validatedData = deleteAccountSchema.parse(body)
-    const { password, confirmation } = validatedData
+const NO_STORE = { 'Cache-Control': 'no-store' }
+const reply = (status: number, body: Record<string, unknown>) => NextResponse.json(body, { status, headers: NO_STORE })
 
-    // Get auth token from cookies
-    const authToken = request.cookies.get('firebase-auth-token')?.value
+async function deleteAccount(request: NextRequest) {
+  const header = request.headers.get('authorization') || ''
+  const idToken = header.startsWith('Bearer ') ? header.slice('Bearer '.length).trim() : ''
+  if (!idToken) return reply(401, { success: false, code: 'unauthorized', message: 'Zaloguj się ponownie i spróbuj jeszcze raz' })
 
-    if (!authToken) {
-      return NextResponse.json(
-        { success: false, message: 'Brak autoryzacji' },
-        { status: 401 }
-      )
-    }
-
-    // Verify the token and get user
-    const decodedToken = await adminAuth.verifyIdToken(authToken)
-    const uid = decodedToken.uid
-
-    // Get user record
-    const userRecord = await adminAuth.getUser(uid)
-
-    // Note: In production, you should verify the current password
-    // This requires client-side reauthentication before calling this endpoint
-
-    // Find and delete partner document if exists
-    let stripeCustomerId: string | null = null
-    
-    try {
-      const partnersQuery = await adminDb
-        .collection('partners')
-        .where('userId', '==', uid)
-        .get()
-
-      if (!partnersQuery.empty) {
-        const partnerDoc = partnersQuery.docs[0]
-        const partnerData = partnerDoc.data()
-        
-        // Get Stripe customer ID for cleanup
-        stripeCustomerId = partnerData.billing?.stripeCustomerId || null
-
-        // Delete partner document
-        await adminDb.collection('partners').doc(partnerDoc.id).delete()
-        
-        console.log(`Deleted partner document: ${partnerDoc.id}`)
-      }
-    } catch (error) {
-      console.error('Error deleting partner document:', error)
-      // Continue with account deletion even if partner cleanup fails
-    }
-
-    // Cleanup Stripe data if customer exists
-    if (stripeCustomerId) {
-      try {
-        // Cancel all active subscriptions
-        const subscriptions = await stripe.subscriptions.list({
-          customer: stripeCustomerId,
-          status: 'active',
-        })
-
-        for (const subscription of subscriptions.data) {
-          await stripe.subscriptions.cancel(subscription.id)
-          console.log(`Cancelled subscription: ${subscription.id}`)
-        }
-
-        // Delete Stripe customer
-        await stripe.customers.del(stripeCustomerId)
-        console.log(`Deleted Stripe customer: ${stripeCustomerId}`)
-      } catch (error) {
-        console.error('Error cleaning up Stripe data:', error)
-        // Continue with account deletion even if Stripe cleanup fails
-      }
-    }
-
-    // Delete user from Firebase Auth
-    await adminAuth.deleteUser(uid)
-    
-    console.log(`Deleted user account: ${uid}`)
-
-    // Clear auth cookie in response
-    const response = NextResponse.json({
-      success: true,
-      message: 'Konto zostało pomyślnie usunięte.',
-      data: {
-        accountDeleted: true,
-        partnerDeleted: !!stripeCustomerId,
-        stripeCleanup: !!stripeCustomerId,
-      }
-    })
-
-    // Clear the auth cookie
-    response.cookies.set('firebase-auth-token', '', {
-      path: '/',
-      expires: new Date(0),
-      httpOnly: false,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict'
-    })
-
-    return response
-
-  } catch (error: any) {
-    console.error('Error deleting account:', error)
-
-    // Handle specific Firebase errors
-    if (error.code === 'auth/user-not-found') {
-      return NextResponse.json(
-        { success: false, message: 'Nie znaleziono konta użytkownika' },
-        { status: 404 }
-      )
-    }
-
-    if (error.code === 'auth/invalid-password') {
-      return NextResponse.json(
-        { success: false, message: 'Nieprawidłowe hasło' },
-        { status: 400 }
-      )
-    }
-
-    // Handle validation errors
-    if (error.name === 'ZodError') {
-      const firstError = error.errors[0]
-      return NextResponse.json(
-        { success: false, message: firstError.message },
-        { status: 400 }
-      )
-    }
-
-    return NextResponse.json(
-      { success: false, message: 'Wystąpił błąd podczas usuwania konta' },
-      { status: 500 }
-    )
+  const body = await request.json().catch(() => null)
+  if (body?.confirmation !== 'USUŃ') {
+    return reply(400, { success: false, code: 'confirmation', message: 'Wpisz "USUŃ" aby potwierdzić' })
   }
+
+  if (!adminAuth || !adminDb) {
+    console.error('[usuwanie konta] Firebase Admin nie jest skonfigurowany')
+    return reply(503, { success: false, code: 'unavailable', message: 'Usługa chwilowo niedostępna. Spróbuj później' })
+  }
+
+  let uid: string
+  try {
+    const decoded = await adminAuth.verifyIdToken(idToken, true)
+    if (!isRecentLogin(decoded.auth_time, Date.now())) {
+      return reply(401, { success: false, code: 'recent-login', message: 'Potwierdź hasło jeszcze raz' })
+    }
+    uid = decoded.uid
+  } catch {
+    return reply(401, { success: false, code: 'unauthorized', message: 'Zaloguj się ponownie i spróbuj jeszcze raz' })
+  }
+
+  try {
+    const result = await deleteUserData({ db: adminDb, bucket: getAdminBucket(), closeBilling }, uid)
+    await adminAuth.deleteUser(uid)
+    console.log('[usuwanie konta] gotowe:', JSON.stringify(result))
+  } catch (error: any) {
+    if (error instanceof DemoAccountError) {
+      return reply(409, { success: false, code: 'demo', message: 'Tego konta nie można usunąć automatycznie. Napisz na kontakt@pedro.app' })
+    }
+    console.error('[usuwanie konta] błąd:', error?.code || error?.message || 'nieznany')
+    return reply(500, {
+      success: false,
+      code: 'failed',
+      message: 'Nie udało się usunąć wszystkich danych. Spróbuj ponownie albo napisz na kontakt@pedro.app',
+    })
+  }
+
+  const response = reply(200, { success: true, message: 'Konto zostało pomyślnie usunięte.' })
+  response.cookies.set('firebase-auth-token', '', { path: '/', expires: new Date(0), sameSite: 'strict' })
+  return response
 }
+
+export const DELETE = deleteAccount
+export const POST = deleteAccount

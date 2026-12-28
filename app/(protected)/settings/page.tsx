@@ -1,9 +1,10 @@
 'use client'
 
 import { useAuth } from '@/lib/auth-context'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { signOut } from 'firebase/auth'
+import { useEffect, useRef, useState } from 'react'
+import { EmailAuthProvider, reauthenticateWithCredential, signOut } from 'firebase/auth'
 import { auth, db } from '@/lib/firebase'
 import { doc, query, where, collection, getDocs } from 'firebase/firestore'
 import AuthNavigation from '@/components/layout/AuthNavigation'
@@ -23,9 +24,12 @@ export default function SettingsPage() {
   const [partner, setPartner] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  // Po usunięciu konta zostajemy na potwierdzeniu zamiast przenosić na logowanie
+  const deletedRef = useRef(false)
+  const [deleted, setDeleted] = useState(false)
 
   useEffect(() => {
-    if (authLoading) return
+    if (authLoading || deletedRef.current) return
 
     if (!user) {
       router.push('/auth')
@@ -154,33 +158,51 @@ export default function SettingsPage() {
     }
   }
 
+  // T-167: hasło potwierdza Firebase; serwer dostaje świeży token (logowanie sprzed najwyżej 5 minut)
   const handleDeleteAccount = async (password: string) => {
+    if (!user?.email) throw new Error('Zaloguj się ponownie i spróbuj jeszcze raz')
+
     try {
-      await confirmPassword(password)
-      const response = await fetch('/api/user/delete-account', {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ 
-          password,
-          confirmation: 'USUŃ'
-        }),
-      })
-
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Wystąpił błąd podczas usuwania konta')
-      }
-
-      await signOut(auth)
-      router.push('/')
-      
-      return result
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password))
     } catch (error: any) {
-      throw accountError(error, 'Wystąpił błąd podczas usuwania konta')
+      const code = error?.code
+      if (code === 'auth/too-many-requests') throw new Error('Za dużo prób. Spróbuj ponownie za kilka minut')
+      if (code === 'auth/network-request-failed') throw new Error('Brak połączenia z internetem')
+      throw new Error(t('settingsPage.wrongPassword'))
     }
+
+    const token = await user.getIdToken(true)
+    let result: any = null
+    let ok = false
+    try {
+      const response = await fetch('/api/user/delete-account/', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ confirmation: 'USUŃ' }),
+      })
+      ok = response.ok
+      result = await response.json().catch(() => null)
+    } catch {
+      throw new Error('Nie udało się połączyć z serwerem. Spróbuj ponownie')
+    }
+    if (!ok) throw new Error(result?.message || 'Wystąpił błąd podczas usuwania konta')
+
+    deletedRef.current = true
+    setDeleted(true)
+    await signOut(auth).catch(() => {})
+    return result
+  }
+
+  if (deleted) {
+    return (
+      <main className="min-h-screen bg-pedro-light flex items-center justify-center px-6">
+        <div className="text-center" role="status">
+          <h1 className="font-headline text-3xl font-bold text-pedro-dark mb-4">{t('settingsPage.deletedTitle')}</h1>
+          <p className="text-lg text-gray-600 mb-8">{t('settingsPage.deletedText')}</p>
+          <Link href="/" className="text-pedro-purple font-bold underline">{t('settingsPage.deletedLink')}</Link>
+        </div>
+      </main>
+    )
   }
 
   if (authLoading || loading) {

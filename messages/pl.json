@@ -348,6 +348,9 @@
     "support": "Masz pytania? Skontaktuj się z nami:"
   },
   "settingsPage": {
+    "deletedTitle": "Konto usunięte",
+    "deletedText": "Twoje konto i dane zostały trwale usunięte.",
+    "deletedLink": "Strona główna",
     "title": "Ustawienia konta",
     "subtitle": "Zarządzaj swoimi danymi osobowymi, bezpieczeństwem i ustawieniami biznesu",
     "loading": "Ładowanie ustawień...",
@@ -455,7 +458,8 @@
     "deleteAccountWarning": "Usunięcie konta spowoduje:",
     "deleteAccountItem1": "Trwałe usunięcie konta użytkownika",
     "deleteAccountItem2": "Usunięcie wszystkich danych osobowych",
-    "deleteAccountItem3": "Usunięcie danych biznesu",
+    "deleteAccountItemCoupons": "Usunięcie ulubionych i kuponów",
+    "deleteAccountItem3": "Usunięcie danych biznesu i jego ofert",
     "deleteAccountItem4": "Anulowanie aktywnej subskrypcji",
     "deleteAccountItem5": "Utratę dostępu do aplikacji",
     "deleteAccountItem6": "Niemożność odzyskania danych",
