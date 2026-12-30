@@ -17,6 +17,9 @@ export const metadata: Metadata = seoMetadata(
     'szop'
 )
 
+/** Szop realistyczny, bo tu prowadzą filmy. Zmiana na rysunkowego: src '/assets/a/kciuk.webp'. */
+const SZOP = { src: '/assets/images/szop/szop.webp', alt: 'Szop Pedro w fioletowej bluzie z kapturem' }
+
 const UTM = 'utm_source=landing&utm_medium=szop&utm_campaign=szop-kradnie-ceny'
 
 export default async function SzopPage() {
@@ -41,7 +44,7 @@ export default async function SzopPage() {
                     </p>
                 </div>
                 <figure>
-                    <Image src="/assets/images/szop/szop.webp" alt="Szop Pedro w fioletowej bluzie z kapturem" fill priority sizes="(max-width: 760px) 100vw, 50vw" />
+                    <Image src={SZOP.src} alt={SZOP.alt} fill priority sizes="(max-width: 760px) 100vw, 50vw" />
                 </figure>
             </section>
 

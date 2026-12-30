@@ -30,7 +30,7 @@ const KATEGORIE = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 const NA_LISCIE = 40
 const MIN_SKALA = 700
 const MAX_SKALA = 90000
-const KOLORY = { woda: '#DAD5F8', lad: '#F8F7FE', brzeg: '#B5ABEE', kropka: '#6C5CE7' }
+const KOLORY = { woda: '#A79BF5', lad: '#F7F9FC', brzeg: '#2D3436', kropka: '#6C5CE7' }
 // linia brzegowa domknięta na zachodzie, żeby dało się wypełnić ląd
 const LADY = BRZEG.map((l, i) => (i === 0 ? [...l, [18.42, 54.95], [17.4, 54.95], [17.4, 53.8], [19.6, 53.8], [19.6, 54.36]] : l))
 

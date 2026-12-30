@@ -61,6 +61,11 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
     )
 }
 
+/** Szop w fioletowym pasie tytułu, tylko na szerokim ekranie (na telefonie się nie pobiera). */
+export function SzopCzolo() {
+    return <img className="szop-czolo" src="/assets/a/biegnie.webp" alt="" width={560} height={489} loading="lazy" />
+}
+
 export function Stan({ count, updatedAt }: { count: number; updatedAt: string }) {
     return (
         <p className="stan">
@@ -94,10 +99,11 @@ export function SeoHeader({
             <div>
                 <p>{bezSierot(intro)}</p>
                 <Stan count={count} updatedAt={updatedAt} />
-                <a href={seoAppUrl(campaign, kategoria)} className="przycisk">
+                <a href={seoAppUrl(campaign, kategoria)} className="przycisk limonkowy">
                     Otwórz w aplikacji
                 </a>
             </div>
+            <SzopCzolo />
         </header>
     )
 }

@@ -9,11 +9,12 @@ export default function AuthIntro({ businessMode }: { businessMode: boolean }) {
   const k = businessMode ? 'auth.business' : 'auth.intro'
   return (
     <div>
-      <p className="text-[clamp(2.6rem,4.6vw,4.8rem)] font-extrabold leading-[.92] tracking-[-.04em]">{bezSierot(t(`${k}.introTitle`))}</p>
+      <img src="/assets/a/kciuk.webp" alt="" width={560} height={574} className="mb-6 h-auto w-[clamp(120px,24vh,230px)]" />
+      <p className="font-headline uppercase text-[clamp(2rem,3.5vw,3.5rem)] leading-[1.02] [text-shadow:4px_4px_0_#2D3436]">{bezSierot(t(`${k}.introTitle`))}</p>
       <p className="mt-6 text-xl max-w-md">{bezSierot(t(`${k}.introText`))}</p>
-      <ul className="mt-10 max-w-md">
+      <ul className="mt-6 flex flex-wrap gap-2.5">
         {[1, 2, 3].map((n) => (
-          <li key={n} className="border-t border-white/30 py-3 font-bold">{t(`${k}.chip${n}`)}</li>
+          <li key={n} className="rounded-full border-3 border-pedro-dark bg-pedro-lime px-4 py-2 font-bold text-pedro-dark">{t(`${k}.chip${n}`)}</li>
         ))}
       </ul>
     </div>

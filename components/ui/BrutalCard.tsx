@@ -14,5 +14,5 @@ const sizes = {
 }
 
 export default function BrutalCard({ children, size = 'md', className }: BrutalCardProps) {
-  return <div className={cn('brutal-border rounded-card bg-white text-pedro-dark', sizes[size], className)}>{children}</div>
+  return <div className={cn('brutal-border rounded-card bg-white text-pedro-dark shadow-[6px_6px_0_#6C5CE7]', sizes[size], className)}>{children}</div>
 }

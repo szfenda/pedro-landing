@@ -23,23 +23,26 @@ export interface OkazjaStrony {
     barwy: Barwy
     /** Oferty na górę: początki id, w kolejności. Nieaktualne są pomijane, resztę dobiera reguła. */
     naGorze: string[]
+    /** Oferty na ekranie telefonu szopa (początki id), tylko „X zł zamiast Y zł” bez karty mieszkańca */
+    telefon: string[]
 }
 
 export const OKAZJE_STRONY: OkazjaStrony[] = [
     {
         id: 'zwykly',
-        barwy: { kolor: '#6C5CE7', na: '#FFFFFF', jasny: '#EFEDFD', tusz: '#1B1433' },
+        barwy: { kolor: '#6C5CE7', na: '#FFFFFF', jasny: '#EFEDFD', tusz: '#2D3436' },
+        telefon: ['experyment.gdynia.pl__happy-hours', 'kartcenter.pl__tani-wtorek', 'strefazoltar.pl__lasertag'],
         naGorze: [
             // na pierwszym miejscu zdjęcie musi pokazywać to, co jest w tytule (T-172)
             'pizzerialaparma.pl__szalone-godziny',
             'barmlecznygdansk.pl__danie-dnia',
             'experyment.gdynia.pl__happy-hours',
-            'jestemzgdanska.pl__z-karta-mieszkanca-35-na-rowerowe-wyprawy',
-            'strefazoltar.pl__lasertag-taniej',
+            'jumpcity.pl__happy-hours',
+            'strefazoltar.pl__vr-flight',
+            'booksy.com__manicure-i-pedicure-hybrydowy-razem',
             'justgym.pl__just-gym',
-            'jestemzgdanska.pl__z-karta-mieszkanca-20-na-zupy-i-desery-w-pomelo',
-            'kartcenter.pl__tani-wtorek',
-            'mechanikarowerowa.pl__serwis-roweru',
+            'mydiner.pl__lunch-combo',
+            'fivesenses.pl__floating',
         ],
     },
     {
@@ -47,6 +50,7 @@ export const OKAZJE_STRONY: OkazjaStrony[] = [
         od: '2027-01-18',
         do: '2027-02-09',
         barwy: { kolor: '#0A5F94', na: '#FFFFFF', jasny: '#DFF1FA', tusz: '#06273D' },
+        telefon: ['experyment.gdynia.pl__happy-hours', 'kartcenter.pl__tani-wtorek', 'akwarium.gdynia.pl'],
         naGorze: [
             'gdanskarcademuseum.com__wtorek',
             'kartcenter.pl__tani-wtorek',
@@ -64,6 +68,7 @@ export const OKAZJE_STRONY: OkazjaStrony[] = [
         od: '2027-02-10',
         do: '2027-02-14',
         barwy: { kolor: '#B80F3E', na: '#FFFFFF', jasny: '#FCE7E8', tusz: '#3A0716' },
+        telefon: ['fivesenses.pl__floating', 'aquaparksopot.pl__sauna-blotna', 'experyment.gdynia.pl__naukowelove'],
         naGorze: ['samui-spa.pl__romantyczny-masaz', 'aquaparksopot.pl__sauna-blotna', 'experyment.gdynia.pl__naukowelove', 'fivesenses.pl__floating-dla-dwojga'],
     },
 ]

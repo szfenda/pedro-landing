@@ -5,7 +5,7 @@
 import Link from 'next/link'
 import JsonLd from '@/components/seo/JsonLd'
 import UtmLink from '@/components/promos/UtmLink'
-import { Breadcrumbs, LinkChips, PromoGrid, SeoShell, Stan, type Crumb } from '@/components/promos/SeoPromoPage'
+import { Breadcrumbs, LinkChips, PromoGrid, SeoShell, Stan, SzopCzolo, type Crumb } from '@/components/promos/SeoPromoPage'
 import { buildPages, cityLabel, seoAppUrl, seoPromoUrl, type SeoData, type SeoPromo } from '@/lib/seoPromos'
 import { bezSierot } from '@/lib/cena'
 import { tylkoLekkie } from '@/lib/zdjecia'
@@ -46,10 +46,11 @@ export function SeasonHeader({
                     </p>
                 )}
                 {updatedAt && <Stan count={count} updatedAt={updatedAt} />}
-                <UtmLink href={seoAppUrl(campaign)} className="przycisk">
+                <UtmLink href={seoAppUrl(campaign)} className="przycisk limonkowy">
                     Otwórz w aplikacji
                 </UtmLink>
             </div>
+            <SzopCzolo />
         </header>
     )
 }

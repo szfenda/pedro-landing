@@ -37,7 +37,7 @@ export default function BrutalTabs({
 
   return (
     <div className={cn('space-y-6', className)}>
-      <div className="grid grid-flow-col auto-cols-fr border-b border-pedro-dark/20">
+      <div className="grid grid-flow-col auto-cols-fr gap-1.5 p-1.5 bg-pedro-dark rounded-button">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -45,8 +45,8 @@ export default function BrutalTabs({
             aria-pressed={activeTab === tab.id}
             onClick={() => handleTabChange(tab.id)}
             className={cn(
-              'min-h-[48px] px-3 font-bold border-b-[3px] -mb-px',
-              activeTab === tab.id ? 'border-pedro-purple text-pedro-dark' : 'border-transparent text-gray-600 hover:text-pedro-dark'
+              'min-h-[46px] px-3 font-bold rounded-[8px]',
+              activeTab === tab.id ? 'bg-pedro-lime text-pedro-dark' : 'text-white hover:underline'
             )}
           >
             {tab.label}

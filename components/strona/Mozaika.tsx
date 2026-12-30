@@ -16,37 +16,38 @@ export interface MiastoMozaiki {
 }
 
 /** Oferty na górze strony głównej z wyborem miasta. Pierwsza lista jest w HTML, reszta po kliknięciu. */
-export default function Mozaika({ miasta, zDuzym }: { miasta: MiastoMozaiki[]; zDuzym: boolean }) {
+export default function Mozaika({ miasta }: { miasta: MiastoMozaiki[] }) {
     const [miasto, setMiasto] = useState('')
     const { t } = useTranslation()
     const lista = miasta.find((m) => m.slug === miasto) ?? miasta[0]
     let bez = 0
     return (
         <>
-            <div className="miasta-filtr" role="group" aria-label={t('strona.start.miasto')}>
-                {miasta.map((m) => (
-                    <button key={m.slug} type="button" aria-pressed={m === lista} onClick={() => setMiasto(m.slug)}>
-                        {t(`strona.miasta.${m.slug}`)}
-                        <span>{m.liczba}</span>
-                    </button>
-                ))}
+            <div className="glowka">
+                <h2>{t('strona.start.naDzis')}</h2>
+                <div className="miasta-filtr" role="group" aria-label={t('strona.start.miasto')}>
+                    {miasta.map((m) => (
+                        <button key={m.slug} type="button" aria-pressed={m === lista} onClick={() => setMiasto(m.slug)}>
+                            {t(`strona.miasta.${m.slug}`)}
+                            <span>{m.liczba}</span>
+                        </button>
+                    ))}
+                </div>
             </div>
-            <h2 className="tylko-czytnik">{t('strona.start.naDzis')}</h2>
             <JezykOfert />
-            <div className="mozaika" aria-live="polite">
+            <div className="karty" aria-live="polite">
                 {lista.oferty.map((o, i) => (
                     <KafelOferty
                         key={`${lista.slug}${o.id}`}
                         o={o}
                         href={promoUrl(o.id)}
-                        duza={i === 0}
-                        pilne={i === 0 && lista === miasta[0] && zDuzym}
+                        pilne={i < 2 && lista === miasta[0]}
                         pelna={!o.foto && bez++ % 2 === 0}
                     />
                 ))}
             </div>
-            <p className="reszta">
-                <Link className="przycisk" href={lista.slug ? `/promocje/${lista.slug}/` : '/promocje/'}>
+            <p className="dalej">
+                <Link className="przycisk limonkowy" href={lista.slug ? `/promocje/${lista.slug}/` : '/promocje/'}>
                     {t('strona.start.reszta', { gdzie: t(`strona.miasta.${lista.slug}`), liczba: lista.liczba })}
                 </Link>
             </p>

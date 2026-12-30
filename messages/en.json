@@ -596,11 +596,11 @@
       "many": "{count} offers"
     },
     "start": {
-      "opis": "from Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
+      "opis": "from local businesses in Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
       "opisBezLiczby": "Deals from local businesses in Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
       "wszystkie": "See all offers",
       "miasto": "Choose a city",
-      "naDzis": "Selected deals",
+      "naDzis": "Hunted down for you",
       "dolny": {
         "one": "See the offer",
         "few": "See all {count} offers",
@@ -615,31 +615,31 @@
       "lista": "See the full list",
       "poprzednie": "Previous",
       "nastepne": "Next",
-      "nadchodzi": "Coming up",
-      "nadchodziOpis": "We collect a separate list of offers for every occasion. These are already filling up.",
+      "nadchodzi": "Pedro is already on the hunt",
+      "nadchodziOpis": "Each occasion has its own list of offers.",
       "dochodza": "New offers are added all the time."
     },
     "rubryki": {
-      "tytul": "Deals in every category"
+      "tytul": "What are you hunting for?"
     },
     "gdzie": {
-      "tytul": "Choose a city",
+      "tytul": "Hunt in your town",
       "mapa": "See offers on the map",
       "pozostale": "other: {liczba}"
     },
     "coTo": {
-      "tytul": "What is PEDRO",
+      "tytul": "How to hunt with Pedro",
       "definicja": "PEDRO is a free website and app with current deals from local businesses in Gdańsk, Gdynia, Sopot and nearby. We collect them from the businesses’ own pages and check them regularly. Each offer shows the date we last checked it.",
       "szop": "Pedro the raccoon in a purple hoodie",
-      "k1": "Choose a city or an occasion",
-      "k1o": "See local offers on a list or on the map.",
-      "k2": "Check the price, terms and date",
+      "k1": "Say what you are looking for",
+      "k1o": "Pizza, a haircut, something for the kids. Or pick a town or the map.",
+      "k2": "Check the price and terms",
       "k2o": "Every offer has a link to its source and the day we checked it.",
-      "k3": "Go there or visit the website",
+      "k3": "Go and pay less",
       "k3o": "You pay the business, not us. Some businesses also give a coupon with a QR code."
     },
     "firmy": {
-      "tytul": "Run a business in Tricity? Add your deal",
+      "tytul": "Own a business? Pedro will show your deal",
       "licznik": {
         "one": "PEDRO shows deals from {count} business today.",
         "few": "PEDRO shows deals from {count} businesses today.",
@@ -727,14 +727,14 @@
     "szukaj": {
       "etykieta": "What are you looking for?",
       "przyklad": "pizza, fryzjer, basen…",
-      "szukaj": "Search",
+      "szukaj": "Hunt",
       "szybkie": "Quick picks",
       "wyniki": "Search results",
       "wyczysc": "Clear",
       "wiecej": "Show more",
       "pokazWszystkie": "Show all: {liczba}",
       "blad": "Could not load the offers.",
-      "pusto": "No offers for “{slowo}” right now.",
+      "pusto": "Pedro has not hunted this down yet: {slowo}",
       "pustoRada": "Try a shorter or different word, for example a business name. Offers are in Polish.",
       "pustoGdzie": "It may be in another city or category.",
       "wszedzie": "Search all offers",
@@ -747,12 +747,18 @@
         "silownia": "Gym",
         "masaz": "Massage",
         "darmo": "Free"
-      }
+      },
+      "gdzie": "Where?"
+    },
+    "mapka": {
+      "tytul": "What is near you?",
+      "opis": "See offers on the map, from Gdańsk to Gdynia.",
+      "otworz": "Open the map"
     }
   },
   "okazje": {
     "zwykly": {
-      "naglowek": "Tricity for less"
+      "naglowek": "Pedro never overpays. Neither should you"
     },
     "ferie": {
       "nazwa": "Winter break",

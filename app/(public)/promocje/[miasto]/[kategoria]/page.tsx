@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Breadcrumbs, LinkChips, PromoGrid, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
-import Szukajka from '@/components/strona/Szukajka'
+import Szukajka from '@/components/strona/Szukanie'
 import { odmiana } from '@/lib/cena'
 import { tylkoLekkie } from '@/lib/zdjecia'
 import {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Breadcrumbs, LinkChips, Pozostale, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
-import Szukajka from '@/components/strona/Szukajka'
+import Szukajka from '@/components/strona/Szukanie'
 import { buildPages, getSeoData, promoWord, seoMetadata } from '@/lib/seoPromos'
 
 // T-079: spis stron „promocje <miasto> <kategoria>” — ISR (T-089: cron raz na dobę)
@@ -57,7 +57,7 @@ export default async function PromocjePage() {
                 ))}
             </ol>
             <p className="mt-10">
-                <Link href="/mapa/" className="przycisk">
+                <Link href="/mapa/" className="przycisk limonkowy">
                     Zobacz oferty na mapie
                 </Link>
             </p>

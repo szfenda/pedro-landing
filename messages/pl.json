@@ -596,11 +596,11 @@
       "many": "{count} ofert"
     },
     "start": {
-      "opis": "z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
+      "opis": "lokalnych firm z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
       "opisBezLiczby": "Promocje lokalnych firm z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
       "wszystkie": "Zobacz wszystkie oferty",
       "miasto": "Wybierz miasto",
-      "naDzis": "Wybrane promocje",
+      "naDzis": "Upolowane dla Ciebie",
       "dolny": {
         "one": "Zobacz ofertę",
         "few": "Zobacz wszystkie {count} oferty",
@@ -615,31 +615,31 @@
       "lista": "Zobacz całą listę",
       "poprzednie": "Poprzednie",
       "nastepne": "Następne",
-      "nadchodzi": "Co nas czeka",
-      "nadchodziOpis": "Na każdą okazję zbieramy osobną listę ofert. Te już się zapełniają.",
+      "nadchodzi": "Pedro już poluje na okazje",
+      "nadchodziOpis": "Na każdą zbieramy osobną listę ofert.",
       "dochodza": "Nowe oferty dochodzą na bieżąco."
     },
     "rubryki": {
-      "tytul": "Promocje w każdej kategorii"
+      "tytul": "Na co polujesz?"
     },
     "gdzie": {
-      "tytul": "Wybierz miasto",
+      "tytul": "Poluj w swoim mieście",
       "mapa": "Zobacz oferty na mapie",
       "pozostale": "pozostałe: {liczba}"
     },
     "coTo": {
-      "tytul": "Co to jest PEDRO",
+      "tytul": "Jak poluje się z Pedrem",
       "definicja": "PEDRO to darmowa strona i aplikacja z aktualnymi promocjami lokalnych firm z Gdańska, Gdyni, Sopotu i okolic. Zbieramy je ze stron i ogłoszeń firm i regularnie sprawdzamy. Datę sprawdzenia znajdziesz przy każdej ofercie.",
       "szop": "Szop Pedro w fioletowej bluzie z kapturem",
-      "k1": "Wybierz miasto albo okazję",
-      "k1o": "Oferty z okolicy zobaczysz na liście albo na mapie.",
-      "k2": "Sprawdź cenę, warunki i datę",
+      "k1": "Powiedz, czego szukasz",
+      "k1o": "Pizza, fryzjer, coś dla dzieci. Albo wybierz miasto lub mapę.",
+      "k2": "Sprawdź cenę i warunki",
       "k2o": "Przy każdej ofercie jest link do źródła i dzień, w którym ją sprawdziliśmy.",
-      "k3": "Idź do firmy albo wejdź na jej stronę",
+      "k3": "Idź i zapłać mniej",
       "k3o": "Płacisz w firmie, nie u nas. Niektóre firmy dają też kupon z kodem QR."
     },
     "firmy": {
-      "tytul": "Masz firmę w Trójmieście? Dodaj swoją promocję",
+      "tytul": "Masz firmę? Pedro pokaże Twoją promocję",
       "licznik": {
         "one": "W PEDRO są dziś promocje {count} firmy.",
         "few": "W PEDRO są dziś promocje {count} firm.",
@@ -727,14 +727,14 @@
     "szukaj": {
       "etykieta": "Czego szukasz?",
       "przyklad": "Pizza, fryzjer, basen…",
-      "szukaj": "Szukaj",
+      "szukaj": "Poluj",
       "szybkie": "Szybkie wybory",
       "wyniki": "Wyniki szukania",
       "wyczysc": "Wyczyść",
       "wiecej": "Pokaż więcej",
       "pokazWszystkie": "Pokaż wszystkie: {liczba}",
       "blad": "Nie udało się wczytać ofert.",
-      "pusto": "Nie mamy teraz ofert dla „{slowo}”.",
+      "pusto": "Pedro nie upolował jeszcze: {slowo}",
       "pustoRada": "Spróbuj krótszego albo innego słowa, na przykład nazwy firmy.",
       "pustoGdzie": "Może jest w innym mieście albo kategorii.",
       "wszedzie": "Szukaj we wszystkich ofertach",
@@ -747,12 +747,18 @@
         "silownia": "Siłownia",
         "masaz": "Masaż",
         "darmo": "Za darmo"
-      }
+      },
+      "gdzie": "Gdzie?"
+    },
+    "mapka": {
+      "tytul": "Co jest obok Ciebie?",
+      "opis": "Zobacz oferty na mapie, od Gdańska po Gdynię.",
+      "otworz": "Otwórz mapę"
     }
   },
   "okazje": {
     "zwykly": {
-      "naglowek": "Trójmiasto za mniej"
+      "naglowek": "Pedro nie przepłaca. Ty też nie musisz"
     },
     "ferie": {
       "nazwa": "Ferie",

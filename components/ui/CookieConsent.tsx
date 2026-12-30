@@ -79,7 +79,7 @@ export default function CookieConsent() {
 
   // T-163: niski pasek na dole, żeby nie zasłaniał głównego przycisku; oba wybory wyglądają tak samo
   const buttonClass =
-    'flex-1 md:flex-none px-5 py-2 text-sm font-bold text-pedro-dark bg-white brutal-border rounded-button transition-colors hover:bg-pedro-light'
+    'flex-1 md:flex-none px-5 py-2 text-sm font-bold text-pedro-dark bg-white brutal-border rounded-button transition-colors hover:bg-pedro-lime'
 
   return (
     <div
@@ -87,7 +87,7 @@ export default function CookieConsent() {
       role="dialog"
       aria-label={t('cookies.title')}
     >
-      <div className="container-pedro py-3 flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
+      <div className="szer py-3 flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
         <p className="flex-1 text-xs text-gray-700 leading-snug">
           {t('cookies.description')}{' '}
           <Link href="/legal/polityka-prywatnosci" className="text-pedro-purple font-bold hover:underline">

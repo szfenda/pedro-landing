@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import Navigation from '@/components/layout/Navigation'
 import Footer from '@/components/layout/Footer'
@@ -11,13 +10,14 @@ import LinkFirmy from '@/components/strona/LinkFirmy'
 import MartweZdjecia from '@/components/strona/MartweZdjecia'
 import DolnyPasek from '@/components/strona/DolnyPasek'
 import Mozaika from '@/components/strona/Mozaika'
-import Szukajka from '@/components/strona/Szukajka'
+import Mapka from '@/components/strona/Mapka'
+import { KafelkiKategorii, PoleSzukania, Szukanie, Wyniki } from '@/components/strona/Szukanie'
+import TelefonZOfertami, { type OfertaTelefonu } from '@/components/strona/TelefonZOfertami'
 import T, { TLiczba } from '@/components/strona/T'
-import { bezSierot, krotkiTytul, naKarte, wartosc } from '@/lib/cena'
+import { naKarte } from '@/lib/cena'
 import { socialLinks } from '@/lib/assets'
 import { okazjaNaDzis, ulozMozaike, wybierzNaGore } from '@/lib/okazje'
-import { promoUrl } from '@/lib/publicPromos'
-import { findSeason, groupSections, mentionsAlcohol, seasonPromos, warsawDay } from '@/lib/season'
+import { findSeason, groupSections, mentionsAlcohol, pickStolenPrices, seasonPromos, warsawDay } from '@/lib/season'
 import { CATEGORIES, CITIES, SITE_URL, buildPages, getFirmCount, getSeoData, type SeoPromo } from '@/lib/seoPromos'
 import { tylkoLekkie } from '@/lib/zdjecia'
 import pl from '@/messages/pl.json'
@@ -55,18 +55,11 @@ const FAQ_LD = {
 }
 const TERMINY = pl.okazje as Record<string, { nazwa?: string; termin?: string }>
 
-/** Rubryka kategorii: 4 oferty różnych firm z krótką ceną. */
-function doRubryki(promos: SeoPromo[]): SeoPromo[] {
-    const firmy = new Set<string>()
-    return promos
-        .filter((p) => {
-            const f = p.businessName.toLowerCase()
-            const v = wartosc(p.discountText).duze
-            if (!v || v.length > 9 || krotkiTytul(p.title, p.residentCard).length > 62 || firmy.has(f)) return false
-            firmy.add(f)
-            return true
-        })
-        .slice(0, 4)
+/** Oferty na telefon szopa: „X zł zamiast Y zł”, najpierw wskazane w lib/okazje.ts. */
+function naTelefon(promos: SeoPromo[], wskazane: string[]): OfertaTelefonu[] {
+    const ceny = pickStolenPrices(promos, 60)
+    const pierwsze = wskazane.flatMap((id) => ceny.find((c) => c.promo.id.startsWith(id)) ?? [])
+    return [...new Set([...pierwsze, ...ceny])].slice(0, 3).map(({ promo, now, was }) => ({ id: promo.id, teraz: now, bylo: was, tytul: promo.title, firma: promo.businessName }))
 }
 
 /** Kategorie z mniej niż 3 ofertami nie mają strony; dopisek domyka sumę do licznika miasta. */
@@ -87,23 +80,29 @@ export default async function Home() {
     const trwa = sezon && sezonowe.length >= 3 ? sezon : null
     const pula = trwa ? sezonowe : bezAlkoholu
 
-    // mozaika: całe Trójmiasto i każde miasto osobno
-    let zDuzym = false
+    // oferty na górze: całe Trójmiasto i każde miasto osobno
     const miasta = await Promise.all(
         ['', ...CITIES.map((c) => c.slug)].map(async (slug) => {
             const zMiasta = (p: SeoPromo) => !slug || p.citySlug === slug
-            const wybrane = wybierzNaGore(pula.filter(zMiasta), okazja.naGorze)
+            const wybrane = wybierzNaGore(pula.filter(zMiasta), okazja.naGorze, 8)
             // mała okazja: dopełniamy zwykłymi ofertami, żeby siatka nie była pusta
-            if (wybrane.length < 9 && trwa) wybrane.push(...wybierzNaGore(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.includes(p)), [], 9 - wybrane.length))
-            const karty = (await tylkoLekkie(wybrane)).map(naKarte)
-            const duza = slug ? undefined : karty.find((k) => k.foto)
-            if (!slug) zDuzym = !!duza
-            return { slug, liczba: (trwa ? sezonowe : wszystkie).filter(zMiasta).length, oferty: ulozMozaike(karty, duza) }
+            if (wybrane.length < 8 && trwa) wybrane.push(...wybierzNaGore(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.includes(p)), [], 8 - wybrane.length))
+            return {
+                slug,
+                liczba: (trwa ? sezonowe : wszystkie).filter(zMiasta).length,
+                oferty: ulozMozaike((await tylkoLekkie(wybrane)).map(naKarte)),
+            }
         })
     )
     const widoczneMiasta = miasta.filter((m) => m.liczba > 0)
     const strony = data ? buildPages(data, now) : null
     const razem = wszystkie.length
+    // bez JS kafelek kategorii prowadzi do miasta z największą liczbą jej ofert
+    const kategorie = CATEGORIES.flatMap((c) => {
+        const liczba = wszystkie.filter((p) => p.categoryId === c.id).length
+        const cel = (strony?.cities ?? []).flatMap((m) => m.categories.filter((k) => k.path.endsWith(`/${c.slug}/`))).sort((a, b) => b.count - a.count)[0]
+        return liczba && cel ? [{ id: c.id, liczba, href: cel.path }] : []
+    })
     const { kolor, na, jasny, tusz } = okazja.barwy
     const barwy = { '--kolor': kolor, '--na': na, '--jasny': jasny, '--tusz': tusz } as CSSProperties
     const id = trwa ? okazja.id : 'zwykly'
@@ -114,30 +113,52 @@ export default async function Home() {
             <JsonLd data={WEBSITE} />
             <JsonLd data={FAQ_LD} />
             <MartweZdjecia />
-            <Navigation />
-            <main className="strona">
-                <section className="szer start">
-                    <div className="gora">
+            <Szukanie>
+            <div className={`gora-strony${id === 'zwykly' ? '' : ' okazyjna'}`}>
+                <Navigation />
+                <div className="szer pierwszy">
+                    <div className="haslo">
                         <h1><T k={`okazje.${id}.naglowek`} /></h1>
-                        <div className="wstep">
-                            <p>
-                                {trwa ? (
-                                    <><strong><T k={`okazje.${id}.termin`} />.</strong> <T k={`okazje.${id}.wstep`} /></>
-                                ) : razem ? (
-                                    <><strong><TLiczba k="strona.promocje" n={razem} /></strong> <T k="strona.start.opis" /></>
-                                ) : (
-                                    <T k="strona.start.opisBezLiczby" />
-                                )}
-                            </p>
-                            <LinkAplikacji miejsce="hero" className="przycisk"><T k="strona.start.wszystkie" /></LinkAplikacji>
-                        </div>
+                        <p>
+                            {trwa ? (
+                                <><strong><T k={`okazje.${id}.termin`} />.</strong> <T k={`okazje.${id}.wstep`} /></>
+                            ) : razem ? (
+                                <><strong><TLiczba k="strona.promocje" n={razem} /></strong> <T k="strona.start.opis" /></>
+                            ) : (
+                                <T k="strona.start.opisBezLiczby" />
+                            )}
+                        </p>
+                        {razem > 0 ? <PoleSzukania /> : <LinkAplikacji miejsce="hero" className="przycisk limonkowy"><T k="strona.menu.otworz" /></LinkAplikacji>}
                     </div>
-                    {widoczneMiasta.length > 0 && (
-                        <Szukajka>
-                            <Mozaika miasta={widoczneMiasta} zDuzym={zDuzym} />
-                        </Szukajka>
-                    )}
-                </section>
+                    <div className="szop-telefon">
+                        <TelefonZOfertami oferty={naTelefon(pula, okazja.telefon)} />
+                    </div>
+                </div>
+            </div>
+            <main className="strona glowna">
+                <nav className="pas" aria-label={pl.strona.okazja.oferty}>
+                    <div className="szer">
+                        {(strony?.occasions ?? []).map((o) => {
+                            const slug = o.path.split('/')[3]
+                            return (
+                                <Link key={o.path} href={o.path}>
+                                    {TERMINY[slug]?.nazwa ? <T k={`okazje.${slug}.nazwa`} /> : o.label}
+                                    {TERMINY[slug]?.termin && <small><T k={`okazje.${slug}.termin`} /></small>}
+                                </Link>
+                            )
+                        })}
+                        <Link href="/mapa/"><T k="strona.gdzie.mapa" /></Link>
+                        <Link href="/szop/"><T k="strona.stopka.szop" /></Link>
+                    </div>
+                </nav>
+
+                {widoczneMiasta.length > 0 && (
+                    <section className="szer oferty" id="oferty">
+                        <Wyniki>
+                            <Mozaika miasta={widoczneMiasta} />
+                        </Wyniki>
+                    </section>
+                )}
 
                 {trwa ? (
                     <BlokOkazji
@@ -149,7 +170,8 @@ export default async function Home() {
                 ) : (
                     strony && strony.occasions.length > 0 && (
                         <section className="okazja" id="okazja">
-                            <div className="szer siatka">
+                            <div className="szer">
+                                <img className="biegnie" src="/assets/a/biegnie.webp" alt="" width={560} height={489} loading="lazy" />
                                 <h2><T k="strona.okazja.nadchodzi" /></h2>
                                 <p className="tekst"><T k="strona.okazja.nadchodziOpis" /></p>
                                 <div className="nadchodza">
@@ -157,11 +179,9 @@ export default async function Home() {
                                         const slug = o.path.split('/')[3]
                                         return (
                                             <Link key={o.path} href={o.path}>
+                                                <small>{TERMINY[slug]?.termin && <T k={`okazje.${slug}.termin`} />}</small>
                                                 <strong>{TERMINY[slug]?.nazwa ? <T k={`okazje.${slug}.nazwa`} /> : o.label}</strong>
-                                                <span>
-                                                    {TERMINY[slug]?.termin && <><T k={`okazje.${slug}.termin`} />, </>}
-                                                    <TLiczba k="strona.oferty" n={o.count} />
-                                                </span>
+                                                <span><TLiczba k="strona.oferty" n={o.count} /></span>
                                             </Link>
                                         )
                                     })}
@@ -171,45 +191,22 @@ export default async function Home() {
                     )
                 )}
 
-                {strony && (
-                    <section className="szer rubryki" id="kategorie">
+                {kategorie.length > 0 && (
+                    <section className="szer blok" id="kategorie">
                         <h2><T k="strona.rubryki.tytul" /></h2>
-                        <div className="kolumny">
-                            {CATEGORIES.map((c) => {
-                                // link do miasta z największą liczbą ofert tej kategorii
-                                const cel = strony.cities
-                                    .map((m) => ({ slug: m.city.slug, l: m.categories.find((k) => k.path.endsWith(`/${c.slug}/`)) }))
-                                    .filter((x) => x.l)
-                                    .sort((a, b) => b.l!.count - a.l!.count)[0]
-                                if (!cel) return null
-                                // podpis mówi „w Gdańsku”, więc oferty też tylko stamtąd (T-172)
-                                const lista = doRubryki(bezAlkoholu.filter((p) => p.categoryId === c.id && p.citySlug === cel.slug))
-                                if (!lista.length) return null
-                                return (
-                                    <div className="rubryka" key={c.id}>
-                                        <h3>
-                                            <Link href={cel.l!.path}>
-                                                <T k={`strona.kategorie.${c.id}`} />
-                                                <span><T k={`strona.wMiescie.${cel.slug}`} /> {cel.l!.count}</span>
-                                            </Link>
-                                        </h3>
-                                        <ul>
-                                            {lista.map((p) => (
-                                                <li key={p.id}>
-                                                    <a href={promoUrl(p.id)}>
-                                                        <b>{bezSierot(krotkiTytul(p.title, p.residentCard))}</b>
-                                                        <i>{bezSierot(wartosc(p.discountText).duze)}</i>
-                                                        <small>
-                                                            {[p.businessName, p.city].filter(Boolean).join(', ')}
-                                                            {p.residentCard && <>. <T k="strona.zKarta" p={{ karta: p.residentCard }} /></>}
-                                                        </small>
-                                                    </a>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )
-                            })}
+                        <KafelkiKategorii kategorie={kategorie} />
+                    </section>
+                )}
+
+                {razem > 0 && (
+                    <section className="szer" id="mapa">
+                        <div className="mapka">
+                            <div>
+                                <h2><T k="strona.mapka.tytul" /></h2>
+                                <p><T k="strona.mapka.opis" /></p>
+                                <Link href="/mapa/" className="przycisk limonkowy"><T k="strona.mapka.otworz" /></Link>
+                            </div>
+                            <Mapka promos={bezAlkoholu} />
                         </div>
                     </section>
                 )}
@@ -236,43 +233,42 @@ export default async function Home() {
                                     </li>
                                 ))}
                             </ol>
-                            <Link href="/mapa/" className="przycisk mt-4"><T k="strona.gdzie.mapa" /></Link>
                         </div>
                     </section>
                 )}
 
-                <section className="szer co-to" id="o-nas">
-                    <figure>
-                        <Image src="/assets/images/szop/szop.webp" alt={pl.strona.coTo.szop} fill sizes="(max-width: 760px) 100vw, 40vw" />
-                    </figure>
-                    <div>
-                        <h2><T k="strona.coTo.tytul" /></h2>
-                        <p className="definicja"><T k="strona.coTo.definicja" /></p>
-                        <ol className="kroki">
-                            {[1, 2, 3].map((n) => (
-                                <li key={n}>
-                                    <div>
-                                        <h3><T k={`strona.coTo.k${n}`} /></h3>
-                                        <p><T k={`strona.coTo.k${n}o`} /></p>
-                                    </div>
-                                </li>
-                            ))}
-                        </ol>
+                <section className="jak" id="o-nas">
+                    <div className="szer">
+                        <div>
+                            <h2><T k="strona.coTo.tytul" /></h2>
+                            <ol className="kroki">
+                                {[1, 2, 3].map((n) => (
+                                    <li key={n}>
+                                        <div>
+                                            <h3><T k={`strona.coTo.k${n}`} /></h3>
+                                            <p><T k={`strona.coTo.k${n}o`} /></p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ol>
+                            <p className="definicja"><T k="strona.coTo.definicja" /></p>
+                        </div>
+                        <img src="/assets/a/kciuk.webp" alt={pl.strona.coTo.szop} width={560} height={574} loading="lazy" />
                     </div>
                 </section>
 
-                <section className="firmy" id="firmy">
-                    <div className="szer" id="dla-biznesu">
+                <section className="szer firmy" id="firmy">
+                    <div className="karta-firm" id="dla-biznesu">
                         <h2><T k="strona.firmy.tytul" /></h2>
-                        <div className="obok">
-                            <p>{firmy !== null && <><TLiczba k="strona.firmy.licznik" n={firmy} /> </>}<T k="strona.firmy.beta" /></p>
-                            <LinkFirmy className="przycisk limonkowy"><T k="strona.firmy.dodaj" /></LinkFirmy>
-                            <Link className="odsylacz" href="/kontakt/?temat=oferta"><T k="strona.firmy.popraw" /></Link>
-                        </div>
+                        <p className="obietnica"><T k="strona.firmy.beta" /></p>
                         <ul>
-                            {[1, 2, 3].map((n) => <li key={n}><T k={`strona.firmy.p${n}`} /></li>)}
+                            {firmy !== null && <li><TLiczba k="strona.firmy.licznik" n={firmy} /></li>}
+                            {[2, 3].map((n) => <li key={n}><T k={`strona.firmy.p${n}`} /></li>)}
                         </ul>
+                        <LinkFirmy className="przycisk limonkowy"><T k="strona.firmy.dodaj" /></LinkFirmy>
+                        <Link className="odsylacz" href="/kontakt/?temat=oferta"><T k="strona.firmy.popraw" /></Link>
                     </div>
+                    <img src="/assets/a/zaglada.webp" alt="" width={420} height={634} loading="lazy" />
                 </section>
 
                 <section className="szer pytania" id="pytania">
@@ -286,15 +282,8 @@ export default async function Home() {
                         ))}
                     </div>
                 </section>
-
-                <section className="szer final" id="wyprobuj">
-                    <h2><T k="strona.final.tytul" /></h2>
-                    <div>
-                        <p><T k="strona.final.opis" /> <T k="strona.final.wkrotce" /></p>
-                        <LinkAplikacji miejsce="download" className="przycisk"><T k="strona.menu.otworz" /></LinkAplikacji>
-                    </div>
-                </section>
             </main>
+            </Szukanie>
             <Footer />
             <DolnyPasek>
                 <LinkAplikacji miejsce="sticky" className="przycisk">

@@ -25,7 +25,7 @@ export default function DashboardCard({
   return (
     <div
       className={cn(
-        'bg-white brutal-border rounded-card p-6',
+        'bg-white brutal-border rounded-card p-5 md:p-6 shadow-[6px_6px_0_#6C5CE7]',
         'transition-all duration-300',
         className
       )}

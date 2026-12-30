@@ -46,7 +46,7 @@ export default function AuthNavigation({
           {user ? (
             <>
               {(userEmail || user.email) && (
-                <span className="hidden md:block font-normal text-gray-600">{userEmail || user.email}</span>
+                <span className="hidden md:block font-normal px-3">{userEmail || user.email}</span>
               )}
               <button type="button" onClick={handleLogout}>
                 {t('nav.logout')}

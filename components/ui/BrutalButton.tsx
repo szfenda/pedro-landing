@@ -9,10 +9,10 @@ interface BrutalButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: 'bg-pedro-dark border-pedro-dark text-white hover:bg-pedro-purple hover:border-pedro-purple',
-  secondary: 'bg-white border-pedro-dark text-pedro-dark hover:bg-pedro-light',
-  lime: 'bg-pedro-lime border-pedro-lime text-pedro-dark hover:bg-pedro-dark hover:border-pedro-dark hover:text-white',
-  outline: 'bg-transparent border-pedro-dark text-pedro-dark hover:bg-pedro-light',
+  primary: 'bg-pedro-purple text-white hover:bg-[#5746d8]',
+  secondary: 'bg-white text-pedro-dark hover:bg-pedro-lime',
+  lime: 'bg-pedro-lime text-pedro-dark hover:bg-white',
+  outline: 'bg-white text-pedro-dark hover:bg-pedro-lime',
 }
 
 const sizes = {
@@ -29,7 +29,7 @@ const BrutalButton = forwardRef<HTMLButtonElement, BrutalButtonProps>(
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         className={cn(
-          'inline-flex items-center justify-center gap-2 border rounded-button font-bold text-center transition-colors duration-200',
+          'inline-flex items-center justify-center gap-2 border-3 border-pedro-dark rounded-button font-extrabold text-center transition-colors duration-200 shadow-[4px_4px_0_#2D3436]',
           'disabled:opacity-50 disabled:cursor-not-allowed',
           variants[variant],
           sizes[size],
