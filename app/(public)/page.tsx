@@ -14,10 +14,11 @@ import Mapka from '@/components/strona/Mapka'
 import { KafelkiKategorii, PoleSzukania, Szukanie, Wyniki } from '@/components/strona/Szukanie'
 import TelefonZOfertami, { type OfertaTelefonu } from '@/components/strona/TelefonZOfertami'
 import T, { TLiczba } from '@/components/strona/T'
-import { naKarte } from '@/lib/cena'
+import { naKarte, wartosc } from '@/lib/cena'
+import { telefonDnia, zestawDnia } from '@/lib/rotacja'
 import { socialLinks } from '@/lib/assets'
-import { ZWYKLY, okazjaNaDzis, ulozMozaike, wybierzNaGore } from '@/lib/okazje'
-import { findSeason, groupSections, mentionsAlcohol, pickStolenPrices, seasonPromos, warsawDay } from '@/lib/season'
+import { ZWYKLY, okazjaNaDzis, ulozMozaike } from '@/lib/okazje'
+import { findSeason, groupSections, mentionsAlcohol, seasonPromos, warsawDay } from '@/lib/season'
 import { CATEGORIES, CITIES, SITE_URL, buildPages, getFirmCount, getSeoData, type SeoPromo } from '@/lib/seoPromos'
 import { tylkoLekkie } from '@/lib/zdjecia'
 import pl from '@/messages/pl.json'
@@ -55,11 +56,9 @@ const FAQ_LD = {
 }
 const TERMINY = pl.okazje as Record<string, { nazwa?: string; termin?: string }>
 
-/** Oferty na telefon szopa: „X zł zamiast Y zł”, najpierw wskazane w lib/okazje.ts. */
-function naTelefon(promos: SeoPromo[], wskazane: string[]): OfertaTelefonu[] {
-    const ceny = pickStolenPrices(promos, 60)
-    const pierwsze = wskazane.flatMap((id) => ceny.find((c) => c.promo.id.startsWith(id)) ?? [])
-    return [...new Set([...pierwsze, ...ceny])].slice(0, 3).map(({ promo, now, was }) => ({ id: promo.id, teraz: now, bylo: was, tytul: promo.title, firma: promo.businessName }))
+const naTelefon = (p: SeoPromo): OfertaTelefonu => {
+    const v = wartosc(p.discountText)
+    return { id: p.id, teraz: v.duze, bylo: v.stara ?? '', tytul: p.title, firma: p.businessName }
 }
 
 /** Kategorie z mniej niż 3 ofertami nie mają strony; dopisek domyka sumę do licznika miasta. */
@@ -71,7 +70,8 @@ function Reszta({ miasto }: { miasto: { count: number; categories: { count: numb
 export default async function Home() {
     const [data, firmy] = await Promise.all([getSeoData(), getFirmCount()])
     const now = new Date()
-    const okazja = okazjaNaDzis(warsawDay(now), process.env.OKAZJA_PODGLAD)
+    const dzien = warsawDay(now)
+    const okazja = okazjaNaDzis(dzien, process.env.OKAZJA_PODGLAD)
     const sezon = findSeason(okazja.id)
     const wszystkie = data?.promos ?? []
     const bezAlkoholu = wszystkie.filter((p) => !mentionsAlcohol(p))
@@ -80,13 +80,15 @@ export default async function Home() {
     const trwa = sezon && sezonowe.length >= 3 ? sezon : null
     const pula = trwa ? sezonowe : bezAlkoholu
 
-    // oferty na górze: całe Trójmiasto i każde miasto osobno
+    // oferty na górze: nowy zestaw co noc (lib/rotacja.ts), całe Trójmiasto i każde miasto osobno
+    let gora: SeoPromo[] = []
     const miasta = await Promise.all(
         ['', ...CITIES.map((c) => c.slug)].map(async (slug) => {
             const zMiasta = (p: SeoPromo) => !slug || p.citySlug === slug
-            const wybrane = wybierzNaGore(pula.filter(zMiasta), okazja.naGorze, 8)
+            const wybrane = zestawDnia(pula.filter(zMiasta), { dzien, przypiete: okazja.naGorze }).map((w) => w.p)
             // mała okazja: dopełniamy zwykłymi ofertami, żeby siatka nie była pusta
-            if (wybrane.length < 8 && trwa) wybrane.push(...wybierzNaGore(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.includes(p)), [], 8 - wybrane.length))
+            if (wybrane.length < 8 && trwa) wybrane.push(...zestawDnia(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.includes(p)), { dzien, limit: 8 - wybrane.length }).map((w) => w.p))
+            if (!slug) gora = wybrane
             return {
                 slug,
                 liczba: (trwa ? sezonowe : wszystkie).filter(zMiasta).length,
@@ -134,7 +136,7 @@ export default async function Home() {
                         {razem > 0 ? <PoleSzukania /> : <LinkAplikacji miejsce="hero" className="przycisk limonkowy"><T k="strona.menu.otworz" /></LinkAplikacji>}
                     </div>
                     <div className="szop-telefon">
-                        <TelefonZOfertami oferty={naTelefon(pula, okazja.telefon)} />
+                        <TelefonZOfertami oferty={telefonDnia(pula, { dzien, przypiete: okazja.telefon }, gora).map(naTelefon)} />
                     </div>
                 </div>
             </div>
