@@ -722,7 +722,8 @@
         "many": "Na tym kawałku mapy: {count} ofert. Na liście {pokazane}, przybliż, żeby zobaczyć inne."
       },
       "zamiast": "zamiast",
-      "wyczysc": "Wyczyść filtry"
+      "wyczysc": "Wyczyść filtry",
+      "opisBez": "Dotknij ceny albo kropki, żeby zobaczyć ofertę."
     },
     "jezykOfert": "",
     "szukaj": {

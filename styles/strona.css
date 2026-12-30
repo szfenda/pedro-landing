@@ -51,6 +51,7 @@
 .pierwszy { display: grid; grid-template-columns: 58fr 42fr; align-items: center; min-height: min(680px, calc(100svh - 160px)); }
 .haslo { padding: 20px 48px 40px 0; min-width: 0; }
 .pierwszy h1 { font-size: clamp(2.3rem, min(5vw, 8.6vh), 4.75rem); line-height: .99; text-transform: uppercase; text-shadow: 4px 4px 0 var(--atrament); }
+.okazyjna h1 { font-size: clamp(2.1rem, min(4.2vw, 8vh), 4rem); }
 .haslo > p { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; margin: 20px 0 22px; max-width: 34em; font-weight: 500; }
 .szop-telefon { display: flex; justify-content: center; padding-left: 24px; min-width: 0; }
 .szop-sam { width: min(420px, 90%); }
@@ -344,6 +345,7 @@
   .pierwszy { grid-template-columns: 1fr; min-height: 0; }
   .haslo { padding: 6px 0 14px; }
   .pierwszy h1 { font-size: min(8.9vw, 3.3rem); text-shadow: 3px 3px 0 var(--atrament); }
+  .okazyjna .pierwszy h1 { font-size: min(8vw, 3.2rem); }
   .haslo > p { font-size: 16.5px; line-height: 1.4; margin: 10px 0 12px; }
   /* szop niżej i przycięty, żeby pierwsze oferty były już na pierwszym ekranie 375×812 */
   .szop-telefon { margin-inline: calc(var(--bok) * -1); padding: 10px 0 0; height: clamp(150px, 21svh, 230px); overflow: hidden; border-top: var(--ramka); background: radial-gradient(circle at 8% 105%, transparent 34px, #ffffff2e 35px 64px, transparent 65px), radial-gradient(circle at 94% 12%, transparent 26px, #CCFF0073 27px 52px, transparent 53px), radial-gradient(circle at 78% 110%, #CCFF004d 40px, transparent 41px), var(--kolor); }

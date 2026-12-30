@@ -16,10 +16,10 @@ import TelefonZOfertami, { type OfertaTelefonu } from '@/components/strona/Telef
 import T, { TLiczba } from '@/components/strona/T'
 import { naKarte } from '@/lib/cena'
 import { socialLinks } from '@/lib/assets'
-import { okazjaNaDzis, ulozMozaike, wybierzNaGore } from '@/lib/okazje'
+import { ZWYKLY, okazjaNaDzis, ulozMozaike, wybierzNaGore } from '@/lib/okazje'
 import { findSeason, groupSections, mentionsAlcohol, pickStolenPrices, seasonPromos, warsawDay } from '@/lib/season'
 import { CATEGORIES, CITIES, SITE_URL, buildPages, getFirmCount, getSeoData, type SeoPromo } from '@/lib/seoPromos'
-import { MAX_NA_GORZE, tylkoLekkie } from '@/lib/zdjecia'
+import { tylkoLekkie } from '@/lib/zdjecia'
 import pl from '@/messages/pl.json'
 
 // T-089: dane z dziennej kopii; przelicza cron (rano i po północy), 48 h to tylko zapas
@@ -90,7 +90,7 @@ export default async function Home() {
             return {
                 slug,
                 liczba: (trwa ? sezonowe : wszystkie).filter(zMiasta).length,
-                oferty: ulozMozaike((await tylkoLekkie(wybrane, MAX_NA_GORZE)).map(naKarte)),
+                oferty: ulozMozaike((await tylkoLekkie(wybrane)).map(naKarte)),
             }
         })
     )
@@ -103,7 +103,10 @@ export default async function Home() {
         const cel = (strony?.cities ?? []).flatMap((m) => m.categories.filter((k) => k.path.endsWith(`/${c.slug}/`))).sort((a, b) => b.count - a.count)[0]
         return liczba && cel ? [{ id: c.id, liczba, href: cel.path }] : []
     })
-    const { kolor, na, jasny, tusz } = okazja.barwy
+    const grupy = trwa
+        ? await Promise.all(groupSections(sezonowe, trwa).map(async (s) => ({ id: s.id, liczba: s.promos.length, oferty: (await tylkoLekkie(s.promos.slice(0, 10))).map(naKarte) })))
+        : []
+    const { kolor, na, jasny, tusz } = (trwa ? okazja : ZWYKLY).barwy
     const barwy = { '--kolor': kolor, '--na': na, '--jasny': jasny, '--tusz': tusz } as CSSProperties
     const id = trwa ? okazja.id : 'zwykly'
 
@@ -165,7 +168,7 @@ export default async function Home() {
                         id={okazja.id}
                         strona={trwa.path}
                         liczba={sezonowe.length}
-                        grupy={groupSections(sezonowe, trwa).map((s) => ({ id: s.id, liczba: s.promos.length, oferty: s.promos.slice(0, 10).map(naKarte) }))}
+                        grupy={grupy}
                     />
                 ) : (
                     strony && strony.occasions.length > 0 && (

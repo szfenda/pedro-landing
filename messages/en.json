@@ -722,7 +722,8 @@
         "many": "{count} offers in this part of the map. {pokazane} are listed, zoom in to see others."
       },
       "zamiast": "instead of",
-      "wyczysc": "Clear filters"
+      "wyczysc": "Clear filters",
+      "opisBez": "Tap a price or a dot to see the offer."
     },
     "jezykOfert": "Offers are in Polish.",
     "szukaj": {

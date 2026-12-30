@@ -27,7 +27,7 @@ export default async function MapaPage() {
             <main className="strona">
                 <MapaOfert okazje={strony?.occasions.map((o) => ({ slug: o.path.split('/')[3], label: o.label })) ?? []}>
                     <h1><T k="strona.mapa.tytul" /></h1>
-                    <p>{data && <><TLiczba k="strona.promocje" n={data.promos.length} /> </>}<T k="strona.mapa.opis" /></p>
+                    <p>{data ? <><TLiczba k="strona.promocje" n={data.promos.length} /> <T k="strona.mapa.opis" /></> : <T k="strona.mapa.opisBez" />}</p>
                 </MapaOfert>
                 {strony && (
                     <section className="gdzie" id="lista">
