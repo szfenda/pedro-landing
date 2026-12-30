@@ -21,7 +21,7 @@ export default function Mapka({ promos }: { promos: SeoPromo[] }) {
         // co 3 punkty siatki: gęsto położone oferty rysujemy raz
         punkty.add(`${Math.round(x / 3) * 3} ${Math.round(y / 3) * 3}`)
         const v = wartosc(p.discountText).duze
-        if (ceny.length < 6 && /^\d{1,2} zł$/.test(v) && !p.residentCard && x > 60 && x < MAPKA.w - 60 && y > 80 && y < MAPKA.h - 40 && ceny.every((c) => Math.abs(c.x - x) > 110 || Math.abs(c.y - y) > 60) && PODPISY.every(([a, b]) => Math.abs(a - x) > 120 || y - 60 > b || y < b - 30)) {
+        if (ceny.length < 6 && /^[1-9]\d? zł$/.test(v) && !p.residentCard && x > 60 && x < MAPKA.w - 60 && y > 80 && y < MAPKA.h - 40 && ceny.every((c) => Math.abs(c.x - x) > 110 || Math.abs(c.y - y) > 60) && PODPISY.every(([a, b]) => Math.abs(a - x) > 120 || y - 60 > b || y < b - 30)) {
             ceny.push({ x, y, tekst: v })
         }
     }
