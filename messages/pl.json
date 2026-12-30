@@ -227,9 +227,9 @@
     }
   },
   "dashboard": {
-    "title": "Dashboard biznesu",
-    "subtitle": "Przegląd Twojego biznesu w PEDRO",
-    "loading": "Ładowanie dashboardu...",
+    "title": "Panel firmy",
+    "subtitle": "Dane firmy, konto i rozliczenia. Oferty dodajesz w aplikacji.",
+    "loading": "Wczytuję panel...",
     "loadingSubtitle": "Pobieramy dane Twojego biznesu",
     "noBusinessTitle": "Nie znaleziono biznesu",
     "noBusinessSubtitle": "Nie masz jeszcze zarejestrowanego biznesu.",
@@ -251,7 +251,7 @@
       "title": "Rozliczenia",
       "manage": "Zarządzaj",
       "currentPlan": "Aktualny plan:",
-      "ppuStatus": "Status PPU:",
+      "ppuStatus": "Płatność za kupony:",
       "thisMonth": "Ten miesiąc:",
       "redeemedCoupons": "Wykorzystane kupony:",
       "totalAmount": "Łączna kwota:",
@@ -261,7 +261,7 @@
       "title": "Zarządzanie ofertami",
       "openApp": "Otwórz app",
       "mobileNotice": "Oferty i kupony dodasz w aplikacji PEDRO — działa w przeglądarce",
-      "webNotice": "Panel webowy służy tylko do onboardingu i rozliczeń. Wszystkie funkcje produktowe są w aplikacji.",
+      "webNotice": "Na tej stronie zmienisz dane firmy i sprawdzisz rozliczenia. Oferty, kupony i statystyki są w aplikacji.",
       "createPromo": "Tworzenie promocji",
       "manageCoupons": "Zarządzanie kuponami",
       "salesStats": "Statystyki sprzedaży",
@@ -285,23 +285,30 @@
       "clients": "Znajdują Twoje promocje w aplikacji",
       "clientsLabel": "3. Klienci:"
     },
-    "support": "Masz pytania? Skontaktuj się z nami:"
+    "support": "Masz pytania? Skontaktuj się z nami:",
+    "nowa": {
+      "tytul": "Firma dodana. Co teraz?",
+      "krok1": "Potwierdź e-mail: kliknij link w wiadomości od PEDRO.",
+      "krok1ok": "E-mail potwierdzony.",
+      "krok2": "Dodaj pierwszą ofertę w aplikacji. Zobaczą ją klienci z okolicy.",
+      "dodaj": "Dodaj pierwszą ofertę"
+    }
   },
   "billingPage": {
-    "paymentsFrozen": "W fazie beta korzystasz bezpłatnie — płatności (Pay-per-Use) są na razie wyłączone. Damy znać z wyprzedzeniem, zanim cokolwiek się zmieni.",
+    "paymentsFrozen": "W fazie beta korzystasz bezpłatnie. Płatności za wykorzystane kupony są na razie wyłączone. Damy znać z wyprzedzeniem, zanim cokolwiek się zmieni.",
     "betaTrialOne": "Faza beta — bezpłatnie do {date} (został {days} dzień)",
     "betaTrial": "Faza beta — bezpłatnie do {date} (zostało {days} dni)",
     "title": "Rozliczenia i płatności",
     "subtitle": "Zarządzaj swoim planem płatności i śledź wykorzystanie kuponów.",
     "loading": "Ładowanie danych...",
     "loadingSubtitle": "Pobieramy informacje o Twoim koncie",
-    "paymentSuccess": "Płatność została pomyślnie skonfigurowana! Twój plan PPU jest teraz aktywny.",
+    "paymentSuccess": "Płatność została skonfigurowana. Plan „płatność za kupony” jest aktywny.",
     "paymentCanceled": "Płatność została anulowana. Możesz spróbować ponownie.",
     "billingSupport": "Masz pytania dotyczące rozliczeń? Skontaktuj się z nami:",
     "accountStatus": "Status konta",
-    "ppuActive": "PPU Aktywne",
-    "betaFree": "Beta Free",
-    "payPerUse": "Pay-per-Use",
+    "ppuActive": "Płatność za kupony aktywna",
+    "betaFree": "Beta, bezpłatnie",
+    "payPerUse": "Płatność za kupony",
     "ppuDescription": "Płacisz tylko za wykorzystane kupony",
     "betaDescription": "Bezpłatny dostęp w fazie beta",
     "addPromo": "Dodawanie promocji",
@@ -312,12 +319,12 @@
     "redeemedCoupons": "Wykorzystane kupony",
     "totalAmount": "Łączna kwota",
     "managePlan": "Zarządzanie planem",
-    "activatePPU": "Aktywuj PPU →",
-    "activatePPUDescription": "Aktywuj Pay-per-Use, aby płacić tylko za wykorzystane kupony.",
+    "activatePPU": "Włącz płatność za kupony →",
+    "activatePPUDescription": "Płacisz tylko za wykorzystane kupony.",
     "managePayment": "Zarządzaj płatnością",
     "managePaymentDescription": "Zarządzaj swoim planem, metodami płatności i fakturami.",
     "downloadInvoice": "Pobierz fakturę",
-    "webPanelInfo": "Panel webowy = onboarding + billing",
+    "webPanelInfo": "Na tej stronie: dane firmy i rozliczenia.",
     "mobileAppInfo": "Oferty i kupony dodasz w aplikacji PEDRO — działa w przeglądarce.",
     "goToApp": "Przejdź do aplikacji",
     "checkoutError": "Wystąpił błąd podczas tworzenia sesji płatności. Spróbuj ponownie.",
@@ -418,7 +425,7 @@
   },
   "businessSettings": {
     "noBusinessTitle": "Nie masz zarejestrowanego biznesu",
-    "noBusinessDescription": "Zarejestruj swój biznes, aby uzyskać dostęp do dashboardu i funkcji płatności.",
+    "noBusinessDescription": "Dodaj firmę, żeby zobaczyć jej panel.",
     "addBusiness": "Dodaj biznes",
     "companyName": "Nazwa firmy",
     "nip": "NIP",
@@ -428,17 +435,17 @@
     "city": "Miasto",
     "active": "Aktywne",
     "inactive": "Nieaktywne",
-    "ppuActive": "PPU Aktywne",
-    "betaFree": "Beta Free",
+    "ppuActive": "Płatność za kupony aktywna",
+    "betaFree": "Beta, bezpłatnie",
     "verificationPending": "Weryfikacja w toku",
     "businessDescription": "Opis biznesu",
     "editBusiness": "Edytuj dane biznesu",
-    "goToDashboard": "Przejdź do dashboardu",
+    "goToDashboard": "Przejdź do panelu firmy",
     "infoTitle": "Informacje",
     "info1": "Dane biznesu można edytować w dowolnym momencie",
     "info2": "Zmiany w danych mogą wymagać ponownej weryfikacji",
     "info3": "Promocje i kupony dodajesz w aplikacji PEDRO: app.pedro.app (działa w przeglądarce)",
-    "info4": "Rozliczenia i faktury dostępne w sekcji \"Billing\""
+    "info4": "Rozliczenia i faktury są w części „Rozliczenia”"
   },
   "dangerZone": {
     "deleteBusiness": "Usuń biznes",
@@ -568,7 +575,8 @@
       "jezykSkrot": "EN",
       "rozwin": "Otwórz menu",
       "zwin": "Zamknij menu",
-      "start": "PEDRO, strona główna"
+      "start": "PEDRO, strona główna",
+      "otworzKrotko": "Aplikacja"
     },
     "zKarta": "Potrzebna {karta}",
     "doDnia": "do {data}",
@@ -588,7 +596,7 @@
       "opisBezLiczby": "Promocje lokalnych firm z Gdańska, Gdyni, Sopotu i okolic. Za darmo, bez konta.",
       "wszystkie": "Zobacz wszystkie oferty",
       "miasto": "Wybierz miasto",
-      "naDzis": "Oferty na dziś",
+      "naDzis": "Wybrane promocje",
       "dolny": {
         "one": "Zobacz ofertę",
         "few": "Zobacz wszystkie {count} oferty",
@@ -607,7 +615,7 @@
       "dochodza": "Nowe oferty dochodzą na bieżąco."
     },
     "rubryki": {
-      "tytul": "Dziś w każdej kategorii"
+      "tytul": "Promocje w każdej kategorii"
     },
     "gdzie": {
       "tytul": "Wybierz miasto",
@@ -615,7 +623,7 @@
     },
     "coTo": {
       "tytul": "Co to jest PEDRO",
-      "definicja": "PEDRO to darmowa strona i aplikacja z aktualnymi promocjami lokalnych firm z Gdańska, Gdyni, Sopotu i okolic. Zbieramy je ze stron i ogłoszeń firm, sprawdzamy codziennie i usuwamy, gdy się kończą.",
+      "definicja": "PEDRO to darmowa strona i aplikacja z aktualnymi promocjami lokalnych firm z Gdańska, Gdyni, Sopotu i okolic. Zbieramy je ze stron i ogłoszeń firm i regularnie sprawdzamy. Datę sprawdzenia znajdziesz przy każdej ofercie.",
       "szop": "Szop Pedro w fioletowej bluzie z kapturem",
       "k1": "Wybierz miasto albo okazję",
       "k1o": "Oferty z okolicy zobaczysz na liście albo na mapie.",
@@ -632,10 +640,10 @@
         "many": "W PEDRO są dziś promocje {count} firm."
       },
       "beta": "W becie bezpłatnie, bez zobowiązań.",
-      "dodaj": "Dodaj swoją firmę",
+      "dodaj": "Dodaj promocję firmy",
       "popraw": "Twoja promocja już tu jest? Popraw ją lub usuń",
       "p1": "Oferta trafia do ludzi, którzy szukają czegoś w okolicy.",
-      "p2": "Dodanie promocji w panelu zajmuje około 2 minut.",
+      "p2": "Zakładasz konto, podajesz dane firmy i dodajesz ofertę w aplikacji.",
       "p3": "Możesz dać klientom kupon z kodem QR i widzieć, ile osób z niego skorzystało."
     },
     "faq": {
@@ -651,7 +659,7 @@
       "q5": "Jak skorzystać z promocji?",
       "a5": "Otwórz ofertę, sprawdź warunki i pokaż się w firmie albo wejdź na jej stronę. Kupon z kodem QR mają tylko oferty dodane przez firmy w PEDRO.",
       "q6": "Jak dodać, poprawić lub usunąć promocję firmy?",
-      "a6": "Załóż konto firmy i dodaj promocję w panelu, w becie bezpłatnie. Żeby poprawić lub usunąć ofertę, którą znaleźliśmy sami, napisz na kontakt@pedro.app."
+      "a6": "Załóż konto, podaj dane firmy i dodaj promocję w aplikacji, w becie bezpłatnie. Żeby poprawić lub usunąć ofertę, którą znaleźliśmy sami, napisz na kontakt@pedro.app i podaj nazwę oferty albo link."
     },
     "final": {
       "tytul": "Wszystkie oferty w Twoim telefonie",
@@ -705,7 +713,8 @@
         "many": "Pokazujemy {pokazane} z {count} ofert. Przybliż mapę."
       },
       "zamiast": "zamiast"
-    }
+    },
+    "jezykOfert": ""
   },
   "okazje": {
     "zwykly": {

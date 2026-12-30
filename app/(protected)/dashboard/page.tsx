@@ -13,7 +13,7 @@ import BrutalButton from '@/components/ui/BrutalButton'
 import BrutalAlert from '@/components/ui/BrutalAlert'
 import { useTranslation } from '@/lib/i18n-context'
 import { betaTrialInfo } from '@/lib/betaLimits'
-import { openWebApp } from '@/lib/appLink'
+import { openWebApp, type WebAppNext } from '@/lib/appLink'
 
 export default function DashboardPage() {
   const { t } = useTranslation()
@@ -92,10 +92,13 @@ export default function DashboardPage() {
 
   // T-058: do app.pedro.app z zachowaniem logowania (panel partnera)
   const [openingApp, setOpeningApp] = useState(false)
-  const handleGoToApp = async () => {
+  // T-172: tuż po dodaniu firmy pokazujemy, co dalej
+  const [nowa, setNowa] = useState(false)
+  useEffect(() => setNowa(new URLSearchParams(window.location.search).has('nowa')), [])
+  const handleGoToApp = async (next: WebAppNext = '/partner/dashboard') => {
     if (openingApp) return
     setOpeningApp(true)
-    await openWebApp('dashboard', '/partner/dashboard')
+    await openWebApp('dashboard', next)
     // Przy przejściu strona się zmienia; gdyby nie — odblokowujemy przycisk
     setOpeningApp(false)
   }
@@ -178,6 +181,21 @@ export default function DashboardPage() {
           {/* T-099: potwierdzenie e-maila (link) — bez tego firma nie dodaje ofert */}
           <EmailVerifyNotice partner={partner} />
 
+          {nowa && (
+            <section className="bg-pedro-lime rounded-card p-6 mb-8 text-pedro-dark" aria-labelledby="co-teraz">
+              <h2 id="co-teraz" className="text-2xl font-extrabold mb-3">{t('dashboard.nowa.tytul')}</h2>
+              <ol className="list-decimal pl-5 space-y-1.5 font-medium">
+                <li>{t(isVerified ? 'dashboard.nowa.krok1ok' : 'dashboard.nowa.krok1')}</li>
+                <li>{t('dashboard.nowa.krok2')}</li>
+              </ol>
+              {isVerified && (
+                <BrutalButton variant="primary" size="md" className="mt-4" loading={openingApp} onClick={() => handleGoToApp('/partner/create-offer')}>
+                  {t('dashboard.nowa.dodaj')}
+                </BrutalButton>
+              )}
+            </section>
+          )}
+
           {/* Company Header */}
           <div className="bg-white rounded-card brutal-border p-6 mb-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -209,7 +227,7 @@ export default function DashboardPage() {
                           : 'bg-gray-200 text-gray-700'
                       }`}
                     >
-                      {isPPUActive ? 'PPU' : t('billingPage.betaFree')}
+                      {isPPUActive ? t('billingPage.payPerUse') : t('billingPage.betaFree')}
                     </span>
                   </div>
                 </div>
@@ -358,7 +376,7 @@ export default function DashboardPage() {
                 <BrutalButton
                   variant="lime"
                   size="sm"
-                  onClick={handleGoToApp}
+                  onClick={() => handleGoToApp()}
                   loading={openingApp}
                 >
                   {t('dashboard.offers.openApp')}
@@ -392,7 +410,7 @@ export default function DashboardPage() {
                   <BrutalButton
                     variant="primary"
                     size="md"
-                    onClick={handleGoToApp}
+                    onClick={() => handleGoToApp()}
                     loading={openingApp}
                     className="w-full"
                   >

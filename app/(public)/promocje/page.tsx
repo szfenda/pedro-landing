@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return seoMetadata(
         '/promocje/',
         'Promocje w Trójmieście — Gdańsk, Gdynia, Sopot | PEDRO',
-        `${n} aktualnych promocji lokalnych firm z Gdańska, Gdyni, Sopotu i okolic: restauracje, uroda, sport, zakupy i więcej. Sprawdzane codziennie przez PEDRO.`
+        `${n} aktualnych promocji lokalnych firm z Gdańska, Gdyni, Sopotu i okolic: restauracje, uroda, sport, zakupy i więcej. Sprawdzamy je regularnie, data jest przy każdej ofercie.`
     )
 }
 
@@ -27,7 +27,7 @@ export default async function PromocjePage() {
             <Breadcrumbs items={[{ label: 'PEDRO', href: '/' }, { label: 'Promocje' }]} />
             <SeoHeader
                 title="Promocje w Trójmieście"
-                intro="Aktualne promocje lokalnych firm z Gdańska, Gdyni, Sopotu i okolic, zebrane z ich stron i sprawdzane codziennie przez PEDRO. Wybierz miasto i kategorię."
+                intro="Aktualne promocje lokalnych firm z Gdańska, Gdyni, Sopotu i okolic, zebrane z ich stron. Sprawdzamy je regularnie, datę znajdziesz przy każdej ofercie. Wybierz miasto i kategorię."
                 count={data.promos.length}
                 updatedAt={data.updatedAt}
                 campaign="spis"

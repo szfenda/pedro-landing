@@ -227,9 +227,9 @@
     }
   },
   "dashboard": {
-    "title": "Business dashboard",
-    "subtitle": "Overview of your business on PEDRO",
-    "loading": "Loading dashboard...",
+    "title": "Business panel",
+    "subtitle": "Business details, account and billing. You add offers in the app.",
+    "loading": "Loading your panel...",
     "loadingSubtitle": "Fetching your business data",
     "noBusinessTitle": "Business not found",
     "noBusinessSubtitle": "You don't have a registered business yet.",
@@ -251,7 +251,7 @@
       "title": "Billing",
       "manage": "Manage",
       "currentPlan": "Current plan:",
-      "ppuStatus": "PPU status:",
+      "ppuStatus": "Pay per coupon:",
       "thisMonth": "This month:",
       "redeemedCoupons": "Redeemed coupons:",
       "totalAmount": "Total amount:",
@@ -261,7 +261,7 @@
       "title": "Offer management",
       "openApp": "Open app",
       "mobileNotice": "Add offers and coupons in the PEDRO app — it works in your browser",
-      "webNotice": "The web panel is only for onboarding and billing. All product features are in the app.",
+      "webNotice": "On this website you edit your business details and check billing. Offers, coupons and statistics are in the app.",
       "createPromo": "Create promotions",
       "manageCoupons": "Manage coupons",
       "salesStats": "Sales statistics",
@@ -285,23 +285,30 @@
       "clients": "Find your deals in the app",
       "clientsLabel": "3. Customers:"
     },
-    "support": "Have questions? Contact us:"
+    "support": "Have questions? Contact us:",
+    "nowa": {
+      "tytul": "Business added. What next?",
+      "krok1": "Confirm your email: click the link in the message from PEDRO.",
+      "krok1ok": "Email confirmed.",
+      "krok2": "Add your first offer in the app. People nearby will see it.",
+      "dodaj": "Add your first offer"
+    }
   },
   "billingPage": {
-    "paymentsFrozen": "During the beta you use PEDRO for free — payments (Pay-per-Use) are switched off for now. We will let you know well in advance before anything changes.",
+    "paymentsFrozen": "During the beta you use PEDRO for free. Payments for redeemed coupons are switched off for now. We will let you know well in advance before anything changes.",
     "betaTrialOne": "Beta — free until {date} ({days} day left)",
     "betaTrial": "Beta — free until {date} ({days} days left)",
     "title": "Billing & payments",
     "subtitle": "Manage your payment plan and track coupon usage.",
     "loading": "Loading data...",
     "loadingSubtitle": "Fetching your account information",
-    "paymentSuccess": "Payment has been successfully configured! Your PPU plan is now active.",
+    "paymentSuccess": "Payment is set up. Your pay-per-coupon plan is active.",
     "paymentCanceled": "Payment was canceled. You can try again.",
     "billingSupport": "Have billing questions? Contact us:",
     "accountStatus": "Account status",
-    "ppuActive": "PPU Active",
-    "betaFree": "Beta Free",
-    "payPerUse": "Pay-per-Use",
+    "ppuActive": "Pay per coupon active",
+    "betaFree": "Beta, free",
+    "payPerUse": "Pay per coupon",
     "ppuDescription": "You only pay for redeemed coupons",
     "betaDescription": "Free access during beta phase",
     "addPromo": "Add promotions",
@@ -312,12 +319,12 @@
     "redeemedCoupons": "Redeemed coupons",
     "totalAmount": "Total amount",
     "managePlan": "Plan management",
-    "activatePPU": "Activate PPU →",
-    "activatePPUDescription": "Activate Pay-per-Use to only pay for redeemed coupons.",
+    "activatePPU": "Turn on pay per coupon →",
+    "activatePPUDescription": "You only pay for redeemed coupons.",
     "managePayment": "Manage payment",
     "managePaymentDescription": "Manage your plan, payment methods, and invoices.",
     "downloadInvoice": "Download invoice",
-    "webPanelInfo": "Web panel = onboarding + billing",
+    "webPanelInfo": "On this website: business details and billing.",
     "mobileAppInfo": "Add offers and coupons in the PEDRO app — it works in your browser.",
     "goToApp": "Go to app",
     "checkoutError": "An error occurred while creating the payment session. Please try again.",
@@ -418,7 +425,7 @@
   },
   "businessSettings": {
     "noBusinessTitle": "No registered business",
-    "noBusinessDescription": "Register your business to access the dashboard and payment features.",
+    "noBusinessDescription": "Add your business to see its panel.",
     "addBusiness": "Add business",
     "companyName": "Company name",
     "nip": "Tax ID",
@@ -428,17 +435,17 @@
     "city": "City",
     "active": "Active",
     "inactive": "Inactive",
-    "ppuActive": "PPU Active",
-    "betaFree": "Beta Free",
+    "ppuActive": "Pay per coupon active",
+    "betaFree": "Beta, free",
     "verificationPending": "Verification pending",
     "businessDescription": "Business description",
     "editBusiness": "Edit business data",
-    "goToDashboard": "Go to dashboard",
+    "goToDashboard": "Go to business panel",
     "infoTitle": "Information",
     "info1": "Business data can be edited at any time",
     "info2": "Data changes may require re-verification",
     "info3": "You add promotions and coupons in the PEDRO app: app.pedro.app (runs in your browser)",
-    "info4": "Billing and invoices available in the \"Billing\" section"
+    "info4": "Billing and invoices are in the “Billing” section"
   },
   "dangerZone": {
     "deleteBusiness": "Delete business",
@@ -568,7 +575,8 @@
       "jezykSkrot": "PL",
       "rozwin": "Open menu",
       "zwin": "Close menu",
-      "start": "PEDRO, home page"
+      "start": "PEDRO, home page",
+      "otworzKrotko": "App"
     },
     "zKarta": "Requires {karta}",
     "doDnia": "until {data}",
@@ -588,7 +596,7 @@
       "opisBezLiczby": "Deals from local businesses in Gdańsk, Gdynia, Sopot and nearby. Free, no account needed.",
       "wszystkie": "See all offers",
       "miasto": "Choose a city",
-      "naDzis": "Today’s offers",
+      "naDzis": "Selected deals",
       "dolny": {
         "one": "See the offer",
         "few": "See all {count} offers",
@@ -607,7 +615,7 @@
       "dochodza": "New offers are added all the time."
     },
     "rubryki": {
-      "tytul": "Today in every category"
+      "tytul": "Deals in every category"
     },
     "gdzie": {
       "tytul": "Choose a city",
@@ -615,7 +623,7 @@
     },
     "coTo": {
       "tytul": "What is PEDRO",
-      "definicja": "PEDRO is a free website and app with current deals from local businesses in Gdańsk, Gdynia, Sopot and nearby. We collect them from the businesses’ own pages, check them daily and remove them when they end.",
+      "definicja": "PEDRO is a free website and app with current deals from local businesses in Gdańsk, Gdynia, Sopot and nearby. We collect them from the businesses’ own pages and check them regularly. Each offer shows the date we last checked it.",
       "szop": "Pedro the raccoon in a purple hoodie",
       "k1": "Choose a city or an occasion",
       "k1o": "See local offers on a list or on the map.",
@@ -632,10 +640,10 @@
         "many": "PEDRO shows deals from {count} businesses today."
       },
       "beta": "Free during beta, no commitment.",
-      "dodaj": "Add your business",
+      "dodaj": "Add your business deal",
       "popraw": "Is your deal already here? Correct or remove it",
       "p1": "Your offer reaches people looking for something nearby.",
-      "p2": "Adding a deal in the panel takes about 2 minutes.",
+      "p2": "Create an account, enter your business details and add the offer in the app.",
       "p3": "You can give customers a QR coupon and see how many people used it."
     },
     "faq": {
@@ -651,7 +659,7 @@
       "q5": "How do I use a deal?",
       "a5": "Open the offer, check the terms and go to the business or its website. Only offers added by businesses in PEDRO have a QR coupon.",
       "q6": "How do I add, correct or remove a business deal?",
-      "a6": "Create a business account and add your deal in the panel, free during beta. To correct or remove an offer we found ourselves, write to kontakt@pedro.app."
+      "a6": "Create an account, enter your business details and add your deal in the app, free during the beta. To correct or remove an offer we found ourselves, write to kontakt@pedro.app with the offer name or link."
     },
     "final": {
       "tytul": "Every offer on your phone",
@@ -705,7 +713,8 @@
         "many": "Showing {pokazane} of {count} offers. Zoom in."
       },
       "zamiast": "instead of"
-    }
+    },
+    "jezykOfert": "Offers are in Polish."
   },
   "okazje": {
     "zwykly": {

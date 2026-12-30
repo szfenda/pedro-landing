@@ -205,8 +205,8 @@ export default function BusinessForm({
         onSubmitProp(data)
       }
 
-      // Redirect to billing
-      router.push('/billing')
+      // T-172: panel z następnym krokiem zamiast rozliczeń
+      router.push('/dashboard/?nowa=1')
     } catch (error: any) {
       console.error('Error saving business:', error)
       setError(t('business.form.saveError'))
