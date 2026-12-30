@@ -211,7 +211,7 @@ function zPaczki(paczka: Paczka): SeoData {
             imageUrl: f.imageKind === 'photo' && str(f.imageUrl).startsWith('https://') ? str(f.imageUrl) : null,
             geo:
                 typeof f.latitude === 'number' && typeof f.longitude === 'number'
-                    ? [Number(f.longitude.toFixed(3)), Number(f.latitude.toFixed(3))]
+                    ? [Number(f.longitude.toFixed(4)), Number(f.latitude.toFixed(4))]
                     : null,
         })
     }

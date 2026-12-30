@@ -6,7 +6,7 @@ import { OCCASIONS, getSeoData, promosForOccasion } from '@/lib/seoPromos'
 
 /**
  * T-165: oferty na /mapa/. Ta sama dzienna kopia co strony /promocje/ (bez nowych odczytów bazy),
- * odświeżana tymi samymi cronami. Położenie zaokrąglone do ok. 100 m.
+ * odświeżana tymi samymi cronami. Położenie zaokrąglone do ok. 10 m, żeby na mapie z ulicami oferta stała przy swoim domu.
  */
 export const dynamic = 'force-static'
 export const revalidate = 172800

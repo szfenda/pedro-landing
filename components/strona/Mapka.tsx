@@ -1,16 +1,16 @@
 import { bezSierot, wartosc } from '@/lib/cena'
-import { MAPKA, naMapke } from '@/lib/mapka'
+import { MAPKA, naMapke } from '@/lib/mapaRzut'
 import type { SeoPromo } from '@/lib/seoPromos'
 
 const NAPISY: [string, number, number][] = [
-    ['Gdynia', 18.41, 54.512],
-    ['Sopot', 18.44, 54.436],
-    ['Gdańsk', 18.5, 54.326],
+    ['Gdynia', 18.585, 54.522],
+    ['Sopot', 18.6, 54.452],
+    ['Gdańsk', 18.615, 54.322],
 ]
 
 const PODPISY = NAPISY.map(([, x, y]) => naMapke(x, y)).map(([x, y]) => [x + 45, y] as const)
 
-/** Obrazek mapy na głównej: lekkie tło z linią brzegową, kropki ofert jedną ścieżką i kilka prawdziwych cen. */
+/** Obrazek mapy na głównej: gotowe tło z ulicami (scripts/grafiki/mapka.mjs), bez biblioteki map, kropki ofert jedną ścieżką i kilka prawdziwych cen. */
 export default function Mapka({ promos }: { promos: SeoPromo[] }) {
     const punkty = new Set<string>()
     const ceny: { x: number; y: number; tekst: string }[] = []
@@ -27,7 +27,7 @@ export default function Mapka({ promos }: { promos: SeoPromo[] }) {
     }
     return (
         <div className="mapka-obraz">
-            <img src="/assets/a/mapa.svg" alt="" width={MAPKA.w} height={MAPKA.h} loading="lazy" />
+            <img src="/assets/a/mapa.webp" alt="" width={MAPKA.w} height={MAPKA.h} loading="lazy" />
             <svg viewBox={`0 0 ${MAPKA.w} ${MAPKA.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <path d={[...punkty].map((p) => `M${p}h0`).join('')} fill="none" stroke="#6C5CE7" strokeOpacity=".75" strokeWidth="9" strokeLinecap="round" />
                 {NAPISY.map(([n, x, y]) => {
@@ -45,7 +45,7 @@ export default function Mapka({ promos }: { promos: SeoPromo[] }) {
                     )
                 })}
             </svg>
-            <small>© OpenStreetMap</small>
+            <small>© OpenMapTiles © OpenStreetMap</small>
         </div>
     )
 }

@@ -699,16 +699,22 @@
     },
     "mapa": {
       "tytul": "Mapa promocji w Trójmieście",
-      "opis": "na mapie. Dotknij ceny albo kropki, żeby zobaczyć ofertę.",
+      "opis": "na mapie. Dotknij ceny albo kółka z liczbą ofert.",
       "kategoria": "Kategoria",
       "okazja": "Okazja",
       "wszystkieKat": "Kategorie",
       "wszystkieOk": "Okazje",
       "pusto": "Nie ma tu ofert dla wybranych filtrów.",
+      "razem": {"one": "{count} oferta w tym miejscu.", "few": "{count} oferty w tym miejscu.", "many": "{count} ofert w tym miejscu."},
+      "grupa": {"one": "{count} oferta, przybliż", "few": "{count} oferty, przybliż", "many": "{count} ofert, przybliż"},
+      "cala": "Pokaż wszystkie",
+      "powieksz": "Duża mapa",
+      "zamknij": "Zamknij",
+      "dwaPalce": "Mapę przesuwasz dwoma palcami",
       "wczytuje": "Wczytuję oferty…",
       "blad": "Nie udało się wczytać mapy. Listy ofert są niżej.",
       "jeszcze": "Spróbuj ponownie",
-      "legenda": "Jedna kropka to jedna oferta",
+      "legenda": "Liczba w kółku mówi, ile ofert jest w okolicy",
       "przyblizone": "Położenie przybliżone, dokładny adres jest w ofercie.",
       "linia": "Linia brzegowa: ©",
       "przybliz": "Przybliż",
@@ -724,7 +730,7 @@
       },
       "zamiast": "zamiast",
       "wyczysc": "Wyczyść filtry",
-      "opisBez": "Dotknij ceny albo kropki, żeby zobaczyć ofertę."
+      "opisBez": "Dotknij ceny albo kółka z liczbą ofert."
     },
     "jezykOfert": "",
     "szukaj": {

@@ -699,16 +699,22 @@
     },
     "mapa": {
       "tytul": "Map of deals in Tricity",
-      "opis": "on the map. Tap a price or a dot to see the offer.",
+      "opis": "on the map. Tap a price or a circle with the number of offers.",
       "kategoria": "Category",
       "okazja": "Occasion",
       "wszystkieKat": "Categories",
       "wszystkieOk": "Occasions",
       "pusto": "No offers here for the selected filters.",
+      "razem": {"one": "{count} offer in this spot.", "few": "{count} offers in this spot.", "many": "{count} offers in this spot."},
+      "grupa": {"one": "{count} offer, zoom in", "few": "{count} offers, zoom in", "many": "{count} offers, zoom in"},
+      "cala": "Show all",
+      "powieksz": "Large map",
+      "zamknij": "Close",
+      "dwaPalce": "Use two fingers to move the map",
       "wczytuje": "Loading offers…",
       "blad": "The map could not be loaded. Offer lists are below.",
       "jeszcze": "Try again",
-      "legenda": "One dot is one offer",
+      "legenda": "The number in a circle is how many offers are nearby",
       "przyblizone": "Locations are approximate, the exact address is in the offer.",
       "linia": "Coastline: ©",
       "przybliz": "Zoom in",
@@ -724,7 +730,7 @@
       },
       "zamiast": "instead of",
       "wyczysc": "Clear filters",
-      "opisBez": "Tap a price or a dot to see the offer."
+      "opisBez": "Tap a price or a circle with the number of offers."
     },
     "jezykOfert": "Offers are in Polish.",
     "szukaj": {
