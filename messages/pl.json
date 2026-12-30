@@ -119,16 +119,16 @@
     },
     "business": {
       "joinTitle": "Załóż konto firmy w PEDRO",
-      "joinSubtitle": "W becie bezpłatnie, bez zobowiązań. Najpierw konto, potem dodasz dane firmy i pierwszą promocję.",
+      "joinSubtitle": "Pierwsze 90 dni bezpłatnie. Najpierw konto i dane firmy, potem oferty dodasz w aplikacji.",
       "registerTitle": "Konto firmy — krok 1 z 2",
       "registerSubtitle": "Twoje dane i e-mail do logowania. W kroku 2 uzupełnisz dane firmy.",
       "infoNotice": "Po założeniu konta przejdziesz do formularza firmy. Promocje i kupony dodasz potem w aplikacji PEDRO: app.pedro.app (działa w przeglądarce).",
       "loginSubtitle": "Masz już konto? Zaloguj się — przeniesiemy Cię do formularza firmy.",
       "successMessage": "Konto gotowe! Przenosimy Cię do formularza firmy...",
       "introTitle": "PEDRO dla firm",
-      "introText": "Pokaż swoje promocje mieszkańcom Trójmiasta. W becie bezpłatnie, bez zobowiązań.",
-      "chip1": "Bezpłatnie w becie",
-      "chip2": "Bez zobowiązań",
+      "introText": "Pokaż swoje promocje mieszkańcom Trójmiasta. Pierwsze 90 dni bezpłatnie. Oferty dodasz w aplikacji.",
+      "chip1": "90 dni bezpłatnie",
+      "chip2": "Oferty dodasz w aplikacji",
       "chip3": "Lokalni klienci"
     },
     "resetPassword": {
@@ -341,7 +341,7 @@
     "step1": "Wypełnij formularz rejestracji biznesu",
     "step2": "Potwierdź e-mail firmy — klikniesz link, który wyślemy po zapisaniu",
     "step3": "Dodawaj promocje i kupony w aplikacji PEDRO: app.pedro.app (działa w przeglądarce)",
-    "step4": "W becie bezpłatnie, bez zobowiązań",
+    "step4": "Pierwsze 90 dni bezpłatnie",
     "support": "Masz pytania? Skontaktuj się z nami:"
   },
   "editBusiness": {
@@ -497,10 +497,10 @@
     },
     "businessCard": {
       "title": "Dodaj swój biznes",
-      "description": "Masz restaurację, sklep lub usługę? Dodaj dane firmy i pokaż swoje promocje. W becie bezpłatnie, bez zobowiązań.",
+      "description": "Masz restaurację, sklep lub usługę? Dodaj dane firmy i pokaż swoje promocje. Pierwsze 90 dni bezpłatnie. Oferty dodasz w aplikacji.",
       "benefit1": "Dodaj swoją firmę",
       "benefit2": "Zarządzaj promocjami",
-      "benefit3": "W becie bezpłatnie, bez zobowiązań",
+      "benefit3": "Pierwsze 90 dni bezpłatnie",
       "cta": "Dodaj biznes"
     },
     "platformInfo": {
@@ -645,7 +645,7 @@
         "few": "W PEDRO są dziś promocje {count} firm.",
         "many": "W PEDRO są dziś promocje {count} firm."
       },
-      "beta": "W becie bezpłatnie, bez zobowiązań.",
+      "beta": "Pierwsze 90 dni bezpłatnie. Oferty dodasz w aplikacji.",
       "dodaj": "Dodaj promocję firmy",
       "popraw": "Twoja promocja już tu jest? Popraw ją lub usuń",
       "p1": "Oferta trafia do ludzi, którzy szukają czegoś w okolicy.",
@@ -665,7 +665,7 @@
       "q5": "Jak skorzystać z promocji?",
       "a5": "Otwórz ofertę, sprawdź warunki i pokaż się w firmie albo wejdź na jej stronę. Kupon z kodem QR mają tylko oferty dodane przez firmy w PEDRO.",
       "q6": "Jak dodać, poprawić lub usunąć promocję firmy?",
-      "a6": "Załóż konto, podaj dane firmy i dodaj promocję w aplikacji, w becie bezpłatnie. Żeby poprawić lub usunąć ofertę, którą znaleźliśmy sami, napisz na kontakt@pedro.app i podaj nazwę oferty albo link."
+      "a6": "Załóż konto, podaj dane firmy i dodaj promocję w aplikacji. Pierwsze 90 dni bezpłatnie. Żeby poprawić lub usunąć ofertę, którą znaleźliśmy sami, napisz na kontakt@pedro.app i podaj nazwę oferty albo link."
     },
     "final": {
       "tytul": "Wszystkie oferty w Twoim telefonie",

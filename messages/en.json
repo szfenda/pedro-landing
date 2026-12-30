@@ -119,16 +119,16 @@
     },
     "business": {
       "joinTitle": "Create a business account in PEDRO",
-      "joinSubtitle": "Free during the beta, no commitment. First the account, then your business details and first promotion.",
+      "joinSubtitle": "First 90 days free. Create an account and enter your business details, then add offers in the app.",
       "registerTitle": "Business account — step 1 of 2",
       "registerSubtitle": "Your name and login e-mail. In step 2 you will add your business details.",
       "infoNotice": "After creating the account you will go to the business form. You add promotions and coupons later in the PEDRO app: app.pedro.app (runs in your browser).",
       "loginSubtitle": "Already have an account? Log in — we will take you to the business form.",
       "successMessage": "Account ready! Taking you to the business form...",
       "introTitle": "PEDRO for business",
-      "introText": "Show your promotions to people in the Tricity. Free during the beta, no commitment.",
-      "chip1": "Free in beta",
-      "chip2": "No commitment",
+      "introText": "Show your promotions to people in the Tricity. First 90 days free. You add offers in the app.",
+      "chip1": "90 days free",
+      "chip2": "Add offers in the app",
       "chip3": "Local customers"
     },
     "resetPassword": {
@@ -341,7 +341,7 @@
     "step1": "Fill out the business registration form",
     "step2": "Confirm your business e-mail — click the link we send after saving",
     "step3": "Add promotions and coupons in the PEDRO app: app.pedro.app (runs in your browser)",
-    "step4": "Free during the beta, no commitment",
+    "step4": "First 90 days free",
     "support": "Have questions? Contact us:"
   },
   "editBusiness": {
@@ -497,10 +497,10 @@
     },
     "businessCard": {
       "title": "Add your business",
-      "description": "Own a restaurant, shop or service? Add your business details and show your promotions. Free during the beta, no commitment.",
+      "description": "Own a restaurant, shop or service? Add your business details and show your promotions. First 90 days free. You add offers in the app.",
       "benefit1": "Add your company",
       "benefit2": "Manage promotions",
-      "benefit3": "Free during the beta, no commitment",
+      "benefit3": "First 90 days free",
       "cta": "Add business"
     },
     "platformInfo": {
@@ -645,7 +645,7 @@
         "few": "PEDRO shows deals from {count} businesses today.",
         "many": "PEDRO shows deals from {count} businesses today."
       },
-      "beta": "Free during beta, no commitment.",
+      "beta": "First 90 days free. You add offers in the app.",
       "dodaj": "Add your business deal",
       "popraw": "Is your deal already here? Correct or remove it",
       "p1": "Your offer reaches people looking for something nearby.",
@@ -665,7 +665,7 @@
       "q5": "How do I use a deal?",
       "a5": "Open the offer, check the terms and go to the business or its website. Only offers added by businesses in PEDRO have a QR coupon.",
       "q6": "How do I add, correct or remove a business deal?",
-      "a6": "Create an account, enter your business details and add your deal in the app, free during the beta. To correct or remove an offer we found ourselves, write to kontakt@pedro.app with the offer name or link."
+      "a6": "Create an account, enter your business details and add your deal in the app. The first 90 days are free. To correct or remove an offer we found ourselves, write to kontakt@pedro.app with the offer name or link."
     },
     "final": {
       "tytul": "Every offer on your phone",
