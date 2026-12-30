@@ -87,7 +87,7 @@ export default async function Home() {
         const zMiasta = (p: SeoPromo) => !slug || p.citySlug === slug
         const wybrane = zestawDnia(pula.filter(zMiasta), { dzien, przypiete: okazja.naGorze }).map((w) => w.p)
         // mała okazja: dopełniamy zwykłymi ofertami, żeby siatka nie była pusta
-        if (wybrane.length < 8 && trwa) wybrane.push(...zestawDnia(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.includes(p)), { dzien, limit: 8 - wybrane.length }).map((w) => w.p))
+        if (wybrane.length < 8 && trwa) wybrane.push(...zestawDnia(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.some((w) => w.businessName === p.businessName)), { dzien, limit: 8 - wybrane.length }).map((w) => w.p))
         if (!slug) gora = wybrane
         return {
             slug,

@@ -3,7 +3,7 @@
  * node --experimental-strip-types scripts/rotacja-symulacja.mjs [od RRRR-MM-DD] [dni] [miasto] [kampania] [plik paczki]
  */
 import { readFileSync } from 'node:fs'
-import { dzialaDnia, telefonDnia, zestawDnia } from '../lib/rotacja.ts'
+import { dzialaDnia, szeroka, telefonDnia, zestawDnia } from '../lib/rotacja.ts'
 let wagi = {}
 try {
     wagi = JSON.parse(readFileSync(new URL('../generated/wagi.json', import.meta.url), 'utf8'))
@@ -12,7 +12,7 @@ try {
 }
 const lekkie = (url) => !Object.keys(wagi).length || (wagi[url] > 0 && wagi[url] <= 300_000)
 
-import { mentionsAlcohol, residentCardLabel, warsawDay } from '../lib/season.ts'
+import { isStay, mentionsAlcohol, residentCardLabel, warsawDay } from '../lib/season.ts'
 
 const [od = warsawDay(new Date()), dni = '14', miasto = '', kampania = '', plik] = process.argv.slice(2)
 const paczka = plik ? JSON.parse(readFileSync(plik, 'utf8')) : await (await fetch('https://www.pedro.app/api/paczka/aktywne/')).json()
@@ -21,7 +21,7 @@ const promos = paczka.promos.map((f) => ({
     residentCard: residentCardLabel(f.title, f.requirements ?? '', f.campaigns ?? []), imageUrl: f.imageKind === 'photo' && lekkie(f.imageUrl) ? f.imageUrl : null,
     publishedAt: Date.parse(f.publishedAt), validUntil: f.validUntilEstimated ? null : (f.validUntil ?? null), // data szacowana: w praktyce Weryfikator ją przedłuża, więc w symulacji oferta zostaje
     lastDay: f.validUntil && !f.validUntilEstimated ? warsawDay(new Date(f.validUntil)) : null,
-    firstDay: f.validFrom ? warsawDay(new Date(f.validFrom)) : null, schedule: f.schedule ?? '', campaigns: f.campaigns ?? [],
+    firstDay: f.validFrom ? warsawDay(new Date(f.validFrom)) : null, schedule: f.schedule ?? '', stay: isStay(f.categoryId, [f.title, f.businessName, f.summary ?? '', f.requirements ?? '', f.sourceUrl ?? ''].join(' ')), campaigns: f.campaigns ?? [],
 }))
 const kiedy = new Map()
 let powtorki = 0
@@ -32,13 +32,13 @@ for (let i = 0; i < Number(dni); i++) {
     const pula = promos.filter((p) => (!miasto || p.city === miasto) && (!p.lastDay || p.lastDay >= dzien) && !mentionsAlcohol(p) && (!kampania || p.campaigns.includes(kampania)))
     const zestaw = zestawDnia(pula, { dzien })
     const tel = telefonDnia(pula, { dzien }, zestaw.map((w) => w.p))
-    console.log(`\n${dzien} · pula ${pula.length} · kategorie ${new Set(zestaw.map((w) => w.p.categoryId)).size} · z kartą ${zestaw.filter((w) => w.p.residentCard).length} · zdjęcia ${zestaw.filter((w) => w.p.imageUrl).length}`)
+    console.log(`\n${dzien} · pula ${pula.length} · kategorie ${new Set(zestaw.map((w) => w.p.categoryId)).size} · dla każdego ${zestaw.filter((w) => szeroka(w.p)).length} · z kartą ${zestaw.filter((w) => w.p.residentCard).length} · zdjęcia ${zestaw.filter((w) => w.p.imageUrl).length}`)
     for (const { p, regula } of zestaw) {
         const bylo = kiedy.get(p.id)
         lacznie++
         if (bylo !== undefined) przerwy.push(i - bylo)
         if (bylo !== undefined && i - bylo <= 3) powtorki++
-        console.log(`  ${regula.padEnd(11)} ${bylo !== undefined ? `(${i - bylo} dni temu) ` : ''}${p.title.slice(0, 62)} | ${p.discountText} | ${p.businessName.slice(0, 24)}${p.schedule ? ` | ${p.schedule} ${dzialaDnia(p.schedule, dzien, p.title)}` : ''}`)
+        console.log(`  ${regula.padEnd(11)} ${p.imageUrl ? '▣' : ' '} ${bylo !== undefined ? `(${i - bylo} dni temu) ` : ''}${p.title.slice(0, 62)} | ${p.discountText} | ${p.businessName.slice(0, 24)}${p.schedule ? ` | ${p.schedule} ${dzialaDnia(p.schedule, dzien, p.title)}` : ''}`)
         kiedy.set(p.id, i)
     }
     console.log(`  telefon: ${tel.map((p) => `${p.title.slice(0, 40)} (${p.discountText})`).join(' · ')}`)
