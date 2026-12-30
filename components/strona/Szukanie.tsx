@@ -135,9 +135,19 @@ export function PoleSzukania() {
     const { t } = useTranslation()
     const { q, stale, stalaKategoria, wczytaj, zapytaj, pokazWyniki } = useSzukanie()
     const pole = useRef<HTMLInputElement>(null)
+    // wolny telefon: ktoś zdążył coś wpisać, zanim strona ruszyła; React nie zgłasza wtedy zmiany pola
+    useEffect(() => {
+        const wpisane = pole.current?.value.trim()
+        if (wpisane) zapytaj(wpisane.slice(0, 60))
+        // tylko raz, na starcie
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
     return (
         <div className="szukajka">
+            {/* zanim ruszy JS, Enter i „Poluj” otwierają stronę główną z gotowym pytaniem */}
             <form
+                action="/"
+                method="get"
                 role="search"
                 onSubmit={(e) => {
                     e.preventDefault()
@@ -152,6 +162,7 @@ export function PoleSzukania() {
                     <input
                         ref={pole}
                         type="search"
+                        name="szukaj"
                         value={q}
                         maxLength={60}
                         autoComplete="off"
