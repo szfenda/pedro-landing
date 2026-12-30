@@ -1,45 +1,67 @@
 /**
- * T-165, T-172: które zdjęcia firm nadają się na stronę. Są linkami do serwerów firm (D-042) i ważą od 20 kB
- * do kilku MB, więc przed użyciem pytamy o sam rozmiar (HEAD, bez pobierania zdjęcia).
- * Ciężkie, martwe i bez podanego rozmiaru zastępuje kafelek z ceną.
+ * T-172: które zdjęcia firm nadają się na stronę. Są linkami do serwerów firm (D-042) i ważą od 20 kB do kilku MB,
+ * dlatego sprawdzamy sam rozmiar (HEAD, bez pobierania zdjęcia). Ciężkie, martwe i niesprawdzone = kafelek z ceną.
+ *
+ * Przeliczenie strony NIGDY nie czeka na serwery firm, czyta tylko gotową listę wag:
+ *  - podstawowa powstaje raz przed budowaniem (scripts/wagi-zdjec.mjs, łączny limit czasu),
+ *  - uzupełnienia dopisują oba crony w tle (`uzupelnijWagi`), jeden wpis w pamięci Vercel na przebieg.
+ * Oferta dodana w ciągu dnia pokazuje więc dużą cenę, a zdjęcie dostaje po najbliższym cronie.
  */
+import { AsyncLocalStorage } from 'node:async_hooks'
 import { unstable_cache } from 'next/cache'
+import { cache } from 'react'
+import podstawa from '@/generated/wagi.json'
+import { warsawDay } from '@/lib/season'
+import { sprawdzWagi, type Wagi } from '@/lib/wagi.mjs'
 
 export const MAX_BAJTOW = 300_000
-const NARAZ = 10
-/** Tyle najwyżej czeka jedna strona; niesprawdzone zdjęcia dołączą przy następnym odświeżeniu. */
-const BUDZET_MS = process.env.NEXT_PHASE === 'phase-production-build' ? 45_000 : 15_000
+const DZIEN_MS = 86_400_000
 
-/** Rozmiar jednego zdjęcia, pamiętany tydzień wspólnie dla wszystkich stron. Błąd sieci nie jest zapamiętywany. */
-const rozmiar = unstable_cache(
-    async (url: string): Promise<number> => {
-        const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(8000), cache: 'no-store' })
-        if (r.status >= 500) throw new Error(String(r.status))
-        const typ = r.headers.get('content-type') ?? ''
-        return r.ok && typ.startsWith('image/') ? Number(r.headers.get('content-length')) || 0 : 0
+const zadanie = new AsyncLocalStorage<() => Promise<Wagi>>()
+/** Wpis powstaje tylko w zadaniu crona; zwykły odczyt brakującego wpisu niczego nie zapisuje. */
+const wpis = unstable_cache(
+    async (_klucz: string): Promise<Wagi> => {
+        const policz = zadanie.getStore()
+        if (!policz) throw new Error('brak wpisu')
+        return policz()
     },
-    ['zdjecie-rozmiar-v2'],
-    { revalidate: 604800 }
+    ['wagi-zdjec-v1'],
+    { revalidate: false }
 )
 
-async function lekkie(adresy: string[]): Promise<Set<string>> {
-    const kolejka = [...new Set(adresy)]
-    const wynik = new Set<string>()
-    const koniec = Date.now() + BUDZET_MS
-    await Promise.all(
-        Array.from({ length: NARAZ }, async () => {
-            for (let url = kolejka.pop(); url && Date.now() < koniec; url = kolejka.pop()) {
-                // jedna ponowna próba: serwery małych firm bywają powolne, a zdjęcie szkoda stracić
-                const n = await rozmiar(url).catch(() => rozmiar(url!).catch(() => 0))
-                if (n > 0 && n <= MAX_BAJTOW) wynik.add(url)
-            }
-        })
-    )
-    return wynik
+type Pora = 'noc' | 'rano'
+const klucz = (dzien: string, pora: Pora) => `${dzien}-${pora}`
+
+/** Najświeższa lista wag: dzisiejsza, wczorajsza albo z budowania. */
+const wagi = cache(async (): Promise<Wagi> => {
+    const teraz = Date.now()
+    for (const dzien of [warsawDay(new Date(teraz)), warsawDay(new Date(teraz - DZIEN_MS))]) {
+        for (const pora of ['rano', 'noc'] as const) {
+            const w = await wpis(klucz(dzien, pora)).catch(() => null)
+            if (w) return { ...podstawa, ...w }
+        }
+    }
+    return podstawa
+})
+
+const adresyZdjec = (promos: { imageUrl: string | null }[]) => [...new Set(promos.flatMap((p) => (p.imageUrl ? [p.imageUrl] : [])))]
+
+/** Te same oferty; zdjęcie zostaje tylko, gdy wiemy, że jest lekkie. */
+export async function tylkoLekkie<T extends { imageUrl: string | null }>(promos: T[]): Promise<T[]> {
+    const znane = await wagi()
+    return promos.map((p) => {
+        const n = p.imageUrl ? znane[p.imageUrl] : undefined
+        return p.imageUrl && !(n && n <= MAX_BAJTOW) ? { ...p, imageUrl: null } : p
+    })
 }
 
-/** Te same oferty; zdjęcie zostaje tylko, gdy działa i jest lekkie. */
-export async function tylkoLekkie<T extends { imageUrl: string | null }>(promos: T[]): Promise<T[]> {
-    const ok = await lekkie(promos.flatMap((p) => (p.imageUrl ? [p.imageUrl] : [])))
-    return promos.map((p) => (p.imageUrl && !ok.has(p.imageUrl) ? { ...p, imageUrl: null } : p))
+/** Zadanie crona: poznaje nieznane zdjęcia, najwyżej `ms`. Zwraca, ile nowych doszło. */
+export async function uzupelnijWagi(promos: { imageUrl: string | null }[], pora: Pora, ms: number): Promise<number> {
+    const adresy = adresyZdjec(promos)
+    const znane = await wagi()
+    const brak = adresy.filter((u) => !(u in znane))
+    const nowe = brak.length ? await sprawdzWagi(brak, ms) : {}
+    const razem = Object.fromEntries(Object.entries({ ...znane, ...nowe }).filter(([u]) => adresy.includes(u)))
+    await zadanie.run(async () => razem, () => wpis(klucz(warsawDay(new Date()), pora)))
+    return Object.keys(nowe).length
 }

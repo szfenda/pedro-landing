@@ -61,3 +61,6 @@ migration-backup/
 
 # kopie dokumentów z bazy (scripts/add-region-cities.js)
 /backups/
+
+# T-172: wagi zdjęć, powstają przed każdym budowaniem
+/generated/

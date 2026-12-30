@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "predev": "node -e \"const f=require('fs');f.mkdirSync('generated',{recursive:true});f.existsSync('generated/wagi.json')||f.writeFileSync('generated/wagi.json','{}')\"",
+    "prebuild": "node scripts/wagi-zdjec.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -11,7 +13,7 @@
     "test:geocode": "node --experimental-strip-types --test lib/geocode.test.mjs",
     "test:cities": "node --test scripts/test-region-cities.mjs",
     "test:website": "node --experimental-strip-types --test scripts/test-business-website.mjs",
-    "test:strona": "node --experimental-strip-types --test lib/okazje.test.mjs lib/szukaj.test.mjs",
+    "test:strona": "node --experimental-strip-types --test lib/okazje.test.mjs lib/szukaj.test.mjs lib/rotacja.test.mjs lib/wagi.test.mjs",
     "test:account-deletion": "node --experimental-strip-types --test scripts/test-account-deletion.mjs",
     "test:season": "node --experimental-strip-types --test lib/season.test.mjs",
     "vercel:deploy": "vercel --prod",

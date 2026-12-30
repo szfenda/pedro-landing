@@ -2,7 +2,7 @@
  * Strony SEO „promocje <miasto> <kategoria>” (T-079).
  *
  * Dane z `public_promos` czytane WYŁĄCZNIE po stronie serwera przez firebase-admin
- * (`lib/firebase-admin.ts`) — przygotowanie pod App Check (T-077): publiczny REST
+ * (`lib/paczka.ts`) — przygotowanie pod App Check (T-077): publiczny REST
  * kiedyś zostanie zamknięty. Brak zmiennych admina → `null` (strony 404, sitemap bez nich),
  * bez obejścia przez REST.
  *
@@ -12,7 +12,9 @@
  * Moduł tylko serwerowy (firebase-admin). `sourceUrl` czytamy tylko do filtra widoczności (jak aplikacja), nigdy nie wychodzi na stronę.
  */
 import { unstable_cache } from 'next/cache'
-import { adminDb } from '@/lib/firebase-admin'
+import { AsyncLocalStorage } from 'node:async_hooks'
+import { cache } from 'react'
+import { getPaczka, type Paczka } from '@/lib/paczka'
 import { WEB_APP_URL, allPromosUrl, promoUrl, type PromosToday } from '@/lib/publicPromos'
 import { countFirms } from '@/lib/firmCount'
 import { warunekZ } from '@/lib/cena'
@@ -29,13 +31,11 @@ import {
 } from '@/lib/season'
 
 /**
- * T-089 (D-057): dane odświeża raz na dobę cron Vercel po porannym Weryfikatorze
- * (`/api/cron/promocje-dane`, tag `PROMOS_CACHE_TAG`), a strony po północy przelicza
- * `/api/cron/promocje-polnoc` (bez odczytu bazy). Czas poniżej to tylko zapas (48 h),
- * gdyby cron nie zadziałał. Strony mają ten sam zapas w `export const revalidate`.
+ * T-172 (D-087): strony czytają tę samą kopię co paczka aplikacji (`lib/paczka.ts`), więc nie mają własnych
+ * odczytów bazy, a zapis automatu (/api/paczka/odswiez/) odświeża aplikację i stronę razem.
+ * Ten znacznik pozwala przeliczyć same strony (północ, nowe wagi zdjęć) bez ruszania danych.
  */
-export const SEO_REVALIDATE_SECONDS = 172800
-export const PROMOS_CACHE_TAG = 'public-promos'
+export const STRONA_CACHE_TAG = 'strona'
 /** Strona istnieje tylko przy co najmniej tylu promocjach (cienkie strony szkodzą w Google). */
 export const MIN_PROMOS = 3
 export const SITE_URL = 'https://www.pedro.app'
@@ -133,6 +133,10 @@ export interface SeoPromo {
     featuredUntil: number | null
     /** RRRR-MM-DD (Polska) ostatniego dnia widoczności albo null; filtr przy każdym renderze */
     lastDay: string | null
+    /** RRRR-MM-DD pierwszego dnia albo null */
+    firstDay: string | null
+    /** surowe „kiedy” z bazy (dni, godziny), tylko dla rotacji (lib/rotacja.ts) */
+    schedule: string
     /** T-161: nocleg (Turystyka + hotel/nocleg w treści) — sekcje na stronach ferii i walentynek */
     stay: boolean
     /** T-161: „Karta Mieszkańca Gdańska” itp. albo null */
@@ -167,48 +171,13 @@ export function citySlugOf(city: string): string {
     return 'okolice'
 }
 
-async function readFromFirestore(): Promise<SeoData | null> {
-    if (!adminDb) {
-        console.error('[seoPromos] Brak firebase-admin (zmienne FIREBASE_* nieustawione) — strony /promocje/ niedostępne')
-        return null
-    }
-    const snap = await adminDb
-        .collection('public_promos')
-        .where('status', '==', 'active')
-        .select(
-            'title',
-            'businessName',
-            'categoryId',
-            'city',
-            'district',
-            'discountText',
-            'validUntil',
-            'validUntilEstimated',
-            'summary',
-            'requirements',
-            'schedule',
-            'sourceUrl',
-            'status',
-            'publishedAt',
-            'campaigns',
-            'featured',
-            'featuredUntil',
-            'imageUrl',
-            'imageKind',
-            'latitude',
-            'longitude'
-        )
-        .get()
-
-    const now = new Date()
+function zPaczki(paczka: Paczka): SeoData {
     const promos: SeoPromo[] = []
-    snap.forEach((doc: any) => {
-        const f = doc.data() ?? {}
+    for (const f of paczka.promos) {
         const title = str(f.title)
         const validUntil = toDate(f.validUntil)
-        // Reguły widoczności jak w aplikacji i lib/publicPromos.ts
-        // (data ważności sprawdzana w getSeoData przy każdym renderze — dane żyją dobę, T-089)
-        if (!title || !str(f.sourceUrl)) return
+        // Reguły widoczności jak w aplikacji i lib/publicPromos.ts (data ważności: withVisible)
+        if (!title || !str(f.sourceUrl)) continue
         const featuredUntil = toDate(f.featuredUntil)
         const city = str(f.city)
         const citySlug = citySlugOf(city)
@@ -216,9 +185,10 @@ async function readFromFirestore(): Promise<SeoData | null> {
         const businessName = str(f.businessName)
         const categoryId = str(f.categoryId)
         const requirements = str(f.requirements)
-        const campaigns = Array.isArray(f.campaigns) ? f.campaigns.filter((c: unknown) => typeof c === 'string') : []
+        const campaigns = Array.isArray(f.campaigns) ? f.campaigns.filter((c: unknown): c is string => typeof c === 'string') : []
+        const validFrom = toDate(f.validFrom)
         promos.push({
-            id: doc.id,
+            id: f.id,
             title,
             businessName,
             categoryId,
@@ -232,6 +202,8 @@ async function readFromFirestore(): Promise<SeoData | null> {
             district,
             featuredUntil: f.featured === true && featuredUntil ? featuredUntil.getTime() : null,
             lastDay: validUntil ? warsawDay(validUntil) : null,
+            firstDay: validFrom ? warsawDay(validFrom) : null,
+            schedule: str(f.schedule),
             // opis i pełne warunki nie trafiają na stronę, służą tylko do tych pól
             stay: isStay(categoryId, [title, businessName, str(f.summary), requirements, str(f.sourceUrl)].join(' ')),
             residentCard: residentCardLabel(title, requirements, campaigns),
@@ -242,25 +214,68 @@ async function readFromFirestore(): Promise<SeoData | null> {
                     ? [Number(f.longitude.toFixed(3)), Number(f.latitude.toFixed(3))]
                     : null,
         })
-    })
-    promos.sort((a, b) => b.publishedAt - a.publishedAt)
-    return { promos, updatedAt: now.toISOString() }
+    }
+    promos.sort((a, b) => b.publishedAt - a.publishedAt || a.id.localeCompare(b.id))
+    return { promos, updatedAt: paczka.generatedAt }
 }
+
+/** Nic nie liczy: dopina stronie znacznik STRONA_CACHE_TAG. */
+const znacznik = unstable_cache(async () => 1, ['strona-znacznik-v1'], { revalidate: false, tags: [STRONA_CACHE_TAG] })
+
+// ---- zapas na awarię bazy ----
+const zapisuje = new AsyncLocalStorage<SeoData>()
+/** Kopia z crona, dwie na dobę. Zwykły odczyt brakującej niczego nie zapisuje. */
+const zapas = unstable_cache(
+    async (_klucz: string): Promise<SeoData> => {
+        const data = zapisuje.getStore()
+        if (!data) throw new Error('brak zapasu')
+        return data
+    },
+    ['strona-zapas-v1'],
+    { revalidate: false }
+)
+/** Strona zbudowana z zapasu próbuje wrócić do żywych danych po 5 minutach, a nie po 6 godzinach. */
+const krotko = unstable_cache(async () => 1, ['strona-awaria-v1'], { revalidate: 300 })
+
+/** Wołają crony po udanym odczycie. */
+export const zapiszZapas = (data: SeoData, pora: 'noc' | 'rano') => zapisuje.run(data, () => zapas(`${warsawDay(new Date())}-${pora}`))
+
+async function zZapasu(): Promise<SeoData | null> {
+    for (const ms of [0, 86_400_000]) {
+        for (const pora of ['rano', 'noc']) {
+            const data = await zapas(`${warsawDay(new Date(Date.now() - ms))}-${pora}`).catch(() => null)
+            if (data) {
+                await krotko()
+                return data
+            }
+        }
+    }
+    return null
+}
+
+/** Baza, która nie odpowiada, nie może wstrzymać strony; klient Firestore sam ponawiałby próby przez minutę. */
+const najdluzej = <T>(p: Promise<T>, ms: number) => {
+    let t: ReturnType<typeof setTimeout>
+    return Promise.race([p, new Promise<never>((_, nie) => (t = setTimeout(() => nie(new Error(`baza nie odpowiada od ${ms / 1000} s`)), ms)))]).finally(() => clearTimeout(t))
+}
+
+// przy budowaniu kilkadziesiąt stron rusza naraz: pierwszy odczyt robi jedna, reszta czeka na gotową kopię
+let pierwszy: Promise<unknown> | null = null
 
 /**
- * Jeden odczyt kolekcji na okres odświeżania — wspólny dla wszystkich stron i sitemap
- * (cache danych Next.js), a w obrębie procesu dodatkowo zapamiętana obietnica (build).
+ * Jeden odczyt na przeliczenie strony. Bez pamięci procesu: po odświeżeniu trzymałaby starą kopię.
+ * Każda strona musi sama zawołać `getPaczka` i `znacznik`, bo tylko tak Next wiąże ją z ich znacznikami.
  */
-const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v6'], {
-    revalidate: SEO_REVALIDATE_SECONDS,
-    tags: [PROMOS_CACHE_TAG],
+const wczytaj = cache(async (): Promise<SeoData | null> => {
+    try {
+        if (process.env.NEXT_PHASE === 'phase-production-build') await (pierwszy ??= najdluzej(getPaczka(), 30_000))
+        const [paczka] = await Promise.all([najdluzej(getPaczka(), 6_000), znacznik()])
+        return zPaczki(paczka)
+    } catch (error) {
+        console.error('[seoPromos] Brak paczki promocji:', error instanceof Error ? error.message : error)
+        return zZapasu()
+    }
 })
-let memo: { at: number; promise: Promise<SeoData | null> } | null = null
-
-/** Cron (T-089) czyści pamięć procesu, żeby przeliczane strony nie wzięły starej kopii. */
-export function clearSeoMemo() {
-    memo = null
-}
 
 /** Widoczność liczona przy każdym renderze (dane żyją dobę, a „do 30.11” kończy się o północy PL). */
 function withVisible(data: SeoData | null): SeoData | null {
@@ -270,15 +285,7 @@ function withVisible(data: SeoData | null): SeoData | null {
 }
 
 export async function getSeoData(): Promise<SeoData | null> {
-    if (!memo || Date.now() - memo.at >= 5 * 60 * 1000) {
-        const promise = cachedRead().catch((error) => {
-            console.error('[seoPromos] Nie udało się pobrać public_promos:', error)
-            memo = null
-            return null
-        })
-        memo = { at: Date.now(), promise }
-    }
-    return withVisible(await memo.promise)
+    return withVisible(await wczytaj())
 }
 
 /**

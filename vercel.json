@@ -16,6 +16,12 @@
     "app/api/business/delete/route.ts": {
       "maxDuration": 60
     },
+    "app/api/cron/promocje-dane/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/cron/promocje-polnoc/route.ts": {
+      "maxDuration": 60
+    },
     "app/api/business/locate/route.ts": {
       "maxDuration": 20
     }
