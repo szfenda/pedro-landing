@@ -4,8 +4,9 @@
  *
  * 1. Próg: na górę trafia tylko oferta z konkretną korzyścią, z której skorzysta prawie każdy (`dobraNaGore`).
  * 2. Skład: większość to jedzenie, rozrywka, sport i wyjścia; limity na zakupy, motoryzację i noclegi.
- * 3. Przerwy: każda oferta ma stały „dzień cyklu” z jej id (cykl 4–12 dni). Gdy dobrych brakuje, wraca też
- *    w połowie cyklu, a potem co drugi dzień, więc nigdy dzień po dniu. Słabsza oferta wchodzi dopiero na końcu.
+ * 3. Zdjęcia: na górze strony tylko oferty ze zdjęciem (`imageUrl`), choćby miały wracać częściej.
+ * 4. Przerwy: każda oferta ma stały „dzień cyklu” z jej id (cykl 4–12 dni). Gdy dobrych brakuje, wraca też
+ *    w połowie cyklu, a potem co drugi dzień, a dzień po dniu tylko w małej puli. Słabsza oferta wchodzi dopiero na końcu.
  * Bez Reacta, Next i sieci: test lib/rotacja.test.mjs, symulacja scripts/rotacja-symulacja.mjs.
  */
 
@@ -16,7 +17,7 @@ export interface DoRotacji {
     categoryId: string
     discountText: string | null
     residentCard: string | null
-    /** null także wtedy, gdy zdjęcie jest za ciężkie */
+    /** null także wtedy, gdy obrazek jest za ciężki albo jest logo */
     imageUrl: string | null
     /** ms */
     publishedAt: number
@@ -41,19 +42,15 @@ const MIN_KATEGORII = 5
 const MAX_KART = 2
 /** tyle kafelków mieści się obok siebie na komputerze */
 const RZAD = 4
-/** z 8 kafelków; reszta pokazuje dużą cenę. Gdy brakuje dobrych ofert ze zdjęciem, najmniej 3. */
-const CEL_ZDJEC = 5
-const MIN_ZDJEC = 3
 /** z 8 kafelków: jedzenie, rozrywka, kultura, sport, wyjście z dzieckiem; gdy brakuje dobrych, najmniej 4 */
 const CEL_SZEROKICH = 6
 const MIN_SZEROKICH = 4
 /** zdrowie, zakupy, usługi i motoryzacja: najwyżej po jednej, jedzenia do trzech, reszta po dwie */
 const MAX_W_KATEGORII: Record<string, number> = { '1': 3, '3': 1, '7': 1, '8': 1, '9': 1 }
-/** Jak ściśle pilnować układu: wszystko → mniej zdjęć → bez liczby kategorii, po jednej więcej z każdej → byle pełna siatka. */
+/** Jak ściśle pilnować układu: wszystko → bez liczby kategorii, po jednej więcej z każdej → byle pełna siatka. */
 const SCISLE = 0
-const MNIEJ_ZDJEC = 1
-const BEZ_KATEGORII = 2
-const LUZEM = 3
+const BEZ_KATEGORII = 1
+const LUZEM = 2
 
 export const numerDnia = (dzien: string) => Math.round(Date.parse(`${dzien}T00:00:00Z`) / DZIEN_MS)
 
@@ -239,12 +236,13 @@ export interface OpcjeRotacji {
     limit?: number
     /** początki id przypięte ręcznie (lib/okazje.ts) */
     przypiete?: string[]
-    /** false = układ bez zdjęć (telefon szopa) */
+    /** false = zdjęcie bez znaczenia (telefon szopa) */
     zdjecia?: boolean
 }
 
 /** Zestaw na górę: na początku oferta ze zdjęciem dla każdego, do 2 nowych, do 2 kończących się, reszta najmocniejsza i działająca tego dnia. */
-export function zestawDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 8, przypiete = [], zdjecia: zeZdjeciami = true }: OpcjeRotacji): Wybrana<T>[] {
+export function zestawDnia<T extends DoRotacji>(wszystkie: T[], { dzien, limit = 8, przypiete = [], zdjecia: zeZdjeciami = true }: OpcjeRotacji): Wybrana<T>[] {
+    const pula = zeZdjeciami ? wszystkie.filter((p) => p.imageUrl) : wszystkie
     const nr = numerDnia(dzien)
     const poczatek = Date.parse(`${dzien}T00:00:00Z`)
     const zaczeta = (p: T) => !p.firstDay || p.firstDay <= dzien
@@ -257,14 +255,13 @@ export function zestawDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 8, p
         const d = (((nr - (skrot(p.id) % K)) % K) + K) % K
         return d === 0 ? 0 : d % 2 ? 3 : d === K / 2 ? 1 : 2
     }
-    const los = new Map(pula.map((p) => [p, skrot(`${p.id}#${Math.floor(nr / K)}`) / 2 ** 32]))
-    const punkty = (p: T) => (silaCeny(p) ?? drobna(p)) + (szeroka(p) ? 0.35 : 0) - (zKarta(p) ? 0.2 : 0) + (zeZdjeciami && p.imageUrl ? 0.3 : 0) + los.get(p)! * 0.3
+    const los = new Map(wszystkie.map((p) => [p, skrot(`${p.id}#${Math.floor(nr / K)}`) / 2 ** 32]))
+    const punkty = (p: T) => (silaCeny(p) ?? drobna(p)) + (szeroka(p) ? 0.35 : 0) - (zKarta(p) ? 0.2 : 0) + los.get(p)! * 0.3
 
     const wybrane: Wybrana<T>[] = []
     const firmy = new Set<string>()
     const kategorie = new Map<string, number>()
     let karty = 0
-    let zdjecia = 0
     let szerokie = 0
     let noclegi = 0
     let miejsc = limit
@@ -279,14 +276,13 @@ export function zestawDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 8, p
         if (jest >= (MAX_W_KATEGORII[p.categoryId] ?? 2) + (poziom === BEZ_KATEGORII && szeroka(p) ? 1 : 0) || (nocleg(p) && noclegi)) return false
         if (ulamek(poziom < BEZ_KATEGORII ? CEL_SZEROKICH : MIN_SZEROKICH) - szerokie - (szeroka(p) ? 1 : 0) > zostanie) return false
         if (poziom < BEZ_KATEGORII && ulamek(MIN_KATEGORII) - kategorie.size - (jest ? 0 : 1) > zostanie) return false
-        return !zeZdjeciami || poziom === BEZ_KATEGORII || ulamek(poziom === SCISLE ? CEL_ZDJEC : MIN_ZDJEC) - zdjecia - (p.imageUrl ? 1 : 0) <= zostanie
+        return true
     }
     const dodaj = (p: T, regula: Regula) => {
         wybrane.push({ p, regula })
         firmy.add(p.businessName.trim().toLowerCase())
         kategorie.set(p.categoryId, (kategorie.get(p.categoryId) ?? 0) + 1)
         if (zKarta(p)) karty++
-        if (p.imageUrl) zdjecia++
         if (szeroka(p)) szerokie++
         if (nocleg(p)) noclegi++
     }
@@ -304,46 +300,45 @@ export function zestawDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 8, p
     }
 
     for (const id of przypiete) {
-        const p = pula.find((x) => x.id.startsWith(id))
+        const p = wszystkie.find((x) => x.id.startsWith(id))
         if (p && wybrane.length < limit && moze(p, LUZEM)) dodaj(p, 'przypięta')
     }
 
     const nowa = (p: T) => poczatek - p.publishedAt < NOWA_DNI * DZIEN_MS
     const konczySie = (p: T) => !!p.validUntil && Date.parse(p.validUntil) - poczatek < (KONIEC_DNI + 1) * DZIEN_MS
     const mozliwe = dobre.filter((p) => zaczeta(p) && !nieDzis(p))
-    const slabsze = pula.filter((p) => naGore(p, dzien) && zaczeta(p) && !nieDzis(p))
     const mocne = mozliwe.filter((p) => dzialaDnia(p.schedule, dzien, p.title) === true)
 
-    // pierwszy, duży kafelek: zdjęcie i oferta dla każdego, najlepiej bez karty
-    const pierwsze = mocne.filter((p) => szeroka(p) && p.imageUrl)
+    // pierwszy kafelek: oferta dla każdego, najlepiej bez karty
+    const pierwsze = mocne.filter(szeroka)
     const etykieta = (p: T): Regula => (nowa(p) ? 'nowa' : konczySie(p) ? 'kończy się' : 'mocna')
     const jeden = wybrane.length || !zeZdjeciami ? 0 : 1
     wez(pierwsze.filter((p) => !zKarta(p)), jeden, etykieta, [0, 1, 2], SCISLE)
     if (jeden && !wybrane.length) wez(pierwsze, 1, etykieta, [0, 1, 2], SCISLE)
-    // małe miasto: zdjęcie dla każdego jest ważniejsze niż próg ceny
-    if (jeden && !wybrane.length) wez(slabsze.filter((p) => szeroka(p) && p.imageUrl && drobna(p) >= 0.1), 1, 'dopełnienie', [0, 1, 2], LUZEM)
-
     const ile = (r: Regula) => wybrane.filter((w) => w.regula === r).length
     wez(mozliwe.filter(nowa), 2 - ile('nowa'), 'nowa', [0], SCISLE)
     wez(mozliwe.filter(konczySie), 2 - ile('kończy się'), 'kończy się', [0], SCISLE)
     wez(mocne, limit, 'mocna', [0, 1], SCISLE)
-    wez(mocne, limit, 'mocna', [0, 1, 2], MNIEJ_ZDJEC)
+    wez(mocne, limit, 'mocna', [2], SCISLE)
     wez(mocne, limit, 'mocna', [0, 1, 2], BEZ_KATEGORII)
     wez(mozliwe, limit, 'dopełnienie', [0, 1, 2], BEZ_KATEGORII)
-    // Dobrych zabrakło (małe miasto, okazja). Prawie pełna siatka: dokładamy słabsze. Mało dobrych: jeden równy
-    // rząd czterech zamiast ośmiu kafelków, z których połowa zniechęca.
+    // Dobrych ze zdjęciem zabrakło (małe miasto, okazja). Prawie pełna siatka: dokładamy resztę. Mało: jeden równy
+    // rząd czterech. Kolejno: częstszy powrót dobrych, słabsze ze zdjęciem, a na końcu dobre bez zdjęcia (szop kategorii).
     if (limit > RZAD && wybrane.length < limit - 2) {
         miejsc = RZAD
         wybrane.splice(RZAD)
     }
-    wez(slabsze, limit, 'dopełnienie', [0, 1, 2], BEZ_KATEGORII)
+    wez(mozliwe, limit, 'dopełnienie', [3], BEZ_KATEGORII)
+    const slabsze = pula.filter((p) => naGore(p, dzien) && zaczeta(p) && !nieDzis(p) && drobna(p) >= 0.1)
     wez(slabsze, limit, 'dopełnienie', [0, 1, 2, 3], LUZEM)
-    wez(pula.filter(zaczeta), limit, 'dopełnienie', [0, 1, 2, 3], LUZEM)
+    const reszta = wszystkie.filter((p) => zaczeta(p) && !nieDzis(p))
+    wez(reszta.filter((p) => dobraNaGore(p, dzien)), limit, 'dopełnienie', [0, 1, 2, 3], LUZEM)
+    wez(reszta, limit, 'dopełnienie', [0, 1, 2, 3], LUZEM)
     return wybrane
 }
 
 /** Ekran telefonu szopa: „X zł zamiast Y zł” dla każdego, bez ofert, które są już na górze. */
 export function telefonDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 3, przypiete = [] }: OpcjeRotacji, zajete: T[] = []): T[] {
-    const zCena = pula.filter((p) => !zKarta(p) && !zajete.includes(p) && p.title.length <= 80 && dobraNaGore(p, dzien) && /^[\d ,]+ zł zamiast [\d ,]+ zł$/.test(p.discountText ?? '') && dzialaDnia(p.schedule, dzien, p.title) !== false)
+    const zCena = pula.filter((p) => !zKarta(p) && !zajete.some((z) => z.id === p.id) && p.title.length <= 80 && dobraNaGore(p, dzien) && /^[\d ,]+ zł zamiast [\d ,]+ zł$/.test(p.discountText ?? '') && dzialaDnia(p.schedule, dzien, p.title) !== false)
     return zestawDnia(zCena, { dzien, limit, przypiete, zdjecia: false }).map((w) => w.p)
 }

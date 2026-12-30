@@ -11,10 +11,13 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { unstable_cache } from 'next/cache'
 import { cache } from 'react'
 import podstawa from '@/generated/wagi.json'
+import { naGoreSieNadaje, toLogo } from '@/lib/nieZdjecia'
 import { warsawDay } from '@/lib/season'
 import { sprawdzWagi, type Wagi } from '@/lib/wagi.mjs'
 
 export const MAX_BAJTOW = 300_000
+/** góra strony głównej: najwyżej 8 zdjęć, wczytywanych dopiero po stronie, więc mogą być cięższe */
+const MAX_BAJTOW_GORA = 600_000
 const DZIEN_MS = 86_400_000
 
 const zadanie = new AsyncLocalStorage<() => Promise<Wagi>>()
@@ -46,12 +49,14 @@ const wagi = cache(async (): Promise<Wagi> => {
 
 const adresyZdjec = (promos: { imageUrl: string | null }[]) => [...new Set(promos.flatMap((p) => (p.imageUrl ? [p.imageUrl] : [])))]
 
-/** Te same oferty; zdjęcie zostaje tylko, gdy wiemy, że jest lekkie. */
-export async function tylkoLekkie<T extends { imageUrl: string | null }>(promos: T[]): Promise<T[]> {
+/** Te same oferty; zdjęcie zostaje tylko, gdy wiemy, że jest lekkie i nie jest logo. `gora`: także bez plakatów. */
+export async function tylkoLekkie<T extends { imageUrl: string | null }>(promos: T[], gora = false): Promise<T[]> {
     const znane = await wagi()
     return promos.map((p) => {
-        const n = p.imageUrl ? znane[p.imageUrl] : undefined
-        return p.imageUrl && !(n && n <= MAX_BAJTOW) ? { ...p, imageUrl: null } : p
+        if (!p.imageUrl) return p
+        const n = znane[p.imageUrl]
+        const dobre = n && n <= (gora ? MAX_BAJTOW_GORA : MAX_BAJTOW) && (gora ? naGoreSieNadaje(p.imageUrl) : !toLogo(p.imageUrl))
+        return dobre ? p : { ...p, imageUrl: null }
     })
 }
 
