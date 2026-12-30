@@ -8,11 +8,37 @@ export interface Wartosc {
 }
 
 export function wartosc(rabat: string | null): Wartosc {
-    const r = (rabat ?? '').trim()
+    const r = (rabat ?? '').trim().replace(/(\d) %/g, '$1%')
     const m = /^(.+? zł) zamiast (\d+(?:,\d+)? zł)/.exec(r)
     if (m) return { duze: m[1], stara: m[2] }
     if (/^(gratis|za darmo|bezpłatnie)$/i.test(r)) return { duze: 'gratis' }
     return { duze: r.replace(/-(?=\d)/g, '−') }
+}
+
+/** „1 oferta / 2 oferty / 5 ofert” razem z liczbą. */
+export function odmiana(n: number, jedna: string, kilka: string, wiele: string): string {
+    const d = n % 10
+    const s = n % 100
+    return `${n} ${n === 1 ? jedna : d >= 2 && d <= 4 && (s < 12 || s > 14) ? kilka : wiele}`
+}
+
+const DUZA = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+/** warunki, które najczęściej zaskakują na miejscu */
+const WAZNE = /wpisow|w lokalu|na miejscu|odbi[oó]r|z dostaw|min\.|minimum|powyżej|tylko|wyłącznie|pierwsz|now[iy] klien|rezerwac|legitymac|umowa|aplikacj/i
+
+/**
+ * Jedna krótka linia warunku na kartę (T-172): kiedy oferta działa i najważniejszy warunek.
+ * Tylko słowa z danych oferty; długie warunki zostają w aplikacji.
+ */
+export function warunekZ(kiedy: string, warunki: string, max = 56): string | null {
+    const czesci = warunki.split(';').map((s) => s.trim()).filter(Boolean)
+    const krotka = czesci.find((c) => /wpisow/i.test(c) && c.length <= max) ?? czesci.find((c) => WAZNE.test(c) && c.length <= max) ?? (czesci[0]?.length <= max ? czesci[0] : undefined)
+    const k = kiedy.trim()
+    if (k && k.length <= max) {
+        const razem = krotka && WAZNE.test(krotka) ? `${k}, ${krotka.charAt(0).toLowerCase()}${krotka.slice(1)}` : ''
+        return DUZA(razem && razem.length <= max ? razem : k)
+    }
+    return krotka ? DUZA(krotka) : null
 }
 
 /** Twarde spacje: „w”, „za”, „15 zł” nie zostają na końcu wiersza. */
@@ -39,6 +65,8 @@ export interface OfertaKarty {
     rabat: string | null
     karta: string | null
     foto: string | null
+    /** jedna linia: dni, godziny albo najważniejszy warunek */
+    warunek: string | null
     /** DD.MM albo null = do odwołania */
     doKiedy: string | null
 }
@@ -54,6 +82,7 @@ type Zrodlo = {
     discountText: string | null
     residentCard: string | null
     imageUrl: string | null
+    warunek: string | null
     validUntil: string | null
 }
 
@@ -67,6 +96,7 @@ export const naKarte = (p: Zrodlo): OfertaKarty => ({
     rabat: p.discountText,
     karta: p.residentCard,
     foto: p.imageUrl,
+    warunek: p.warunek,
     doKiedy: p.validUntil
         ? new Date(p.validUntil).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', timeZone: 'Europe/Warsaw' })
         : null,

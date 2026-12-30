@@ -43,10 +43,15 @@ export default async function MapaPage() {
                                                     <T k={`strona.kategorie.${CATEGORIES.find((k) => l.path.endsWith(`/${k.slug}/`))!.id}`} /> {l.count}
                                                 </Link>
                                             ))}
+                                            {(() => {
+                                                const n = c.count - c.categories.reduce((s, k) => s + k.count, 0)
+                                                return n > 0 && <span><T k="strona.gdzie.pozostale" p={{ liczba: n }} /></span>
+                                            })()}
                                         </p>
                                     </li>
                                 ))}
                             </ol>
+                            <p className="mt-6"><T k="strona.mapa.legenda" />. <T k="strona.mapa.przyblizone" /></p>
                         </div>
                     </section>
                 )}

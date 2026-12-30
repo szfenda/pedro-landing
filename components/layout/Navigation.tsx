@@ -73,7 +73,8 @@ export default function Navigation() {
                         </button>
                     )}
                     <a href={webAppLink('header')} onClick={webAppLinkClick('header')} className="przycisk">
-                        {t('strona.menu.otworz')}
+                        <span className="dlugi">{t('strona.menu.otworz')}</span>
+                        <span className="krotki">{t('strona.menu.otworzKrotko')}</span>
                     </a>
                     <button
                         type="button"

@@ -19,7 +19,11 @@
       "messagePlaceholder": "Your message...",
       "submit": "Send message",
       "sending": "Sending...",
-      "sent": "Sent ✓"
+      "sent": "Sent ✓",
+      "offer": "Offer name or link",
+      "offerHelper": "This tells us which offer to correct or remove.",
+      "offerError": "Enter the offer name or link",
+      "offerMessage": "What should we change? For example a new price, other hours or “please remove it”."
     },
     "success": {
       "title": "Thank you!",
@@ -601,7 +605,8 @@
         "one": "See the offer",
         "few": "See all {count} offers",
         "many": "See all {count} offers"
-      }
+      },
+      "reszta": "{gdzie}: see deals ({liczba})"
     },
     "okazja": {
       "pomysl": "Pick an idea",
@@ -619,7 +624,8 @@
     },
     "gdzie": {
       "tytul": "Choose a city",
-      "mapa": "See offers on the map"
+      "mapa": "See offers on the map",
+      "pozostale": "other: {liczba}"
     },
     "coTo": {
       "tytul": "What is PEDRO",
@@ -685,7 +691,9 @@
       "opis": "A question, a mistake in an offer, a partnership? Write to us.",
       "email": "You can also write to",
       "firma": "Is a business missing from PEDRO?",
-      "firmaLink": "Suggest it here"
+      "firmaLink": "Suggest it here",
+      "ofertaTytul": "Correct or remove an offer",
+      "ofertaOpis": "Tell us which offer it is and what to change."
     },
     "mapa": {
       "tytul": "Map of deals in Tricity",
@@ -694,7 +702,7 @@
       "okazja": "Occasion",
       "wszystkieKat": "All categories",
       "wszystkieOk": "All offers",
-      "pusto": "No such offers here today. Change the category or choose all Tricity.",
+      "pusto": "No offers here for the selected filters.",
       "wczytuje": "Loading offers…",
       "blad": "The map could not be loaded. Offer lists are below.",
       "jeszcze": "Try again",
@@ -708,13 +716,39 @@
       "zatoka": "Gdańsk Bay",
       "bezMapy": "Prefer a list?",
       "wiecej": {
-        "one": "Showing {pokazane} of {count} offer. Zoom in.",
-        "few": "Showing {pokazane} of {count} offers. Zoom in.",
-        "many": "Showing {pokazane} of {count} offers. Zoom in."
+        "one": "{count} offer in this part of the map.",
+        "few": "{count} offers in this part of the map. {pokazane} are listed, zoom in to see others.",
+        "many": "{count} offers in this part of the map. {pokazane} are listed, zoom in to see others."
       },
-      "zamiast": "instead of"
+      "zamiast": "instead of",
+      "wyczysc": "Clear filters"
     },
-    "jezykOfert": "Offers are in Polish."
+    "jezykOfert": "Offers are in Polish.",
+    "szukaj": {
+      "etykieta": "What are you looking for?",
+      "przyklad": "pizza, fryzjer, basen…",
+      "szukaj": "Search",
+      "szybkie": "Quick picks",
+      "wyniki": "Search results",
+      "wyczysc": "Clear",
+      "wiecej": "Show more",
+      "pokazWszystkie": "Show all: {liczba}",
+      "blad": "Could not load the offers.",
+      "pusto": "No offers for “{slowo}” right now.",
+      "pustoRada": "Try a shorter or different word, for example a business name. Offers are in Polish.",
+      "pustoGdzie": "It may be in another city or category.",
+      "wszedzie": "Search all offers",
+      "chipy": {
+        "lunch": "Lunch",
+        "pizza": "Pizza",
+        "fryzjer": "Hairdresser",
+        "paznokcie": "Nails",
+        "dziecko": "With kids",
+        "silownia": "Gym",
+        "masaz": "Massage",
+        "darmo": "Free"
+      }
+    }
   },
   "okazje": {
     "zwykly": {

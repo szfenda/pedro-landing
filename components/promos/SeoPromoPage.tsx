@@ -9,6 +9,7 @@ import Footer from '@/components/layout/Footer'
 import JsonLd from '@/components/seo/JsonLd'
 import UtmLink from '@/components/promos/UtmLink'
 import KafelOferty from '@/components/strona/KafelOferty'
+import JezykOfert from '@/components/strona/JezykOfert'
 import MartweZdjecia from '@/components/strona/MartweZdjecia'
 import { bezSierot, naKarte } from '@/lib/cena'
 import { SITE_URL, formatUpdated, promoWord, seoAppUrl, seoPromoUrl, type PageLink, type SeoPromo } from '@/lib/seoPromos'
@@ -24,7 +25,10 @@ export function SeoShell({ children }: { children: ReactNode }) {
             <MartweZdjecia />
             <Navigation />
             <main className="strona">
-                <div className="szer podstrona">{children}</div>
+                <div className="szer podstrona">
+                    <JezykOfert />
+                    {children}
+                </div>
             </main>
             <Footer />
         </>
@@ -74,12 +78,15 @@ export function SeoHeader({
     count,
     updatedAt,
     campaign,
+    kategoria,
 }: {
     title: string
     intro: string
     count: number
     updatedAt: string
     campaign: string
+    /** id kategorii: aplikacja otwiera się od razu na niej */
+    kategoria?: string
 }) {
     return (
         <header className="czolo">
@@ -87,7 +94,7 @@ export function SeoHeader({
             <div>
                 <p>{bezSierot(intro)}</p>
                 <Stan count={count} updatedAt={updatedAt} />
-                <a href={seoAppUrl(campaign)} className="przycisk">
+                <a href={seoAppUrl(campaign, kategoria)} className="przycisk">
                     Otwórz w aplikacji
                 </a>
             </div>
@@ -116,6 +123,12 @@ export function PromoGrid({ promos, campaign, seasonal = false }: { promos: SeoP
             ))}
         </ul>
     )
+}
+
+/** Kategorie z mniej niż 3 ofertami nie mają własnej strony; bez tej linii suma nie zgadza się z licznikiem miasta. */
+export function Pozostale({ razem, kategorie }: { razem: number; kategorie: PageLink[] }) {
+    const n = razem - kategorie.reduce((s, k) => s + k.count, 0)
+    return n > 0 ? <li className="pozostale">Pozostałe kategorie: {n}</li> : null
 }
 
 export function LinkChips({ title, links }: { title: string; links: PageLink[] }) {

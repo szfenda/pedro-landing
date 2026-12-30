@@ -376,7 +376,22 @@ export default function MapaOfert({ okazje, children }: { okazje: { slug: string
                 <p className="mapa-stan" role="status">
                     {blad ? (
                         <>{t('strona.mapa.blad')} <button type="button" onClick={() => void wczytaj()}>{t('strona.mapa.jeszcze')}</button></>
-                    ) : !oferty ? t('strona.mapa.wczytuje') : lista.length ? licznik() : t('strona.mapa.pusto')}
+                    ) : !oferty ? t('strona.mapa.wczytuje') : lista.length ? licznik() : (
+                        <>
+                            {t('strona.mapa.pusto')}{' '}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setKategoria('')
+                                    setOkazja('')
+                                    if (miasto) setMiasto('')
+                                    else lec(dopasuj(''))
+                                }}
+                            >
+                                {t('strona.mapa.wyczysc')}
+                            </button>
+                        </>
+                    )}
                 </p>
                 <ul className="mapa-lista" ref={listaRef} aria-label={t('strona.mapa.lista')}>
                     {lista.map((o) => {
@@ -390,7 +405,7 @@ export default function MapaOfert({ okazje, children }: { okazje: { slug: string
                                     <span className="d">
                                         <span className="c">{v.stara && <>{t('strona.mapa.zamiast')} <s>{bezSierot(v.stara)}</s></>}</span>
                                         <strong>{bezSierot(o.tytul)}</strong>
-                                        <small>{o.firma}, {o.miejsce}{o.karta && `. ${t('strona.zKarta', { karta: o.karta })}`}</small>
+                                        <small>{o.firma}, {o.miejsce}{o.karta && `. ${t('strona.zKarta', { karta: o.karta })}`}{o.warunek && `. ${o.warunek}`}</small>
                                     </span>
                                 </a>
                             </li>
@@ -430,7 +445,8 @@ export default function MapaOfert({ okazje, children }: { okazje: { slug: string
                     <button type="button" onClick={() => skaluj(1 / 1.6)} aria-label={t('strona.mapa.oddal')}>−</button>
                 </div>
                 <p className="mapa-info">
-                    {t('strona.mapa.legenda')}. {t('strona.mapa.przyblizone')} {t('strona.mapa.linia')}{' '}
+                    <span className="legenda">{t('strona.mapa.legenda')}. {t('strona.mapa.przyblizone')} </span>
+                    {t('strona.mapa.linia')}{' '}
                     <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
                 </p>
             </div>

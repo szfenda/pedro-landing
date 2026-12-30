@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Breadcrumbs, LinkChips, PromoGrid, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
+import Szukajka from '@/components/strona/Szukajka'
+import { odmiana } from '@/lib/cena'
+import { tylkoLekkie } from '@/lib/zdjecia'
 import { MIN_PROMOS, buildPages, cityLabel, findCity, getSeoData, promosFor, seoMetadata } from '@/lib/seoPromos'
 
 // T-079: /promocje/<miasto>/ — ISR (T-089: cron raz na dobę); strona tylko przy ≥ 3 promocjach
@@ -24,8 +27,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const n = promosFor(data, city.slug).length
     return seoMetadata(
         `/promocje/${city.slug}/`,
-        `Promocje ${cityLabel(city)} — ${n} aktualnych ofert | PEDRO`,
-        `Aktualne promocje i rabaty ${city.inName}: restauracje, uroda, zdrowie, sport, zakupy i usługi. ${n} ofert lokalnych firm sprawdzanych przez PEDRO.`
+        `Promocje ${cityLabel(city)} — ${odmiana(n, 'aktualna oferta', 'aktualne oferty', 'aktualnych ofert')} | PEDRO`,
+        `Aktualne promocje i rabaty ${city.inName}: restauracje, uroda, zdrowie, sport, zakupy i usługi. ${odmiana(n, 'oferta', 'oferty', 'ofert')} lokalnych firm sprawdzone przez PEDRO.`
     )
 }
 
@@ -42,6 +45,7 @@ export default async function CityPage({ params }: { params: Params }) {
     const otherCities = pages.cities
         .filter((c) => c.city.slug !== city.slug)
         .map((c) => ({ path: c.path, label: cityLabel(c.city), count: c.count }))
+    const najnowsze = await tylkoLekkie(promos.slice(0, CITY_LIMIT))
     const label = cityLabel(city)
     const campaign = `${city.slug}-wszystkie`
 
@@ -49,17 +53,19 @@ export default async function CityPage({ params }: { params: Params }) {
         <SeoShell>
             <Breadcrumbs items={[{ label: 'PEDRO', href: '/' }, { label: 'Promocje', href: '/promocje/' }, { label }]} />
             <SeoHeader
-                title={`Promocje — ${label}`}
-                intro={`Aktualne promocje lokalnych firm ${city.inName}, zebrane z ich stron i sprawdzane przez PEDRO. Poniżej najnowsze — pełne listy są w kategoriach, a mapa i szczegóły w aplikacji.`}
+                title={`Promocje ${city.inName}`}
+                intro={`Aktualne promocje lokalnych firm ${city.inName}, zebrane z ich stron i sprawdzane przez PEDRO. Poniżej najnowsze. Wpisz, czego szukasz, albo wybierz kategorię.`}
                 count={promos.length}
                 updatedAt={data.updatedAt}
                 campaign={campaign}
             />
             <LinkChips title={`Kategorie ${city.inName}`} links={categories} />
-            <section className="sekcja">
-                <h2 className="srodtytul">Najnowsze promocje</h2>
-                <PromoGrid promos={promos.slice(0, CITY_LIMIT)} campaign={campaign} />
-            </section>
+            <div className="sekcja">
+                <Szukajka miasto={city.slug} razem={promos.length > CITY_LIMIT ? promos.length : undefined}>
+                    <h2 className="srodtytul">Najnowsze promocje</h2>
+                    <PromoGrid promos={najnowsze} campaign={campaign} />
+                </Szukajka>
+            </div>
             <LinkChips title="Inne miasta" links={otherCities} />
             <LinkChips title="Okazje" links={pages.occasions} />
         </SeoShell>

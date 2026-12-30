@@ -8,6 +8,7 @@ import UtmLink from '@/components/promos/UtmLink'
 import { Breadcrumbs, LinkChips, PromoGrid, SeoShell, Stan, type Crumb } from '@/components/promos/SeoPromoPage'
 import { buildPages, cityLabel, seoAppUrl, seoPromoUrl, type SeoData, type SeoPromo } from '@/lib/seoPromos'
 import { bezSierot } from '@/lib/cena'
+import { tylkoLekkie } from '@/lib/zdjecia'
 import type { SeasonDef, SeasonSection } from '@/lib/season'
 import type { FaqItem } from '@/lib/seasonCopy'
 
@@ -68,7 +69,8 @@ export function SectionNav({ links }: { links: { href: string; label: string; co
     )
 }
 
-export function SeasonSections({ sections, campaign }: { sections: SeasonSection<SeoPromo>[]; campaign: string }) {
+export async function SeasonSections({ sections: wszystkie, campaign }: { sections: SeasonSection<SeoPromo>[]; campaign: string }) {
+    const sections = await Promise.all(wszystkie.map(async (s) => ({ ...s, promos: await tylkoLekkie(s.promos) })))
     return (
         <>
             {sections.map((s) => (

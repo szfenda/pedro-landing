@@ -1,35 +1,45 @@
 /**
- * T-165: które zdjęcie firmy nadaje się na duży kafelek pierwszego ekranu.
- * Zdjęcia są linkami do serwerów firm (D-042), ważą od 20 kB do kilku MB, więc przed użyciem
- * pytamy o sam rozmiar (HEAD, bez pobierania zdjęcia). Raz na dobę, najwyżej kilkanaście zapytań.
+ * T-165, T-172: które zdjęcia firm nadają się na stronę. Są linkami do serwerów firm (D-042) i ważą od 20 kB
+ * do kilku MB, więc przed użyciem pytamy o sam rozmiar (HEAD, bez pobierania zdjęcia).
+ * Ciężkie, martwe i bez podanego rozmiaru zastępuje kafelek z ceną.
  */
 import { unstable_cache } from 'next/cache'
 
 export const MAX_BAJTOW = 300_000
+const NARAZ = 10
+/** Tyle najwyżej czeka jedna strona; niesprawdzone zdjęcia dołączą przy następnym odświeżeniu. */
+const BUDZET_MS = process.env.NEXT_PHASE === 'phase-production-build' ? 45_000 : 15_000
 
-const rozmiary = unstable_cache(
-    async (adresy: string[]): Promise<Record<string, number>> => {
-        const wynik = await Promise.all(
-            adresy.map(async (url) => {
-                try {
-                    const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(2500), cache: 'no-store' })
-                    const typ = r.headers.get('content-type') ?? ''
-                    return [url, r.ok && typ.startsWith('image/') ? Number(r.headers.get('content-length')) || 0 : 0] as const
-                } catch {
-                    return [url, 0] as const
-                }
-            })
-        )
-        return Object.fromEntries(wynik)
+/** Rozmiar jednego zdjęcia, pamiętany tydzień wspólnie dla wszystkich stron. Błąd sieci nie jest zapamiętywany. */
+const rozmiar = unstable_cache(
+    async (url: string): Promise<number> => {
+        const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(8000), cache: 'no-store' })
+        if (r.status >= 500) throw new Error(String(r.status))
+        const typ = r.headers.get('content-type') ?? ''
+        return r.ok && typ.startsWith('image/') ? Number(r.headers.get('content-length')) || 0 : 0
     },
-    ['zdjecia-rozmiary-v1'],
-    { revalidate: 172800 }
+    ['zdjecie-rozmiar-v2'],
+    { revalidate: 604800 }
 )
 
-/** Pierwsza oferta z lekkim, działającym zdjęciem albo undefined (wtedy bez dużego zdjęcia). */
-export async function pierwszaLekka<T extends { foto: string | null }>(oferty: T[]): Promise<T | undefined> {
-    const ze = oferty.filter((o) => o.foto).slice(0, 9)
-    if (!ze.length) return undefined
-    const waga = await rozmiary(ze.map((o) => o.foto!))
-    return ze.find((o) => waga[o.foto!] > 0 && waga[o.foto!] <= MAX_BAJTOW)
+async function lekkie(adresy: string[]): Promise<Set<string>> {
+    const kolejka = [...new Set(adresy)]
+    const wynik = new Set<string>()
+    const koniec = Date.now() + BUDZET_MS
+    await Promise.all(
+        Array.from({ length: NARAZ }, async () => {
+            for (let url = kolejka.pop(); url && Date.now() < koniec; url = kolejka.pop()) {
+                // jedna ponowna próba: serwery małych firm bywają powolne, a zdjęcie szkoda stracić
+                const n = await rozmiar(url).catch(() => rozmiar(url!).catch(() => 0))
+                if (n > 0 && n <= MAX_BAJTOW) wynik.add(url)
+            }
+        })
+    )
+    return wynik
+}
+
+/** Te same oferty; zdjęcie zostaje tylko, gdy działa i jest lekkie. */
+export async function tylkoLekkie<T extends { imageUrl: string | null }>(promos: T[]): Promise<T[]> {
+    const ok = await lekkie(promos.flatMap((p) => (p.imageUrl ? [p.imageUrl] : [])))
+    return promos.map((p) => (p.imageUrl && !ok.has(p.imageUrl) ? { ...p, imageUrl: null } : p))
 }

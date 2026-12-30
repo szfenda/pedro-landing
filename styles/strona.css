@@ -32,6 +32,8 @@
 .naglowek .prawa > a:not(.przycisk), .naglowek .prawa > button { padding: 10px 12px; min-height: 44px; }
 .naglowek .przycisk { min-height: 44px; padding: 0 18px; }
 .naglowek .hamburger { display: none; }
+.naglowek .przycisk { white-space: nowrap; } .naglowek .krotki { display: none; }
+@media (max-width: 480px) { .naglowek .dlugi { display: none; } .naglowek .krotki { display: inline; } }
 .menu-telefon { position: absolute; inset: 100% 0 auto 0; background: #fff; border-bottom: 1px solid color-mix(in srgb, var(--tusz) 16%, transparent); box-shadow: 0 18px 30px #1b143314; padding: 8px var(--bok) 20px; }
 .menu-telefon a, .menu-telefon button { display: flex; width: 100%; align-items: center; min-height: 52px; font-size: 19px; font-weight: 600; text-align: left; border-bottom: 1px solid color-mix(in srgb, var(--tusz) 12%, transparent); }
 
@@ -45,6 +47,25 @@
 .miasta-filtr button { flex: none; border-bottom: 3px solid transparent; padding: 12px 0; min-height: 48px; font-weight: 600; color: var(--cichy); }
 .miasta-filtr button span { font-weight: 400; font-variant-numeric: tabular-nums; margin-left: 5px; }
 .miasta-filtr [aria-pressed=true] { color: var(--tusz); border-color: var(--kolor); }
+
+/* szukanie (T-172) */
+.szukajka { margin-top: clamp(18px, 2.2vw, 30px); }
+.szukajka form { display: flex; gap: 8px; max-width: 760px; }
+.szukajka .pole { flex: 1; min-width: 0; }
+.szukajka input, .szukajka select { width: 100%; min-height: 52px; padding: 0 16px; background: #fff; color: var(--tusz); border: 2px solid var(--tusz); border-radius: 3px; font: inherit; font-size: 17px; }
+.szybkie { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.szybkie button { min-height: 44px; padding: 0 16px; border-radius: 3px; background: var(--jasny); font-weight: 600; white-space: nowrap; }
+.szybkie button:hover { background: color-mix(in srgb, var(--kolor) 18%, white); }
+.szybkie [aria-pressed=true] { background: var(--kolor); color: var(--na); }
+.wyniki { padding-block: 26px clamp(40px, 5vw, 72px); }
+.stan-wynikow { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; margin-bottom: 20px; font-size: 18px; }
+.stan-wynikow button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.pusto { display: grid; gap: 14px; justify-items: start; }
+.wyniki .karty + .przycisk { margin-top: 34px; }
+.jezyk-ofert { font-size: 15px; color: var(--cichy); margin-block: 10px; }
+.reszta { margin-top: calc(-1 * clamp(20px, 3vw, 60px)); padding-bottom: clamp(48px, 6vw, 96px); }
+.podstrona .szukajka { margin-bottom: clamp(24px, 3vw, 40px); } .podstrona .szukajka > div[hidden] { display: none; } .podstrona .szybkie { margin-bottom: 26px; }
+.kafel .opis .warunek { display: block; color: var(--tusz); font-weight: 600; }
 
 /* karta oferty */
 .mozaika { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 24px; padding-block: 24px clamp(56px, 7vw, 112px); }
@@ -122,7 +143,8 @@
 .gdzie h3 a:hover { color: var(--kolor); }
 .gdzie h3 span { font-size: 17px; font-weight: 450; letter-spacing: 0; margin-left: 10px; vertical-align: .1em; }
 .gdzie p, .lista-linkow { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.gdzie p a, .lista-linkow a { padding: 7px 0; text-decoration: underline; text-decoration-color: var(--linia); text-underline-offset: 5px; }
+.gdzie p > span, .pozostale { padding: 10px 0; color: var(--cichy); }
+.gdzie p a, .lista-linkow a { padding: 10px 0; text-decoration: underline; text-decoration-color: var(--linia); text-underline-offset: 5px; }
 .gdzie p a:hover, .lista-linkow a:hover { text-decoration-color: var(--kolor); color: var(--kolor); }
 
 /* co to jest PEDRO */
@@ -215,7 +237,7 @@
   .naglowek > .szer { height: 58px; } .logo-pedro { width: 104px; height: 28px; }
   .karty { grid-template-columns: 1fr 1fr; gap: 26px 12px; }
   .start { padding-top: 22px; } .start .gora { gap: 14px; }
-  .start h1 { font-size: clamp(2.6rem, 13.2vw, 3.8rem); }
+  .start h1 { font-size: min(13.2vw, 3.8rem); }
   .wstep .przycisk { display: none; }
   .miasta-filtr { gap: 22px; margin-inline: calc(var(--bok) * -1); padding-inline: var(--bok); margin-top: 12px; }
   .mozaika { gap: 26px 12px; padding-top: 0; }
@@ -329,3 +351,14 @@
 .kontakt h1 { font-size: clamp(2.6rem, 6vw, 5.4rem); }
 .kontakt .obok { display: grid; gap: 14px; align-content: start; justify-items: start; }
 @media (max-width: 1000px) { .kontakt { grid-template-columns: 1fr; } }
+
+/* T-172: telefon */
+.dolny[hidden] { display: none; }
+@media (max-width: 760px) {
+  .miasta-filtr { mask-image: linear-gradient(to right, #000 86%, transparent); -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); padding-right: 15%; }
+  .szukajka form { flex-wrap: wrap; } .szukajka .pole { flex: 1 1 100%; } .szukajka .gdzie-szukac { flex: 1; min-width: 0; }
+  .szybkie { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--bok) * -1); padding-inline: var(--bok) 15%; mask-image: linear-gradient(to right, #000 86%, transparent); -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); }
+  .szybkie button { flex: none; }
+  .mapa-info .legenda { display: none; }
+  .strona h1, .strona h2 { overflow-wrap: break-word; }
+}

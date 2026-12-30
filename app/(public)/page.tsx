@@ -9,7 +9,9 @@ import BlokOkazji from '@/components/strona/BlokOkazji'
 import LinkAplikacji from '@/components/strona/LinkAplikacji'
 import LinkFirmy from '@/components/strona/LinkFirmy'
 import MartweZdjecia from '@/components/strona/MartweZdjecia'
+import DolnyPasek from '@/components/strona/DolnyPasek'
 import Mozaika from '@/components/strona/Mozaika'
+import Szukajka from '@/components/strona/Szukajka'
 import T, { TLiczba } from '@/components/strona/T'
 import { bezSierot, krotkiTytul, naKarte, wartosc } from '@/lib/cena'
 import { socialLinks } from '@/lib/assets'
@@ -17,7 +19,7 @@ import { okazjaNaDzis, ulozMozaike, wybierzNaGore } from '@/lib/okazje'
 import { promoUrl } from '@/lib/publicPromos'
 import { findSeason, groupSections, mentionsAlcohol, seasonPromos, warsawDay } from '@/lib/season'
 import { CATEGORIES, CITIES, SITE_URL, buildPages, getFirmCount, getSeoData, type SeoPromo } from '@/lib/seoPromos'
-import { pierwszaLekka } from '@/lib/zdjecia'
+import { tylkoLekkie } from '@/lib/zdjecia'
 import pl from '@/messages/pl.json'
 
 // T-089: dane z dziennej kopii; przelicza cron (rano i po północy), 48 h to tylko zapas
@@ -67,6 +69,12 @@ function doRubryki(promos: SeoPromo[]): SeoPromo[] {
         .slice(0, 4)
 }
 
+/** Kategorie z mniej niż 3 ofertami nie mają strony; dopisek domyka sumę do licznika miasta. */
+function Reszta({ miasto }: { miasto: { count: number; categories: { count: number }[] } }) {
+    const n = miasto.count - miasto.categories.reduce((s, k) => s + k.count, 0)
+    return n > 0 ? <span><T k="strona.gdzie.pozostale" p={{ liczba: n }} /></span> : null
+}
+
 export default async function Home() {
     const [data, firmy] = await Promise.all([getSeoData(), getFirmCount()])
     const now = new Date()
@@ -87,8 +95,8 @@ export default async function Home() {
             const wybrane = wybierzNaGore(pula.filter(zMiasta), okazja.naGorze)
             // mała okazja: dopełniamy zwykłymi ofertami, żeby siatka nie była pusta
             if (wybrane.length < 9 && trwa) wybrane.push(...wybierzNaGore(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.includes(p)), [], 9 - wybrane.length))
-            const karty = wybrane.map(naKarte)
-            const duza = slug ? undefined : await pierwszaLekka(karty)
+            const karty = (await tylkoLekkie(wybrane)).map(naKarte)
+            const duza = slug ? undefined : karty.find((k) => k.foto)
             if (!slug) zDuzym = !!duza
             return { slug, liczba: (trwa ? sezonowe : wszystkie).filter(zMiasta).length, oferty: ulozMozaike(karty, duza) }
         })
@@ -124,7 +132,11 @@ export default async function Home() {
                             <LinkAplikacji miejsce="hero" className="przycisk"><T k="strona.start.wszystkie" /></LinkAplikacji>
                         </div>
                     </div>
-                    {widoczneMiasta.length > 0 && <Mozaika miasta={widoczneMiasta} zDuzym={zDuzym} />}
+                    {widoczneMiasta.length > 0 && (
+                        <Szukajka>
+                            <Mozaika miasta={widoczneMiasta} zDuzym={zDuzym} />
+                        </Szukajka>
+                    )}
                 </section>
 
                 {trwa ? (
@@ -164,13 +176,15 @@ export default async function Home() {
                         <h2><T k="strona.rubryki.tytul" /></h2>
                         <div className="kolumny">
                             {CATEGORIES.map((c) => {
-                                const lista = doRubryki(bezAlkoholu.filter((p) => p.categoryId === c.id))
                                 // link do miasta z największą liczbą ofert tej kategorii
                                 const cel = strony.cities
                                     .map((m) => ({ slug: m.city.slug, l: m.categories.find((k) => k.path.endsWith(`/${c.slug}/`)) }))
                                     .filter((x) => x.l)
                                     .sort((a, b) => b.l!.count - a.l!.count)[0]
-                                if (!cel || !lista.length) return null
+                                if (!cel) return null
+                                // podpis mówi „w Gdańsku”, więc oferty też tylko stamtąd (T-172)
+                                const lista = doRubryki(bezAlkoholu.filter((p) => p.categoryId === c.id && p.citySlug === cel.slug))
+                                if (!lista.length) return null
                                 return (
                                     <div className="rubryka" key={c.id}>
                                         <h3>
@@ -217,6 +231,7 @@ export default async function Home() {
                                                     <T k={`strona.kategorie.${CATEGORIES.find((k) => l.path.endsWith(`/${k.slug}/`))!.id}`} /> {l.count}
                                                 </Link>
                                             ))}
+                                            <Reszta miasto={c} />
                                         </p>
                                     </li>
                                 ))}
@@ -252,7 +267,7 @@ export default async function Home() {
                         <div className="obok">
                             <p>{firmy !== null && <><TLiczba k="strona.firmy.licznik" n={firmy} /> </>}<T k="strona.firmy.beta" /></p>
                             <LinkFirmy className="przycisk limonkowy"><T k="strona.firmy.dodaj" /></LinkFirmy>
-                            <Link className="odsylacz" href="/kontakt/"><T k="strona.firmy.popraw" /></Link>
+                            <Link className="odsylacz" href="/kontakt/?temat=oferta"><T k="strona.firmy.popraw" /></Link>
                         </div>
                         <ul>
                             {[1, 2, 3].map((n) => <li key={n}><T k={`strona.firmy.p${n}`} /></li>)}
@@ -281,11 +296,11 @@ export default async function Home() {
                 </section>
             </main>
             <Footer />
-            <div className="dolny">
+            <DolnyPasek>
                 <LinkAplikacji miejsce="sticky" className="przycisk">
                     {razem ? <TLiczba k="strona.start.dolny" n={razem} /> : <T k="strona.menu.otworz" />}
                 </LinkAplikacji>
-            </div>
+            </DolnyPasek>
         </div>
     )
 }

@@ -7,7 +7,7 @@
  * bez obejścia przez REST.
  *
  * Na stronach pokazujemy MNIEJ niż aplikacja: tytuł, firma, rabat, dzielnica, ważność.
- * Bez adresów, opisów i linków do źródeł (T-077 — mniej do kopiowania). Zdjęcie to link do strony firmy (D-042).
+ * Jedna linia warunku na kartę (T-172). Bez adresów, opisów i linków do źródeł (T-077 — mniej do kopiowania). Zdjęcie to link do strony firmy (D-042).
  * Położenie (T-165) zaokrąglone do ok. 100 m, tylko dla /mapa/; na strony /promocje/ nie trafia.
  * Moduł tylko serwerowy (firebase-admin). `sourceUrl` czytamy tylko do filtra widoczności (jak aplikacja), nigdy nie wychodzi na stronę.
  */
@@ -15,6 +15,7 @@ import { unstable_cache } from 'next/cache'
 import { adminDb } from '@/lib/firebase-admin'
 import { WEB_APP_URL, allPromosUrl, promoUrl, type PromosToday } from '@/lib/publicPromos'
 import { countFirms } from '@/lib/firmCount'
+import { warunekZ } from '@/lib/cena'
 import {
     FERIE,
     SEASONS,
@@ -58,20 +59,22 @@ export interface CategoryDef {
     name: string
     /** do zdań: „w kategorii …” */
     lower: string
+    /** nagłówek: „Promocje <fraza> w Gdańsku” (T-172) */
+    fraza: string
     emoji: string
     color: string
 }
 // Kolory i ikony jak w components/sections/PromosToday.tsx (aplikacja: utils/categories.ts)
 export const CATEGORIES: CategoryDef[] = [
-    { id: '1', slug: 'restauracje', name: 'Restauracje', lower: 'restauracje', emoji: '🍽️', color: '#F97316' },
-    { id: '2', slug: 'uroda', name: 'Uroda', lower: 'uroda', emoji: '💇', color: '#EC4899' },
-    { id: '3', slug: 'zdrowie', name: 'Zdrowie', lower: 'zdrowie', emoji: '❤️', color: '#EF4444' },
-    { id: '4', slug: 'rozrywka', name: 'Rozrywka', lower: 'rozrywka', emoji: '🎮', color: '#8B5CF6' },
-    { id: '5', slug: 'sport', name: 'Sport', lower: 'sport', emoji: '🏋️', color: '#10B981' },
-    { id: '6', slug: 'turystyka', name: 'Turystyka', lower: 'turystyka', emoji: '✈️', color: '#3B82F6' },
-    { id: '7', slug: 'zakupy', name: 'Zakupy', lower: 'zakupy', emoji: '🎁', color: '#F59E0B' },
-    { id: '8', slug: 'uslugi', name: 'Usługi', lower: 'usługi', emoji: '🔧', color: '#6B7280' },
-    { id: '9', slug: 'auto', name: 'Auto', lower: 'auto', emoji: '🚗', color: '#1F2937' },
+    { id: '1', slug: 'restauracje', name: 'Restauracje', lower: 'restauracje', fraza: 'w restauracjach', emoji: '🍽️', color: '#F97316' },
+    { id: '2', slug: 'uroda', name: 'Uroda', lower: 'uroda', fraza: 'w salonach urody', emoji: '💇', color: '#EC4899' },
+    { id: '3', slug: 'zdrowie', name: 'Zdrowie', lower: 'zdrowie', fraza: 'na zdrowie', emoji: '❤️', color: '#EF4444' },
+    { id: '4', slug: 'rozrywka', name: 'Rozrywka', lower: 'rozrywka', fraza: 'na rozrywkę', emoji: '🎮', color: '#8B5CF6' },
+    { id: '5', slug: 'sport', name: 'Sport', lower: 'sport', fraza: 'na sport', emoji: '🏋️', color: '#10B981' },
+    { id: '6', slug: 'turystyka', name: 'Turystyka', lower: 'turystyka', fraza: 'na noclegi i wycieczki', emoji: '✈️', color: '#3B82F6' },
+    { id: '7', slug: 'zakupy', name: 'Zakupy', lower: 'zakupy', fraza: 'na zakupy', emoji: '🎁', color: '#F59E0B' },
+    { id: '8', slug: 'uslugi', name: 'Usługi', lower: 'usługi', fraza: 'na usługi', emoji: '🔧', color: '#6B7280' },
+    { id: '9', slug: 'auto', name: 'Auto', lower: 'auto', fraza: 'dla kierowców', emoji: '🚗', color: '#1F2937' },
 ]
 export const FALLBACK_CATEGORY_STYLE = { emoji: '🏷️', color: '#6C5CE7' }
 
@@ -138,6 +141,8 @@ export interface SeoPromo {
     imageUrl: string | null
     /** T-165: [długość, szerokość] zaokrąglone do 0,001° albo null (tylko /mapa/) */
     geo: [number, number] | null
+    /** T-172: jedna krótka linia warunku (dni, godziny, wpisowe…), nigdy całe warunki */
+    warunek: string | null
 }
 
 export interface SeoData {
@@ -181,6 +186,7 @@ async function readFromFirestore(): Promise<SeoData | null> {
             'validUntilEstimated',
             'summary',
             'requirements',
+            'schedule',
             'sourceUrl',
             'status',
             'publishedAt',
@@ -226,9 +232,10 @@ async function readFromFirestore(): Promise<SeoData | null> {
             district,
             featuredUntil: f.featured === true && featuredUntil ? featuredUntil.getTime() : null,
             lastDay: validUntil ? warsawDay(validUntil) : null,
-            // opis i warunki służą tylko do tych dwóch pól, nie trafiają na stronę
+            // opis i pełne warunki nie trafiają na stronę, służą tylko do tych pól
             stay: isStay(categoryId, [title, businessName, str(f.summary), requirements, str(f.sourceUrl)].join(' ')),
             residentCard: residentCardLabel(title, requirements, campaigns),
+            warunek: warunekZ(str(f.schedule), requirements),
             imageUrl: f.imageKind === 'photo' && str(f.imageUrl).startsWith('https://') ? str(f.imageUrl) : null,
             geo:
                 typeof f.latitude === 'number' && typeof f.longitude === 'number'
@@ -244,7 +251,7 @@ async function readFromFirestore(): Promise<SeoData | null> {
  * Jeden odczyt kolekcji na okres odświeżania — wspólny dla wszystkich stron i sitemap
  * (cache danych Next.js), a w obrębie procesu dodatkowo zapamiętana obietnica (build).
  */
-const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v4'], {
+const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v5'], {
     revalidate: SEO_REVALIDATE_SECONDS,
     tags: [PROMOS_CACHE_TAG],
 })
@@ -395,8 +402,9 @@ export function seoPromoUrl(id: string, campaign: string): string {
     return `${WEB_APP_URL}/promo/${encodeURIComponent(id)}?utm_source=seo&utm_medium=landing&utm_campaign=${encodeURIComponent(campaign)}`
 }
 
-export function seoAppUrl(campaign: string): string {
-    return `${WEB_APP_URL}/?utm_source=seo&utm_medium=landing&utm_campaign=${encodeURIComponent(campaign)}`
+/** `kategoria`: id kategorii w aplikacji (te same co tutaj). Miasta w adresie aplikacja nie przyjmuje. */
+export function seoAppUrl(campaign: string, kategoria?: string): string {
+    return `${WEB_APP_URL}/${kategoria ? `category/${kategoria}` : ''}?utm_source=seo&utm_medium=landing&utm_campaign=${encodeURIComponent(campaign)}`
 }
 
 /** „21.11.2026, 14:05” w strefie Polski. */

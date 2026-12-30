@@ -54,6 +54,7 @@ export default function KafelOferty({
             <p className="opis">
                 {[o.firma, o.miejsce].filter(Boolean).join(', ')}
                 {o.karta && <span className="z-karta"><T k="strona.zKarta" p={{ karta: o.karta }} /></span>}
+                {o.warunek && <span className="warunek">{bezSierot(o.warunek)}</span>}
                 {termin && <span className="block">{o.doKiedy ? <T k="strona.doDnia" p={{ data: o.doKiedy }} /> : <T k="strona.doOdwolania" />}</span>}
             </p>
         </Link>

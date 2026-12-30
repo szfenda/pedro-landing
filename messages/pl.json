@@ -19,7 +19,11 @@
       "messagePlaceholder": "Twoja wiadomość...",
       "submit": "Wyślij wiadomość",
       "sending": "Wysyłanie...",
-      "sent": "Wysłano ✓"
+      "sent": "Wysłano ✓",
+      "offer": "Nazwa oferty albo link",
+      "offerHelper": "Dzięki temu od razu wiemy, którą promocję poprawić lub usunąć.",
+      "offerError": "Podaj nazwę oferty albo link",
+      "offerMessage": "Co zmienić? Na przykład nowa cena, inne godziny albo „proszę usunąć”."
     },
     "success": {
       "title": "Dziękujemy!",
@@ -601,7 +605,8 @@
         "one": "Zobacz ofertę",
         "few": "Zobacz wszystkie {count} oferty",
         "many": "Zobacz wszystkie {count} ofert"
-      }
+      },
+      "reszta": "{gdzie}: zobacz promocje ({liczba})"
     },
     "okazja": {
       "pomysl": "Wybierz pomysł",
@@ -619,7 +624,8 @@
     },
     "gdzie": {
       "tytul": "Wybierz miasto",
-      "mapa": "Zobacz oferty na mapie"
+      "mapa": "Zobacz oferty na mapie",
+      "pozostale": "pozostałe: {liczba}"
     },
     "coTo": {
       "tytul": "Co to jest PEDRO",
@@ -685,7 +691,9 @@
       "opis": "Pytanie, błąd w ofercie, współpraca? Napisz.",
       "email": "Możesz też napisać na",
       "firma": "Brakuje firmy w PEDRO?",
-      "firmaLink": "Zgłoś ją tutaj"
+      "firmaLink": "Zgłoś ją tutaj",
+      "ofertaTytul": "Popraw lub usuń promocję",
+      "ofertaOpis": "Napisz, której oferty dotyczy sprawa i co zmienić."
     },
     "mapa": {
       "tytul": "Mapa promocji w Trójmieście",
@@ -694,7 +702,7 @@
       "okazja": "Okazja",
       "wszystkieKat": "Wszystkie kategorie",
       "wszystkieOk": "Wszystkie oferty",
-      "pusto": "Tu nie ma dziś takich ofert. Zmień kategorię albo wybierz całe Trójmiasto.",
+      "pusto": "Nie ma tu ofert dla wybranych filtrów.",
       "wczytuje": "Wczytuję oferty…",
       "blad": "Nie udało się wczytać mapy. Listy ofert są niżej.",
       "jeszcze": "Spróbuj ponownie",
@@ -708,13 +716,39 @@
       "zatoka": "Zatoka Gdańska",
       "bezMapy": "Wolisz listę?",
       "wiecej": {
-        "one": "Pokazujemy {pokazane} z {count} oferty. Przybliż mapę.",
-        "few": "Pokazujemy {pokazane} z {count} ofert. Przybliż mapę.",
-        "many": "Pokazujemy {pokazane} z {count} ofert. Przybliż mapę."
+        "one": "Na tym kawałku mapy: {count} oferta.",
+        "few": "Na tym kawałku mapy: {count} oferty. Na liście {pokazane}, przybliż, żeby zobaczyć inne.",
+        "many": "Na tym kawałku mapy: {count} ofert. Na liście {pokazane}, przybliż, żeby zobaczyć inne."
       },
-      "zamiast": "zamiast"
+      "zamiast": "zamiast",
+      "wyczysc": "Wyczyść filtry"
     },
-    "jezykOfert": ""
+    "jezykOfert": "",
+    "szukaj": {
+      "etykieta": "Czego szukasz?",
+      "przyklad": "Pizza, fryzjer, basen…",
+      "szukaj": "Szukaj",
+      "szybkie": "Szybkie wybory",
+      "wyniki": "Wyniki szukania",
+      "wyczysc": "Wyczyść",
+      "wiecej": "Pokaż więcej",
+      "pokazWszystkie": "Pokaż wszystkie: {liczba}",
+      "blad": "Nie udało się wczytać ofert.",
+      "pusto": "Nie mamy teraz ofert dla „{slowo}”.",
+      "pustoRada": "Spróbuj krótszego albo innego słowa, na przykład nazwy firmy.",
+      "pustoGdzie": "Może jest w innym mieście albo kategorii.",
+      "wszedzie": "Szukaj we wszystkich ofertach",
+      "chipy": {
+        "lunch": "Lunch",
+        "pizza": "Pizza",
+        "fryzjer": "Fryzjer",
+        "paznokcie": "Paznokcie",
+        "dziecko": "Z dzieckiem",
+        "silownia": "Siłownia",
+        "masaz": "Masaż",
+        "darmo": "Za darmo"
+      }
+    }
   },
   "okazje": {
     "zwykly": {

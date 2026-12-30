@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
+import JezykOfert from './JezykOfert'
 import KafelOferty from './KafelOferty'
 import { useTranslation } from '@/lib/i18n-context'
 import { promoUrl } from '@/lib/publicPromos'
@@ -30,6 +32,7 @@ export default function Mozaika({ miasta, zDuzym }: { miasta: MiastoMozaiki[]; z
                 ))}
             </div>
             <h2 className="tylko-czytnik">{t('strona.start.naDzis')}</h2>
+            <JezykOfert />
             <div className="mozaika" aria-live="polite">
                 {lista.oferty.map((o, i) => (
                     <KafelOferty
@@ -42,6 +45,11 @@ export default function Mozaika({ miasta, zDuzym }: { miasta: MiastoMozaiki[]; z
                     />
                 ))}
             </div>
+            <p className="reszta">
+                <Link className="przycisk" href={lista.slug ? `/promocje/${lista.slug}/` : '/promocje/'}>
+                    {t('strona.start.reszta', { gdzie: t(`strona.miasta.${lista.slug}`), liczba: lista.liczba })}
+                </Link>
+            </p>
         </>
     )
 }

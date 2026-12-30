@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Breadcrumbs, LinkChips, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
-import { buildPages, cityLabel, getSeoData, promoWord, seoMetadata } from '@/lib/seoPromos'
+import { Breadcrumbs, LinkChips, Pozostale, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
+import Szukajka from '@/components/strona/Szukajka'
+import { buildPages, getSeoData, promoWord, seoMetadata } from '@/lib/seoPromos'
 
 // T-079: spis stron „promocje <miasto> <kategoria>” — ISR (T-089: cron raz na dobę)
 export const revalidate = 172800 // T-089: zapas 48 h; odświeża cron (dane rano, strony po północy)
@@ -32,11 +33,12 @@ export default async function PromocjePage() {
                 updatedAt={data.updatedAt}
                 campaign="spis"
             />
+            <Szukajka>{null}</Szukajka>
             <ol className="spis-miast">
                 {cities.map(({ city, count, path, categories }) => (
                     <li key={city.slug}>
                         <h2>
-                            <Link href={path}>Promocje — {cityLabel(city)}</Link>
+                            <Link href={path}>Promocje {city.inName}</Link>
                             <span>
                                 {count} {promoWord(count)}
                             </span>
@@ -49,6 +51,7 @@ export default async function PromocjePage() {
                                     </Link>
                                 </li>
                             ))}
+                            <Pozostale razem={count} kategorie={categories} />
                         </ul>
                     </li>
                 ))}

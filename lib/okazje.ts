@@ -30,8 +30,9 @@ export const OKAZJE_STRONY: OkazjaStrony[] = [
         id: 'zwykly',
         barwy: { kolor: '#6C5CE7', na: '#FFFFFF', jasny: '#EFEDFD', tusz: '#1B1433' },
         naGorze: [
-            'restauracja-lawenda.pl__danie-dnia',
+            // na pierwszym miejscu zdjęcie musi pokazywać to, co jest w tytule (T-172)
             'pizzerialaparma.pl__szalone-godziny',
+            'barmlecznygdansk.pl__danie-dnia',
             'experyment.gdynia.pl__happy-hours',
             'jestemzgdanska.pl__z-karta-mieszkanca-35-na-rowerowe-wyprawy',
             'strefazoltar.pl__lasertag-taniej',

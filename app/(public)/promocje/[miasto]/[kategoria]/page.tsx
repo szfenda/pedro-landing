@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Breadcrumbs, LinkChips, PromoGrid, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
+import Szukajka from '@/components/strona/Szukajka'
+import { odmiana } from '@/lib/cena'
+import { tylkoLekkie } from '@/lib/zdjecia'
 import {
     CITIES,
     MIN_PROMOS,
@@ -35,8 +38,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const n = promosFor(data, city.slug, cat.slug).length
     return seoMetadata(
         `/promocje/${city.slug}/${cat.slug}/`,
-        `Promocje ${cat.lower} ${cityLabel(city)} — ${n} aktualnych | PEDRO`,
-        `${n} aktualnych promocji i rabatów ${city.inName} w kategorii ${cat.lower}. Oferty lokalnych firm sprawdzane przez PEDRO — szczegóły i mapa w aplikacji.`
+        `Promocje ${cat.lower} ${cityLabel(city)} — ${odmiana(n, 'aktualna oferta', 'aktualne oferty', 'aktualnych ofert')} | PEDRO`,
+        `Rabaty i promocje ${city.inName} w kategorii ${cat.lower}: ${odmiana(n, 'aktualna oferta', 'aktualne oferty', 'aktualnych ofert')}. Oferty lokalnych firm sprawdzane przez PEDRO — szczegóły i mapa w aplikacji.`
     )
 }
 
@@ -49,6 +52,7 @@ export default async function CityCategoryPage({ params }: { params: Params }) {
     const promos = promosFor(data, city.slug, cat.slug)
     if (promos.length < MIN_PROMOS) notFound()
 
+    const lekkie = await tylkoLekkie(promos)
     const label = cityLabel(city)
     const campaign = `${city.slug}-${cat.slug}`
     const pages = buildPages(data)
@@ -75,13 +79,16 @@ export default async function CityCategoryPage({ params }: { params: Params }) {
                 ]}
             />
             <SeoHeader
-                title={`Promocje ${cat.lower} — ${label}`}
+                title={`Promocje ${cat.fraza} ${city.inName}`}
                 intro={`Aktualne promocje i rabaty ${city.inName} w kategorii ${cat.lower}, zebrane ze stron lokalnych firm i sprawdzane przez PEDRO. Szczegóły, mapę i warunki znajdziesz w aplikacji.`}
                 count={promos.length}
                 updatedAt={data.updatedAt}
                 campaign={campaign}
+                kategoria={cat.id}
             />
-            <PromoGrid promos={promos} campaign={campaign} />
+            <Szukajka miasto={city.slug} kategoria={cat.id}>
+                <PromoGrid promos={lekkie} campaign={campaign} />
+            </Szukajka>
             <LinkChips title={`Inne kategorie ${city.inName}`} links={otherCategories} />
             <LinkChips title={`${cat.name} w innych miastach`} links={sameInOtherCities} />
         </SeoShell>

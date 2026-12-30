@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { naKarte } from '@/lib/cena'
+import { tylkoLekkie } from '@/lib/zdjecia'
 import { doWiersza } from '@/lib/mapa'
 import { OCCASIONS, getSeoData, promosForOccasion } from '@/lib/seoPromos'
 
@@ -16,6 +17,7 @@ export async function GET() {
     const okazje = new Map<string, string[]>()
     for (const o of OCCASIONS) for (const p of promosForOccasion(data, o)) okazje.set(p.id, [...(okazje.get(p.id) ?? []), o.slug])
     return NextResponse.json({
-        oferty: data.promos.filter((p) => p.geo).map((p) => doWiersza(naKarte(p), okazje.get(p.id) ?? [], p.geo!)),
+        // te same dane czyta szukanie (T-172), dlatego ze zdjęciem, ale tylko lekkim
+        oferty: (await tylkoLekkie(data.promos)).filter((p) => p.geo).map((p) => doWiersza(naKarte(p), okazje.get(p.id) ?? [], p.geo!)),
     })
 }
