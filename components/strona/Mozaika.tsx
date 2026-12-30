@@ -36,12 +36,12 @@ export default function Mozaika({ miasta }: { miasta: MiastoMozaiki[] }) {
             </div>
             <JezykOfert />
             <div className="karty" aria-live="polite">
-                {lista.oferty.map((o, i) => (
+                {lista.oferty.map((o) => (
                     <KafelOferty
                         key={`${lista.slug}${o.id}`}
                         o={o}
                         href={promoUrl(o.id)}
-                        pilne={i < 2 && lista === miasta[0]}
+                        pozniej
                         pelna={!o.foto && bez++ % 2 === 0}
                     />
                 ))}

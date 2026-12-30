@@ -34,15 +34,14 @@ export const OKAZJE_STRONY: OkazjaStrony[] = [
         telefon: ['experyment.gdynia.pl__happy-hours', 'kartcenter.pl__tani-wtorek', 'strefazoltar.pl__lasertag'],
         naGorze: [
             // na pierwszym miejscu zdjęcie musi pokazywać to, co jest w tytule (T-172)
-            'pizzerialaparma.pl__szalone-godziny',
             'barmlecznygdansk.pl__danie-dnia',
-            'experyment.gdynia.pl__happy-hours',
+            'pizzeriaibis.pl__pizza-30-cm-za-27',
             'jumpcity.pl__happy-hours',
             'strefazoltar.pl__vr-flight',
             'booksy.com__manicure-i-pedicure-hybrydowy-razem',
             'justgym.pl__just-gym',
-            'mydiner.pl__lunch-combo',
             'fivesenses.pl__floating',
+            'booksy.com__sroda-i-czwartek-dwa-przeklucia',
         ],
     },
     {

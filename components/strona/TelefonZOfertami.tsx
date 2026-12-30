@@ -23,7 +23,7 @@ export default function TelefonZOfertami({ oferty }: { oferty: OfertaTelefonu[] 
             <img
                 src="/assets/a/telefon-480.webp"
                 srcSet="/assets/a/telefon-480.webp 480w, /assets/a/telefon-831.webp 831w"
-                sizes="(max-width: 860px) 300px, 440px"
+                sizes="(max-width: 860px) 240px, 440px"
                 alt=""
                 width={831}
                 height={1080}

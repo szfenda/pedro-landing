@@ -4,6 +4,8 @@
   --kolor: #6C5CE7; --na: #FFFFFF; --jasny: #EFEDFD; --tusz: #2D3436;
   --limonka: #CCFF00; --atrament: #2D3436; --roz: #FF5FC4; --papier: #F7F9FC;
   --bok: clamp(16px, 3.6vw, 56px); --ramka: 3px solid var(--tusz);
+  /* poświata jak na dawnym zdjęciu tła, ale bez pobierania pliku */
+  --poswiata: radial-gradient(60% 55% at 100% 0, #B45CE8b3, transparent), radial-gradient(55% 60% at 0 100%, #9A4FE0a6, transparent), linear-gradient(#4A37CDa6, #4A37CDa6);
   --naglowki: var(--font-dela), var(--font-schibsted), system-ui, sans-serif;
 }
 .strona { background: var(--papier); color: var(--tusz); font-size: 17px; line-height: 1.5;
@@ -40,10 +42,10 @@
 .menu-telefon a, .menu-telefon button { display: flex; width: 100%; align-items: center; min-height: 54px; font-size: 19px; font-weight: 700; text-align: left; border-bottom: 1px solid #ffffff3d; }
 
 /* pierwszy ekran */
-.gora-strony { position: relative; background: var(--kolor) url(/assets/a/tlo.webp) center/cover; color: #fff; border-bottom: var(--ramka); }
+.gora-strony { position: relative; background: var(--poswiata), var(--kolor); color: #fff; border-bottom: var(--ramka); }
 .gora-strony::after { content: ""; position: absolute; inset: 0 0 0 58%; background: var(--kolor) url(/assets/a/wzor.webp) center/cover; border-left: var(--ramka); }
 /* inna okazja: te same tła, tylko w jej kolorze */
-.gora-strony.okazyjna, .gora-strony.okazyjna::after { background-blend-mode: luminosity; }
+.gora-strony.okazyjna { --poswiata: linear-gradient(transparent, transparent); } .gora-strony.okazyjna::after { background-blend-mode: luminosity; }
 .gora-strony > * { position: relative; z-index: 1; }
 .gora-strony .naglowek { background: none; border: 0; z-index: 40; }
 .pierwszy { display: grid; grid-template-columns: 58fr 42fr; align-items: center; min-height: min(680px, calc(100svh - 160px)); }
@@ -222,7 +224,7 @@
 
 /* podstrony: fioletowy pas z tytułem na całą szerokość (bez wychodzenia poza ekran) */
 .podstrona { padding-block: 0 clamp(56px, 7vw, 104px); }
-.okruszki, .czolo { color: #fff; border-image: conic-gradient(#6C5CE7 0 0) fill 0/0/0 100vw; }
+.okruszki, .czolo { color: #fff; background: #6C5CE7; border-image: conic-gradient(#6C5CE7 0 0) fill 0/0/0 100vw; }
 .okruszki { font-size: 15px; font-weight: 600; padding: 18px 0 0; }
 .okruszki ol { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 .okruszki a { text-decoration: underline; text-underline-offset: 4px; padding: 5px 0; display: inline-block; }
@@ -254,7 +256,7 @@
 .spis-miast h2 span { display: block; font-family: var(--font-schibsted), sans-serif; font-size: 16.5px; font-weight: 600; letter-spacing: 0; margin-top: 6px; }
 
 /* /szop/: realistyczny szop z filmów (obraz i tło: SZOP w app/(public)/szop/page.tsx) */
-.szop-gora { display: grid; grid-template-columns: 1fr 1fr; margin-inline: calc(var(--bok) * -1); background: #6C5CE7 url(/assets/a/tlo.webp) center/cover; color: #fff; border: var(--ramka); border-top: 0; }
+.szop-gora { display: grid; grid-template-columns: 1fr 1fr; margin-inline: calc(var(--bok) * -1); background: var(--poswiata), #6C5CE7; color: #fff; border: var(--ramka); border-top: 0; }
 .szop-gora > div { padding: clamp(28px, 5vw, 80px) var(--bok); display: grid; gap: 22px; justify-items: start; align-content: center; }
 .strona .szop-gora h1 { font-size: clamp(2.2rem, 5vw, 4.9rem); line-height: 1; text-transform: uppercase; text-shadow: 4px 4px 0 #2D3436; }
 .szop-gora h1 span { display: block; color: var(--limonka); }
@@ -344,9 +346,8 @@
   .pierwszy h1 { font-size: min(8.9vw, 3.3rem); text-shadow: 3px 3px 0 var(--atrament); }
   .haslo > p { font-size: 16.5px; line-height: 1.4; margin: 10px 0 12px; }
   /* szop niżej i przycięty, żeby pierwsze oferty były już na pierwszym ekranie 375×812 */
-  .szop-telefon { margin-inline: calc(var(--bok) * -1); padding: 10px 0 0; height: clamp(150px, 21svh, 230px); overflow: hidden; border-top: var(--ramka); background: var(--kolor) url(/assets/a/wzor.webp) center/cover; }
-  .okazyjna .szop-telefon { background-blend-mode: luminosity; }
-  .telefon { width: 300px; flex: none; } .szop-sam { width: 230px; }
+  .szop-telefon { margin-inline: calc(var(--bok) * -1); padding: 10px 0 0; height: clamp(150px, 21svh, 230px); overflow: hidden; border-top: var(--ramka); background: radial-gradient(circle at 8% 105%, transparent 34px, #ffffff2e 35px 64px, transparent 65px), radial-gradient(circle at 94% 12%, transparent 26px, #CCFF0073 27px 52px, transparent 53px), radial-gradient(circle at 78% 110%, #CCFF004d 40px, transparent 41px), var(--kolor); }
+  .telefon { width: 290px; flex: none; } .szop-sam { width: 230px; }
   .firmy { grid-template-columns: 1fr; } .firmy > img { width: 180px; margin: 0 24px 0 auto; order: -1; margin-bottom: -96px; }
   .szop-gora { grid-template-columns: 1fr; border-inline: 0; } .szop-gora figure { min-height: 0; aspect-ratio: 1; order: -1; border-left: 0; border-bottom: var(--ramka); }
   .lup a, .gdzie li, .spis-miast > li, .nie-ma { grid-template-columns: 1fr; }
@@ -364,6 +365,7 @@
   .glowka { gap: 12px; margin-bottom: 18px; } .strona .glowka h2 { font-size: 1.5rem; }
   .miasta-filtr, .szybkie { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--bok) * -1); padding-inline: var(--bok) 15%; mask-image: linear-gradient(to right, #000 86%, transparent); -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); max-width: 100vw; }
   .szybkie { margin-top: 12px; }
+  .kafel.bez .foto { background: radial-gradient(circle at 12% 98%, transparent 22px, #ffffff2e 23px 44px, transparent 45px), radial-gradient(circle at 96% 14%, transparent 20px, #ffffff2e 21px 40px, transparent 41px), var(--kolor); }
   .szukajka form { padding: 5px 5px 5px 14px; box-shadow: 4px 4px 0 var(--atrament); gap: 8px; }
   /* miasto wybiera się przy ofertach i przy wynikach, więc pole mieści się w jednym wierszu */
   .szukajka .gdzie-szukac, .szukajka .podpis { display: none; }
@@ -374,6 +376,8 @@
   .kafel .cena { font-size: 18px; left: 6px; bottom: -14px; padding: 3px 8px 4px; max-width: calc(100% - 12px); } .kafel .cena.dl { font-size: 14.5px; } .kafel .cena.bdl { font-size: 13px; } .kafel .cena s { font-size: 13px; }
   .kafel.bez .cena { font-size: 1.4rem; left: 8px; bottom: 12px; } .kafel.bez .cena.dl { font-size: 1.05rem; } .kafel.bez .cena.bdl { font-size: .9rem; } .kafel.bez .kat { left: 8px; top: 8px; font-size: 13.5px; }
   .szyna { grid-auto-columns: 66%; gap: 14px; } .strzalki { display: none; } .okazja .dol .przycisk { width: 100%; }
+  /* rysunek w tej sekcji wczytuje się dopiero, gdy ktoś się do niej zbliża */
+  .okazja { content-visibility: auto; contain-intrinsic-size: auto 760px; }
   .okazja .biegnie { position: static; width: 180px; margin-bottom: 12px; }
   .nadchodza { grid-template-columns: 1fr; gap: 14px; } .nadchodza a { min-height: 132px; }
   .kategorie { gap: 10px; } .kategorie a { min-height: 62px; padding: 0 13px; font-size: 16.5px; } .kategorie span { font-size: 14.5px; }

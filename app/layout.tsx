@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import { dela, schibsted } from './fonts'
 import { AuthProvider } from '@/lib/auth-context'
 import { I18nProvider } from '@/lib/i18n-context'
 import CookieConsent from '@/components/ui/CookieConsent'
@@ -56,8 +55,10 @@ export default function RootLayout({
     children: React.ReactNode
 }) {
     return (
-        <html lang="pl" className={`${schibsted.variable} ${dela.variable}`}>
+        <html lang="pl">
             <head>
+                <link rel="preload" href="/assets/a/dela.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+                <link rel="preload" href="/assets/a/dela-ext.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
                 <meta name="theme-color" content="#6C5CE7" />
                 <meta name="msapplication-TileColor" content="#6C5CE7" />
                 <meta name="msapplication-config" content="/browserconfig.xml" />

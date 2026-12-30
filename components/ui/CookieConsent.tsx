@@ -88,12 +88,15 @@ export default function CookieConsent() {
       aria-label={t('cookies.title')}
     >
       <div className="szer py-3 flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-        <p className="flex-1 text-xs text-gray-700 leading-snug">
-          {t('cookies.description')}{' '}
+        <div className="flex-1 text-[13px] text-gray-700 leading-snug">
+          <p>{t('cookies.description')}</p>
+          <p>
+          {t('cookies.analytics')}{' '}
           <Link href="/legal/polityka-prywatnosci" className="text-pedro-purple font-bold hover:underline">
             {t('cookies.privacyLink')}
           </Link>
-        </p>
+          </p>
+        </div>
         <div className="flex gap-3">
           <button onClick={handleReject} className={buttonClass}>
             {t('cookies.reject')}

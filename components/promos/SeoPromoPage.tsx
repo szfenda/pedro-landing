@@ -124,6 +124,7 @@ export function PromoGrid({ promos, campaign, seasonal = false }: { promos: SeoP
                         link={seasonal ? UtmLink : undefined}
                         pelna={pelne.has(promo.id)}
                         termin
+                        pozniej
                     />
                 </li>
             ))}

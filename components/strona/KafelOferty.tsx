@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import T from './T'
+import ZdjeciePozniej from './ZdjeciePozniej'
 import { bezSierot, wartosc, type OfertaKarty } from '@/lib/cena'
 
 type LinkProps = { href: string; className?: string; children?: ReactNode }
@@ -10,7 +11,7 @@ export default function KafelOferty({
     href,
     duza = false,
     pelna = false,
-    pilne = false,
+    pozniej = false,
     termin = false,
     naglowek: Naglowek = 'h3',
     link: Link = 'a' as unknown as ComponentType<LinkProps>,
@@ -20,8 +21,8 @@ export default function KafelOferty({
     duza?: boolean
     /** kafelek bez zdjęcia na pełnym kolorze */
     pelna?: boolean
-    /** główne zdjęcie strony (LCP) */
-    pilne?: boolean
+    /** zdjęcie dopiero po wczytaniu strony */
+    pozniej?: boolean
     termin?: boolean
     naglowek?: 'h2' | 'h3'
     link?: ComponentType<LinkProps>
@@ -32,7 +33,8 @@ export default function KafelOferty({
         <Link href={href} className={`kafel${o.foto ? '' : ' bez'}${duza ? ' duza' : ''}${pelna ? ' pelna' : ''}`}>
             <div className="foto">
                 <span className="kat"><T k={`strona.kategorie.${o.kategoria}`} /></span>
-                {o.foto && (
+                {o.foto && pozniej && <ZdjeciePozniej src={o.foto} />}
+                {o.foto && !pozniej && (
                     // zdjęcie z serwera firmy, tylko link (D-042), dlatego bez next/image
                     <img
                         data-foto=""
@@ -40,7 +42,7 @@ export default function KafelOferty({
                         alt=""
                         decoding="async"
                         referrerPolicy="no-referrer"
-                        {...(pilne ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+                        loading="lazy"
                     />
                 )}
                 {v.duze && (

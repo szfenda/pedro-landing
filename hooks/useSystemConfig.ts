@@ -154,7 +154,7 @@ export function useSystemConfig() {
         }
         
         console.log('Using fallback configuration')
-        setError(`Błąd Firebase: ${err.code || err.message}. Korzystam z lokalnej konfiguracji.`)
+        setError('Nie udało się pobrać aktualnej listy. Pokazujemy podstawową.')
         // Use fallback config when Firebase is not available
         setConfig(fallbackConfig)
       } finally {

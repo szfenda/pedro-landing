@@ -19,7 +19,7 @@ import { socialLinks } from '@/lib/assets'
 import { okazjaNaDzis, ulozMozaike, wybierzNaGore } from '@/lib/okazje'
 import { findSeason, groupSections, mentionsAlcohol, pickStolenPrices, seasonPromos, warsawDay } from '@/lib/season'
 import { CATEGORIES, CITIES, SITE_URL, buildPages, getFirmCount, getSeoData, type SeoPromo } from '@/lib/seoPromos'
-import { tylkoLekkie } from '@/lib/zdjecia'
+import { MAX_NA_GORZE, tylkoLekkie } from '@/lib/zdjecia'
 import pl from '@/messages/pl.json'
 
 // T-089: dane z dziennej kopii; przelicza cron (rano i po północy), 48 h to tylko zapas
@@ -90,7 +90,7 @@ export default async function Home() {
             return {
                 slug,
                 liczba: (trwa ? sezonowe : wszystkie).filter(zMiasta).length,
-                oferty: ulozMozaike((await tylkoLekkie(wybrane)).map(naKarte)),
+                oferty: ulozMozaike((await tylkoLekkie(wybrane, MAX_NA_GORZE)).map(naKarte)),
             }
         })
     )

@@ -14,18 +14,17 @@ const out = join(root, 'public/assets/a')
 mkdirSync(out, { recursive: true })
 
 for (const [plik, nazwa, szerokosc, q] of [
-    ['mascots/pedro_raccoon_phone_ekran.webp', 'telefon-480', 480, 78],
-    ['mascots/pedro_raccoon_phone_ekran.webp', 'telefon-831', 831, 78],
-    ['mascots/pedro_hunting.png', 'biegnie', 560, 78],
-    ['mascots/pedro_peeking.png', 'zaglada', 420, 78],
-    ['mascots/pedro_thumbs_up.png', 'kciuk', 560, 78],
-    ['logos/logo_main.webp', 'logo', 288, 82],
-    ['backgrounds/back_right_under_phone.webp', 'wzor', 900, 55],
-    ['backgrounds/back_left_under_text.webp', 'tlo', 900, 45],
+    ['mascots/pedro_raccoon_phone_ekran.webp', 'telefon-480', 480, 60],
+    ['mascots/pedro_raccoon_phone_ekran.webp', 'telefon-831', 831, 68],
+    ['mascots/pedro_hunting.png', 'biegnie', 480, 62],
+    ['mascots/pedro_peeking.png', 'zaglada', 420, 65],
+    ['mascots/pedro_thumbs_up.png', 'kciuk', 480, 65],
+    ['logos/logo_main.webp', 'logo', 248, 62],
+    ['backgrounds/back_right_under_phone.webp', 'wzor', 900, 30],
 ]) {
     const s = sharp(src(plik))
     if (plik.startsWith('mascots') && !plik.includes('phone')) s.trim()
-    const i = await s.resize({ width: szerokosc, withoutEnlargement: true }).webp({ quality: q }).toFile(join(out, `${nazwa}.webp`))
+    const i = await s.resize({ width: szerokosc, withoutEnlargement: true }).webp({ quality: q, alphaQuality: 70, effort: 6, smartSubsample: true }).toFile(join(out, `${nazwa}.webp`))
     console.log(nazwa, i.width, i.height, i.size)
 }
 

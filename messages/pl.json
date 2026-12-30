@@ -521,11 +521,12 @@
   },
   "cookies": {
     "title": "Pliki cookie",
-    "description": "Używamy plików cookie niezbędnych do działania strony oraz opcjonalnych cookies analitycznych (Google Analytics), które pomagają nam ulepszać serwis.",
+    "description": "Używamy plików cookie niezbędnych do działania strony.",
     "accept": "Akceptuję",
     "reject": "Odrzucam",
     "privacyLink": "Polityka Prywatności",
-    "settings": "Ustawienia cookies"
+    "settings": "Ustawienia cookies",
+    "analytics": "Za Twoją zgodą także analitycznych (Google Analytics), które pomagają ulepszać serwis."
   },
   "common": {
     "loading": "Ładowanie...",
@@ -575,7 +576,7 @@
       "otworz": "Otwórz PEDRO",
       "zaloguj": "Zaloguj się",
       "konto": "Moje konto",
-      "jezyk": "Zmień język na angielski",
+      "jezyk": "EN: zmień język na angielski",
       "jezykSkrot": "EN",
       "rozwin": "Otwórz menu",
       "zwin": "Zamknij menu",

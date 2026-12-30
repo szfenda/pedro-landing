@@ -521,11 +521,12 @@
   },
   "cookies": {
     "title": "Cookies",
-    "description": "We use cookies necessary for the site to function and optional analytics cookies (Google Analytics) that help us improve the service.",
+    "description": "We use cookies necessary for the site to function.",
     "accept": "Accept",
     "reject": "Reject",
     "privacyLink": "Privacy Policy",
-    "settings": "Cookie settings"
+    "settings": "Cookie settings",
+    "analytics": "With your consent also analytics cookies (Google Analytics) that help us improve the service."
   },
   "common": {
     "loading": "Loading...",
@@ -575,7 +576,7 @@
       "otworz": "Open PEDRO",
       "zaloguj": "Log in",
       "konto": "My account",
-      "jezyk": "Switch to Polish",
+      "jezyk": "PL: switch to Polish",
       "jezykSkrot": "PL",
       "rozwin": "Open menu",
       "zwin": "Close menu",
