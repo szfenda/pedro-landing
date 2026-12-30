@@ -79,5 +79,14 @@ const PLAKAT = new Set([
 /** nowe oferty: nazwa pliku często zdradza logo albo obrazek zastępczy */
 const NAZWA = /(^|[^a-z])(logo(typ)?|placeholder|no[-_]?image|noimg|favicon|default)([^a-z]|$)/i
 
-export const toLogo = (url: string) => LOGO.has(url) || NAZWA.test(decodeURI(url.split('?')[0]).split('/').pop() ?? '')
+/** Adres firmy bywa błędnie zapisany (np. „rabat-50%.jpg”): wtedy bierzemy go bez odkodowania, zamiast wywrócić stronę. */
+const odkoduj = (s: string) => {
+    try {
+        return decodeURI(s)
+    } catch {
+        return s
+    }
+}
+
+export const toLogo = (url: string) => LOGO.has(url) || NAZWA.test(odkoduj(url.split('?')[0]).split('/').pop() ?? '')
 export const naGoreSieNadaje = (url: string) => !toLogo(url) && !PLAKAT.has(url)
