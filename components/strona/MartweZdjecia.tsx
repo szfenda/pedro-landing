@@ -1,13 +1,18 @@
 'use client'
 
 import { useEffect } from 'react'
+import { szopKategorii } from '@/lib/cena'
 
-/** Gdy zdjęcie firmy nie działa, karta zamienia się w kafelek z ceną (klasa `bez`). */
+/** Gdy zdjęcie firmy nie działa, zastępuje je szop kategorii (klasa `bez`). */
 export default function MartweZdjecia() {
     useEffect(() => {
         const usun = (img: HTMLImageElement) => {
             img.closest('.kafel')?.classList.add('bez')
-            img.style.display = 'none'
+            const kat = img.closest<HTMLElement>('.foto')?.dataset.kat
+            delete img.dataset.foto
+            if (!kat) return void (img.style.display = 'none')
+            img.className = 'szop-kat'
+            img.src = szopKategorii(kat)
         }
         const blad = (e: Event) => {
             const el = e.target

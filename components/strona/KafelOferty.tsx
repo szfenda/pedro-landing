@@ -1,16 +1,15 @@
 import type { ComponentType, ReactNode } from 'react'
 import T from './T'
 import ZdjeciePozniej from './ZdjeciePozniej'
-import { bezSierot, wartosc, type OfertaKarty } from '@/lib/cena'
+import { bezSierot, szopKategorii, wartosc, type OfertaKarty } from '@/lib/cena'
 
 type LinkProps = { href: string; className?: string; children?: ReactNode }
 
-/** Karta oferty: zdjęcie z ceną jak metka, a bez zdjęcia obrazem jest sama cena. */
+/** Karta oferty: zdjęcie z ceną jak metka, a bez zdjęcia szop danej kategorii i duża cena. */
 export default function KafelOferty({
     o,
     href,
     duza = false,
-    pelna = false,
     pozniej = false,
     termin = false,
     naglowek: Naglowek = 'h3',
@@ -19,8 +18,6 @@ export default function KafelOferty({
     o: OfertaKarty
     href: string
     duza?: boolean
-    /** kafelek bez zdjęcia na pełnym kolorze */
-    pelna?: boolean
     /** zdjęcie dopiero po wczytaniu strony */
     pozniej?: boolean
     termin?: boolean
@@ -30,9 +27,10 @@ export default function KafelOferty({
     const v = wartosc(o.rabat)
     const dlugosc = v.duze.length > 16 ? ' dl bdl' : v.duze.length > 8 ? ' dl' : ''
     return (
-        <Link href={href} className={`kafel${o.foto ? '' : ' bez'}${duza ? ' duza' : ''}${pelna ? ' pelna' : ''}`}>
-            <div className="foto">
+        <Link href={href} className={`kafel${o.foto ? '' : ' bez'}${duza ? ' duza' : ''}`}>
+            <div className="foto" data-kat={o.kategoria}>
                 <span className="kat"><T k={`strona.kategorie.${o.kategoria}`} /></span>
+                {!o.foto && (pozniej ? <ZdjeciePozniej src={szopKategorii(o.kategoria)} szop /> : <img className="szop-kat" src={szopKategorii(o.kategoria)} alt="" width={280} height={280} loading="lazy" decoding="async" />)}
                 {o.foto && pozniej && <ZdjeciePozniej src={o.foto} />}
                 {o.foto && !pozniej && (
                     // zdjęcie z serwera firmy, tylko link (D-042), dlatego bez next/image

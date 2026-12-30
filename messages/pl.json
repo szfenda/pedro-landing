@@ -602,6 +602,7 @@
       "wszystkie": "Zobacz wszystkie oferty",
       "miasto": "Wybierz miasto",
       "naDzis": "Upolowane dla Ciebie",
+      "wszedzie": "Wszystkie",
       "dolny": {
         "one": "Zobacz ofertę",
         "few": "Zobacz wszystkie {count} oferty",
@@ -701,8 +702,8 @@
       "opis": "na mapie. Dotknij ceny albo kropki, żeby zobaczyć ofertę.",
       "kategoria": "Kategoria",
       "okazja": "Okazja",
-      "wszystkieKat": "Wszystkie kategorie",
-      "wszystkieOk": "Wszystkie oferty",
+      "wszystkieKat": "Kategorie",
+      "wszystkieOk": "Okazje",
       "pusto": "Nie ma tu ofert dla wybranych filtrów.",
       "wczytuje": "Wczytuję oferty…",
       "blad": "Nie udało się wczytać mapy. Listy ofert są niżej.",

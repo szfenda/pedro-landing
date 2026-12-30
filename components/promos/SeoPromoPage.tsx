@@ -110,9 +110,6 @@ export function SeoHeader({
 
 /** `seasonal` (T-161): tytuły h3 (nad siatką jest h2) i `utm_*` z filmu w linku. */
 export function PromoGrid({ promos, campaign, seasonal = false }: { promos: SeoPromo[]; campaign: string; seasonal?: boolean }) {
-    // co szósty kafelek bez zdjęcia na pełnym kolorze, żeby długa lista miała rytm
-    const bez = promos.filter((p) => !p.imageUrl)
-    const pelne = new Set(bez.filter((_, i) => i % 6 === 1).map((p) => p.id))
     return (
         <ul className="karty">
             {promos.map((promo) => (
@@ -122,7 +119,6 @@ export function PromoGrid({ promos, campaign, seasonal = false }: { promos: SeoP
                         href={seoPromoUrl(promo.id, campaign)}
                         naglowek={seasonal ? 'h3' : 'h2'}
                         link={seasonal ? UtmLink : undefined}
-                        pelna={pelne.has(promo.id)}
                         termin
                         pozniej
                     />

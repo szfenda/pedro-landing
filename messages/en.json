@@ -602,6 +602,7 @@
       "wszystkie": "See all offers",
       "miasto": "Choose a city",
       "naDzis": "Hunted down for you",
+      "wszedzie": "All",
       "dolny": {
         "one": "See the offer",
         "few": "See all {count} offers",
@@ -701,8 +702,8 @@
       "opis": "on the map. Tap a price or a dot to see the offer.",
       "kategoria": "Category",
       "okazja": "Occasion",
-      "wszystkieKat": "All categories",
-      "wszystkieOk": "All offers",
+      "wszystkieKat": "Categories",
+      "wszystkieOk": "Occasions",
       "pusto": "No offers here for the selected filters.",
       "wczytuje": "Loading offers…",
       "blad": "The map could not be loaded. Offer lists are below.",

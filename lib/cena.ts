@@ -56,6 +56,9 @@ export function krotkiTytul(tytul: string, karta: string | null): string {
     return t.charAt(0).toUpperCase() + t.slice(1)
 }
 
+/** Szop kategorii zamiast brakującego zdjęcia; te same rysunki co w aplikacji (scripts/grafiki/kategorie.mjs). */
+export const szopKategorii = (kategoria: string) => `/assets/a/kat${/^[1-9]$/.test(kategoria) ? kategoria : '1'}.webp`
+
 /** Dane jednej karty oferty, tylko to, co widać. */
 export interface OfertaKarty {
     id: string

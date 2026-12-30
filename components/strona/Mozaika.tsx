@@ -20,7 +20,6 @@ export default function Mozaika({ miasta }: { miasta: MiastoMozaiki[] }) {
     const [miasto, setMiasto] = useState('')
     const { t } = useTranslation()
     const lista = miasta.find((m) => m.slug === miasto) ?? miasta[0]
-    let bez = 0
     return (
         <>
             <div className="glowka">
@@ -28,21 +27,20 @@ export default function Mozaika({ miasta }: { miasta: MiastoMozaiki[] }) {
                 <div className="miasta-filtr" role="group" aria-label={t('strona.start.miasto')}>
                     {miasta.map((m) => (
                         <button key={m.slug} type="button" aria-pressed={m === lista} onClick={() => setMiasto(m.slug)}>
-                            {t(`strona.miasta.${m.slug}`)}
+                            {t(m.slug ? `strona.miasta.${m.slug}` : 'strona.start.wszedzie')}
                             <span>{m.liczba}</span>
                         </button>
                     ))}
                 </div>
             </div>
             <JezykOfert />
-            <div className="karty" aria-live="polite">
+            <div className="karty rzad" aria-live="polite">
                 {lista.oferty.map((o) => (
                     <KafelOferty
                         key={`${lista.slug}${o.id}`}
                         o={o}
                         href={promoUrl(o.id)}
                         pozniej
-                        pelna={!o.foto && bez++ % 2 === 0}
                     />
                 ))}
             </div>
