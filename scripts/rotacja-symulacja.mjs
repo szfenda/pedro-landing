@@ -4,13 +4,21 @@
  */
 import { readFileSync } from 'node:fs'
 import { dzialaDnia, telefonDnia, zestawDnia } from '../lib/rotacja.ts'
+let wagi = {}
+try {
+    wagi = JSON.parse(readFileSync(new URL('../generated/wagi.json', import.meta.url), 'utf8'))
+} catch {
+    // bez listy wag każde zdjęcie liczy się jako lekkie
+}
+const lekkie = (url) => !Object.keys(wagi).length || (wagi[url] > 0 && wagi[url] <= 300_000)
+
 import { mentionsAlcohol, residentCardLabel, warsawDay } from '../lib/season.ts'
 
 const [od = warsawDay(new Date()), dni = '14', miasto = '', kampania = '', plik] = process.argv.slice(2)
 const paczka = plik ? JSON.parse(readFileSync(plik, 'utf8')) : await (await fetch('https://www.pedro.app/api/paczka/aktywne/')).json()
 const promos = paczka.promos.map((f) => ({
     id: f.id, title: f.title, businessName: f.businessName, categoryId: f.categoryId, city: f.city, discountText: f.discountText ?? null,
-    residentCard: residentCardLabel(f.title, f.requirements ?? '', f.campaigns ?? []), imageUrl: f.imageKind === 'photo' ? f.imageUrl : null,
+    residentCard: residentCardLabel(f.title, f.requirements ?? '', f.campaigns ?? []), imageUrl: f.imageKind === 'photo' && lekkie(f.imageUrl) ? f.imageUrl : null,
     publishedAt: Date.parse(f.publishedAt), validUntil: f.validUntilEstimated ? null : (f.validUntil ?? null), // data szacowana: w praktyce Weryfikator ją przedłuża, więc w symulacji oferta zostaje
     lastDay: f.validUntil && !f.validUntilEstimated ? warsawDay(new Date(f.validUntil)) : null,
     firstDay: f.validFrom ? warsawDay(new Date(f.validFrom)) : null, schedule: f.schedule ?? '', campaigns: f.campaigns ?? [],

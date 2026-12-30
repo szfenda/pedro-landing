@@ -73,7 +73,8 @@ export default async function Home() {
     const dzien = warsawDay(now)
     const okazja = okazjaNaDzis(dzien, process.env.OKAZJA_PODGLAD)
     const sezon = findSeason(okazja.id)
-    const wszystkie = data?.promos ?? []
+    // ciężkie zdjęcia odpadają przed wyborem ofert na górę, żeby zestaw miał co pokazać
+    const wszystkie = await tylkoLekkie(data?.promos ?? [])
     const bezAlkoholu = wszystkie.filter((p) => !mentionsAlcohol(p))
     const sezonowe = sezon ? seasonPromos(wszystkie, sezon) : []
     // za mało ofert na okazję (np. brak danych) → zwykły dzień
@@ -82,20 +83,18 @@ export default async function Home() {
 
     // oferty na górze: nowy zestaw co noc (lib/rotacja.ts), całe Trójmiasto i każde miasto osobno
     let gora: SeoPromo[] = []
-    const miasta = await Promise.all(
-        ['', ...CITIES.map((c) => c.slug)].map(async (slug) => {
-            const zMiasta = (p: SeoPromo) => !slug || p.citySlug === slug
-            const wybrane = zestawDnia(pula.filter(zMiasta), { dzien, przypiete: okazja.naGorze }).map((w) => w.p)
-            // mała okazja: dopełniamy zwykłymi ofertami, żeby siatka nie była pusta
-            if (wybrane.length < 8 && trwa) wybrane.push(...zestawDnia(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.includes(p)), { dzien, limit: 8 - wybrane.length }).map((w) => w.p))
-            if (!slug) gora = wybrane
-            return {
-                slug,
-                liczba: (trwa ? sezonowe : wszystkie).filter(zMiasta).length,
-                oferty: ulozMozaike((await tylkoLekkie(wybrane)).map(naKarte)),
-            }
-        })
-    )
+    const miasta = ['', ...CITIES.map((c) => c.slug)].map((slug) => {
+        const zMiasta = (p: SeoPromo) => !slug || p.citySlug === slug
+        const wybrane = zestawDnia(pula.filter(zMiasta), { dzien, przypiete: okazja.naGorze }).map((w) => w.p)
+        // mała okazja: dopełniamy zwykłymi ofertami, żeby siatka nie była pusta
+        if (wybrane.length < 8 && trwa) wybrane.push(...zestawDnia(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.includes(p)), { dzien, limit: 8 - wybrane.length }).map((w) => w.p))
+        if (!slug) gora = wybrane
+        return {
+            slug,
+            liczba: (trwa ? sezonowe : wszystkie).filter(zMiasta).length,
+            oferty: ulozMozaike(wybrane.map(naKarte)),
+        }
+    })
     const widoczneMiasta = miasta.filter((m) => m.liczba > 0)
     const strony = data ? buildPages(data, now) : null
     const razem = wszystkie.length
@@ -106,7 +105,7 @@ export default async function Home() {
         return liczba && cel ? [{ id: c.id, liczba, href: cel.path }] : []
     })
     const grupy = trwa
-        ? await Promise.all(groupSections(sezonowe, trwa).map(async (s) => ({ id: s.id, liczba: s.promos.length, oferty: (await tylkoLekkie(s.promos.slice(0, 10))).map(naKarte) })))
+        ? groupSections(sezonowe, trwa).map((s) => ({ id: s.id, liczba: s.promos.length, oferty: s.promos.slice(0, 10).map(naKarte) }))
         : []
     const { kolor, na, jasny, tusz } = (trwa ? okazja : ZWYKLY).barwy
     const barwy = { '--kolor': kolor, '--na': na, '--jasny': jasny, '--tusz': tusz } as CSSProperties

@@ -14,6 +14,7 @@ export interface DoRotacji {
     categoryId: string
     discountText: string | null
     residentCard: string | null
+    /** null także wtedy, gdy zdjęcie jest za ciężkie */
     imageUrl: string | null
     /** ms */
     publishedAt: number
@@ -34,6 +35,12 @@ const NOWA_DNI = 7
 const KONIEC_DNI = 7
 const MIN_KATEGORII = 5
 const MAX_KART = 2
+/** z 8 kafelków; reszta pokazuje dużą cenę */
+const MIN_ZDJEC = 5
+/** jak ściśle pilnować układu: wszystko → bez zdjęć → byle pełna siatka */
+const SCISLE = 0
+const BEZ_ZDJEC = 1
+const LUZEM = 2
 
 export const numerDnia = (dzien: string) => Math.round(Date.parse(`${dzien}T00:00:00Z`) / DZIEN_MS)
 
@@ -184,12 +191,14 @@ export function zestawDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 8, p
     const firmy = new Set<string>()
     const kategorie = new Map<string, number>()
     let karty = 0
-    const moze = (p: T, luzem: boolean) => {
+    let zdjecia = 0
+    const moze = (p: T, poziom: number) => {
         if (firmy.has(p.businessName.trim().toLowerCase()) || wybrane.some((w) => w.p === p)) return false
         if (zKarta(p) && karty >= MAX_KART) return false
-        if (luzem) return true
-        const jest = kategorie.get(p.categoryId) ?? 0
+        if (poziom === LUZEM) return true
         const miejsca = limit - wybrane.length
+        if (poziom === SCISLE && !p.imageUrl && miejsca <= Math.min(MIN_ZDJEC, limit) - zdjecia) return false
+        const jest = kategorie.get(p.categoryId) ?? 0
         // ostatnie miejsca rezerwujemy na brakujące kategorie
         return jest < 2 && (jest === 0 || miejsca > MIN_KATEGORII - kategorie.size)
     }
@@ -198,15 +207,16 @@ export function zestawDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 8, p
         firmy.add(p.businessName.trim().toLowerCase())
         kategorie.set(p.categoryId, (kategorie.get(p.categoryId) ?? 0) + 1)
         if (zKarta(p)) karty++
+        if (p.imageUrl) zdjecia++
     }
-    const wez = (lista: T[], ile: number, regula: Regula, punkty: (p: T) => number, wszystkieDni = false, luzem = false) => {
+    const wez = (lista: T[], ile: number, regula: Regula, punkty: (p: T) => number, wszystkieDni = false, poziom = SCISLE) => {
         const kolejka = lista
             .filter((p) => wszystkieDni || odDnia(p) === 0)
-            .map((p) => ({ p, o: odDnia(p), n: punkty(p) + waga.get(p)! * 0.35 + (p.imageUrl ? 0.25 : 0) }))
+            .map((p) => ({ p, o: odDnia(p), n: punkty(p) + waga.get(p)! * 0.35 + (p.imageUrl ? 0.5 : 0) }))
             .sort((a, b) => a.o - b.o || b.n - a.n || (a.p.id < b.p.id ? -1 : 1))
         for (const { p } of kolejka) {
             if (ile <= 0 || wybrane.length >= limit) return
-            if (!moze(p, luzem)) continue
+            if (!moze(p, poziom)) continue
             dodaj(p, regula)
             ile--
         }
@@ -214,7 +224,7 @@ export function zestawDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 8, p
 
     for (const id of przypiete) {
         const p = pula.find((x) => x.id.startsWith(id))
-        if (p && wybrane.length < limit && moze(p, true)) dodaj(p, 'przypięta')
+        if (p && wybrane.length < limit && moze(p, LUZEM)) dodaj(p, 'przypięta')
     }
 
     const zaczeta = (p: T) => !p.firstDay || p.firstDay <= dzien
@@ -230,18 +240,20 @@ export function zestawDnia<T extends DoRotacji>(pula: T[], { dzien, limit = 8, p
     wez(nowe, 2, 'nowa', sila)
     wez(konczaSie, 2, 'kończy się', sila)
     wez(mocne, limit, 'mocna', sila)
+    wez(dzis, limit, 'dopełnienie', sila)
+    wez(mocne, limit, 'mocna', sila, false, BEZ_ZDJEC)
     // zabrakło: najpierw reszta ofert z tego dnia cyklu (żadna nie wróci za szybko), dopiero potem z innych dni,
     // na końcu wszystko, byle siatka była pełna
     const mozliwe = dobre.filter((p) => zaczeta(p) && !nieDzis(p))
     const bezZlych = pula.filter((p) => zaczeta(p) && !nieDzis(p) && !NIE_NA_GORE.test(p.title))
-    for (const luzem of [false, true]) {
-        wez(dzis, limit, 'dopełnienie', sila, false, luzem)
-        wez(mozliwe, limit, 'dopełnienie', sila, false, luzem)
-        wez(bezZlych, limit, 'dopełnienie', sila, false, luzem)
+    for (const poziom of [BEZ_ZDJEC, LUZEM]) {
+        wez(dzis, limit, 'dopełnienie', sila, false, poziom)
+        wez(mozliwe, limit, 'dopełnienie', sila, false, poziom)
+        wez(bezZlych, limit, 'dopełnienie', sila, false, poziom)
     }
-    wez(mocne, limit, 'mocna', sila, true, true)
-    wez(mozliwe, limit, 'dopełnienie', sila, true, true)
-    wez(pula, limit, 'dopełnienie', sila, true, true)
+    wez(mocne, limit, 'mocna', sila, true, LUZEM)
+    wez(mozliwe, limit, 'dopełnienie', sila, true, LUZEM)
+    wez(pula, limit, 'dopełnienie', sila, true, LUZEM)
     return wybrane
 }
 

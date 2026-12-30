@@ -376,7 +376,8 @@
   .kafel { border-radius: 14px; padding-bottom: 12px; box-shadow: 4px 4px 0 var(--cien); } .kafel .foto { margin-bottom: 21px; }
   .kafel .nazwa { font-size: 16px; padding-inline: 10px; } .kafel .opis { font-size: 14.5px; padding-inline: 10px; }
   .kafel .cena { font-size: 18px; left: 6px; bottom: -14px; padding: 3px 8px 4px; max-width: calc(100% - 12px); } .kafel .cena.dl { font-size: 14.5px; } .kafel .cena.bdl { font-size: 13px; } .kafel .cena s { font-size: 13px; }
-  .kafel.bez .cena { font-size: 1.4rem; left: 8px; bottom: 12px; } .kafel.bez .cena.dl { font-size: 1.05rem; } .kafel.bez .cena.bdl { font-size: .9rem; } .kafel.bez .kat { left: 8px; top: 8px; font-size: 13.5px; }
+  .kafel .cena span { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+  .kafel.bez .cena { font-size: 1.4rem; left: 8px; bottom: 12px; } .kafel.bez .cena.dl { font-size: .95rem; } .kafel.bez .cena.bdl { font-size: .9rem; } .kafel.bez .kat { left: 8px; top: 8px; font-size: 13.5px; }
   .szyna { grid-auto-columns: 66%; gap: 14px; } .strzalki { display: none; } .okazja .dol .przycisk { width: 100%; }
   /* rysunek w tej sekcji wczytuje się dopiero, gdy ktoś się do niej zbliża */
   .okazja { content-visibility: auto; contain-intrinsic-size: auto 760px; }
