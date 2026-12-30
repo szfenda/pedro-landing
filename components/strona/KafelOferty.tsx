@@ -47,7 +47,7 @@ export default function KafelOferty({
                 )}
                 {v.duze && (
                     <div className={`cena${dlugosc}`}>
-                        <span>{bezSierot(v.duze)}</span>
+                        <span>{bezSierot(v.duze).replace('/', '/\u200b')}</span>
                         {v.stara && <s>{bezSierot(v.stara)}</s>}
                     </div>
                 )}
