@@ -89,6 +89,8 @@ export default async function Home() {
         const wybrane = zestawDnia(pula.filter(zMiasta), { dzien, przypiete: okazja.naGorze }).map((w) => w.p).filter((p) => !trwa || p.imageUrl)
         // mała okazja: dopełniamy zwykłymi ofertami ze zdjęciem, żeby siatka była pełna
         if (wybrane.length < 8 && trwa) wybrane.push(...zestawDnia(doGory.filter((p) => zMiasta(p) && !wybrane.some((w) => w.businessName === p.businessName)), { dzien, limit: 8 - wybrane.length }).map((w) => w.p))
+        // tylko pełne rzędy po cztery
+        if (wybrane.length > 4) wybrane.splice(wybrane.length - (wybrane.length % 4))
         if (!slug) gora = wybrane
         return {
             slug,
@@ -106,7 +108,7 @@ export default async function Home() {
         return liczba && cel ? [{ id: c.id, liczba, href: cel.path }] : []
     })
     const grupy = trwa
-        ? groupSections(sezonowe, trwa).map((s) => ({ id: s.id, liczba: s.promos.length, oferty: s.promos.slice(0, 10).map(naKarte) }))
+        ? groupSections(sezonowe, trwa).map((s) => ({ id: s.id, liczba: s.promos.length, oferty: [...s.promos].sort((a, b) => Number(!!b.imageUrl) - Number(!!a.imageUrl)).slice(0, 10).map(naKarte) }))
         : []
     const { kolor, na, jasny, tusz } = (trwa ? okazja : ZWYKLY).barwy
     const barwy = { '--kolor': kolor, '--na': na, '--jasny': jasny, '--tusz': tusz } as CSSProperties
