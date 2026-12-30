@@ -103,6 +103,8 @@
 .miasta-filtr [aria-pressed=true], .miasta-filtr [aria-pressed=true]:hover { background: var(--kolor); color: var(--na); }
 .karty { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 24px; }
 .karty > li { display: flex; }
+/* góra strony głównej: 8 albo 4 kafelki, zawsze pełne rzędy */
+.karty.rzad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kafel { --cien: var(--kolor); position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; background: #fff; color: var(--tusz); border: var(--ramka); border-radius: 16px; overflow: hidden; box-shadow: 6px 6px 0 var(--cien); transition: transform .15s, box-shadow .15s; padding-bottom: 16px; }
 .karty > :nth-child(3n+2) .kafel, .karty > .kafel:nth-child(3n+2) { --cien: var(--limonka); }
 .karty > :nth-child(3n) .kafel, .karty > .kafel:nth-child(3n) { --cien: var(--roz); }
@@ -112,15 +114,16 @@
 .kafel .cena { position: absolute; left: 10px; bottom: -17px; max-width: calc(100% - 20px); display: flex; align-items: baseline; gap: .4em; background: var(--limonka); color: var(--atrament); border: 3px solid var(--atrament); border-radius: 10px; padding: 4px 11px 5px; font-family: var(--naglowki); font-size: 24px; line-height: 1.15; letter-spacing: -.02em; transform: rotate(-2deg); }
 .kafel .cena s { font-family: var(--font-schibsted), sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; order: -1; white-space: nowrap; }
 .kafel .cena.dl { font-size: 17px; } .kafel .cena.bdl { font-size: 14.5px; }
-.kafel .nazwa { font-size: 18px; line-height: 1.28; font-weight: 800; letter-spacing: -.01em; padding-inline: 14px; text-wrap: pretty; }
+.kafel .nazwa { font-family: var(--font-schibsted), sans-serif; font-size: 18px; line-height: 1.28; font-weight: 800; letter-spacing: -.01em; padding-inline: 14px; text-wrap: pretty; }
 .kafel:hover .nazwa { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
-.kafel .opis { font-size: 15px; line-height: 1.4; color: var(--cichy); margin-top: 5px; padding-inline: 14px; }
+.kafel .opis { overflow-wrap: anywhere; font-size: 15px; line-height: 1.4; color: var(--cichy); margin-top: 5px; padding-inline: 14px; }
 .kafel .opis .z-karta, .kafel .opis .warunek { display: block; font-weight: 700; color: color-mix(in srgb, var(--kolor) 78%, black); }
 .kafel .opis .z-karta { color: var(--tusz); }
 .kafel .kat { display: none; }
 /* bez zdjęcia: wzór PEDRO i duża cena */
 .kafel.bez .foto { background: var(--kolor) url(/assets/a/wzor.webp) center/cover; background-blend-mode: luminosity; }
-.kafel.bez .kat { display: block; position: absolute; left: 12px; top: 12px; background: var(--atrament); color: #fff; border-radius: 8px; padding: 2px 10px; font-size: 14.5px; font-weight: 700; }
+.kafel img.szop-kat { inset: auto 4% 0 auto; width: auto; height: 94%; object-fit: contain; object-position: right bottom; }
+.kafel.bez .kat { z-index: 1; display: block; position: absolute; left: 12px; top: 12px; background: var(--atrament); color: #fff; border-radius: 8px; padding: 2px 10px; font-size: 14.5px; font-weight: 700; }
 .kafel.bez .cena { bottom: 16px; left: 12px; font-size: clamp(1.7rem, 2.6vw, 2.35rem); padding: 5px 13px 7px; flex-wrap: wrap; }
 .kafel.bez .cena.dl { font-size: clamp(1.2rem, 1.7vw, 1.5rem); } .kafel.bez .cena.bdl { font-size: 1rem; }
 
@@ -199,7 +202,7 @@
 .karta-firm ul { display: grid; gap: 8px; margin-bottom: 8px; }
 .karta-firm li { padding-left: 28px; position: relative; }
 .karta-firm li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 9px; height: 15px; border: solid #6C5CE7; border-width: 0 3.5px 3.5px 0; transform: rotate(42deg); }
-.firmy > img { width: min(300px, 100%); transform: scaleX(-1); margin-left: 6px; }
+.firmy > picture { display: contents; } .firmy img { width: min(300px, 100%); height: auto; transform: scaleX(-1); margin-left: 6px; }
 
 /* pytania */
 .pytania { padding-block: 0 clamp(64px, 8vw, 120px); max-width: 1000px; }
@@ -292,8 +295,9 @@
 .mapa-glowa p { margin-top: 8px; line-height: 1.4; font-size: 16px; }
 .mapa-filtry { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .mapa-filtry select { width: 100%; min-height: 48px; padding: 0 10px; border: var(--ramka); border-radius: 12px; background: #fff; color: inherit; font-size: 16px; font-weight: 600; }
-.mapa-miasta { display: flex; gap: 6px; padding: 12px 22px; overflow-x: auto; scrollbar-width: none; flex: none; }
-.mapa-miasta button { flex: none; min-height: 46px; padding: 0 13px; border: var(--ramka); border-radius: 12px; background: #fff; font-weight: 700; font-size: 15.5px; }
+.mapa-miasta { display: flex; gap: 6px; padding: 12px 22px; flex-wrap: wrap; flex: none; }
+.mapa-miasta button { flex: 1 1 auto; min-height: 44px; padding: 0 10px; border: var(--ramka); border-radius: 12px; background: #fff; font-weight: 700; font-size: 15.5px; }
+.mapa-miasta span { font-weight: 600; margin-left: 5px; }
 .mapa-miasta [aria-pressed=true] { background: var(--kolor); color: #fff; }
 .mapa-stan { padding: 0 22px 10px; font-size: 15px; color: var(--cichy); border-bottom: var(--ramka); }
 .mapa-stan button { text-decoration: underline; min-height: 32px; font-weight: 700; }
@@ -332,6 +336,7 @@
 }
 @media (max-width: 1180px) { .karty { grid-template-columns: repeat(3, minmax(0, 1fr)); } .naglowek > .szer { gap: 12px; } .naglowek .menu a { padding-inline: 10px; } }
 @media (max-width: 1000px) {
+  .karty.rzad { gap: 22px 14px; } .rzad .kafel .nazwa { font-size: 16px; padding-inline: 10px; } .rzad .kafel .opis { font-size: 14.5px; padding-inline: 10px; } .rzad .kafel .cena { font-size: 18px; left: 6px; max-width: calc(100% - 12px); } .rzad .kafel .cena.dl { font-size: 14.5px; } .rzad .kafel .cena.bdl { font-size: 13px; } .rzad .kafel .cena s { font-size: 13px; }
   .naglowek .menu, .naglowek .prawa > .konto.konto { display: none; }
   .naglowek .prawa > .hamburger { display: inline-flex; justify-content: center; width: 48px; }
   .stopka .kolumny { grid-template-columns: 1fr 1fr; }
@@ -350,7 +355,8 @@
   /* szop niżej i przycięty, żeby pierwsze oferty były już na pierwszym ekranie 375×812 */
   .szop-telefon { margin-inline: calc(var(--bok) * -1); padding: 10px 0 0; height: clamp(150px, 21svh, 230px); overflow: hidden; border-top: var(--ramka); background: radial-gradient(circle at 8% 105%, transparent 34px, #ffffff2e 35px 64px, transparent 65px), radial-gradient(circle at 94% 12%, transparent 26px, #CCFF0073 27px 52px, transparent 53px), radial-gradient(circle at 78% 110%, #CCFF004d 40px, transparent 41px), var(--kolor); }
   .telefon { width: 290px; flex: none; } .szop-sam { width: 230px; }
-  .firmy { grid-template-columns: 1fr; } .firmy > img { width: 180px; margin: 0 24px 0 auto; order: -1; margin-bottom: -96px; }
+  /* szop z narzędziami wychyla się zza górnej krawędzi karty */
+  .firmy { grid-template-columns: 1fr; padding-top: 30px; } .firmy img { width: 210px; margin: 0 clamp(18px, 6vw, 56px) -8px auto; order: -1; transform: none; }
   .szop-gora { grid-template-columns: 1fr; border-inline: 0; } .szop-gora figure { min-height: 0; aspect-ratio: 1; order: -1; border-left: 0; border-bottom: var(--ramka); }
   .lup a, .gdzie li, .spis-miast > li, .nie-ma { grid-template-columns: 1fr; }
   .nie-ma img { width: 220px; }
@@ -365,19 +371,22 @@
   .naglowek .prawa { background: none; gap: 2px; white-space: nowrap; font-size: 15px; } .naglowek .przycisk { min-height: 44px; }
   .oferty { padding-block: 22px 44px; }
   .glowka { gap: 12px; margin-bottom: 18px; } .strona .glowka h2 { font-size: 1.5rem; }
-  .miasta-filtr, .szybkie { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--bok) * -1); padding-inline: var(--bok) 15%; mask-image: linear-gradient(to right, #000 86%, transparent); -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); max-width: 100vw; }
+  .miasta-filtr { gap: 7px; } .miasta-filtr button { flex: 1 1 auto; min-height: 44px; padding: 0 10px; font-size: 15.5px; } .miasta-filtr button span { margin-left: 5px; }
+  .szybkie { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--bok) * -1); padding-inline: var(--bok) 15%; mask-image: linear-gradient(to right, #000 86%, transparent); -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); max-width: 100vw; }
   .szybkie { margin-top: 12px; }
   .kafel.bez .foto { background: radial-gradient(circle at 12% 98%, transparent 22px, #ffffff2e 23px 44px, transparent 45px), radial-gradient(circle at 96% 14%, transparent 20px, #ffffff2e 21px 40px, transparent 41px), var(--kolor); }
   .szukajka form { padding: 5px 5px 5px 14px; box-shadow: 4px 4px 0 var(--atrament); gap: 8px; }
   /* miasto wybiera się przy ofertach i przy wynikach, więc pole mieści się w jednym wierszu */
   .szukajka .gdzie-szukac, .szukajka .podpis { display: none; }
   .szukajka input { min-height: 46px; } .szukajka .przycisk { min-height: 46px; padding: 0 18px; }
-  .karty { grid-template-columns: 1fr 1fr; gap: 18px 13px; }
+  .karty, .karty.rzad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 13px; }
   .kafel { border-radius: 14px; padding-bottom: 12px; box-shadow: 4px 4px 0 var(--cien); } .kafel .foto { margin-bottom: 21px; }
   .kafel .nazwa { font-size: 16px; padding-inline: 10px; } .kafel .opis { font-size: 14.5px; padding-inline: 10px; }
   .kafel .cena { font-size: 18px; left: 6px; bottom: -14px; padding: 3px 8px 4px; max-width: calc(100% - 12px); } .kafel .cena.dl { font-size: 14.5px; } .kafel .cena.bdl { font-size: 13px; } .kafel .cena s { font-size: 13px; }
   .kafel .cena span { white-space: normal; overflow-wrap: break-word; min-width: 0; }
-  .kafel.bez .cena { font-size: 1.4rem; left: 8px; bottom: 12px; } .kafel.bez .cena.dl { font-size: .95rem; } .kafel.bez .cena.bdl { font-size: .9rem; } .kafel.bez .kat { left: 8px; top: 8px; font-size: 13.5px; }
+  /* cena na krawędzi, jak przy zdjęciu: mały kafelek zostaje dla szopa */
+  .kafel img.szop-kat { height: 88%; right: 2%; }
+  .kafel.bez .cena { font-size: 18px; left: 6px; bottom: -14px; padding: 3px 8px 4px; flex-wrap: nowrap; } .kafel.bez .cena.dl { font-size: 14.5px; } .kafel.bez .cena.bdl { font-size: 13px; } .kafel.bez .kat { left: 8px; top: 8px; font-size: 13.5px; }
   .szyna { grid-auto-columns: 66%; gap: 14px; } .strzalki { display: none; } .okazja .dol .przycisk { width: 100%; }
   /* rysunek w tej sekcji wczytuje się dopiero, gdy ktoś się do niej zbliża */
   .okazja { content-visibility: auto; contain-intrinsic-size: auto 760px; }
@@ -403,6 +412,7 @@
   .mapa-info .legenda { display: none; }
 }
 @media (max-width: 480px) { .naglowek .dlugi { display: none; } .naglowek .krotki { display: inline; } .naglowek .przycisk { padding: 0 13px; } .stopka .kolumny > :first-child { grid-column: 1/3; } }
+@media (max-width: 374px) { .mapa-miasta { gap: 5px; } .mapa-miasta button { font-size: 14.5px; padding: 0 6px; } .mapa-miasta span { margin-left: 4px; } }
 @media (hover: none) { .kafel:hover, .przycisk:hover { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   @media (min-width: 861px) { .telefon { animation: unosi 5s ease-in-out infinite; } }

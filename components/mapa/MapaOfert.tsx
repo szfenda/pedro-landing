@@ -369,7 +369,7 @@ export default function MapaOfert({ okazje, children }: { okazje: { slug: string
                                 else setMiasto(m)
                             }}
                         >
-                            {t(`strona.miasta.${m}`)}{oferty && ` ${ile(m)}`}
+                            {t(m ? `strona.miasta.${m}` : 'strona.start.wszedzie')}{oferty && <span>{ile(m)}</span>}
                         </button>
                     ))}
                 </div>

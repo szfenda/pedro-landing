@@ -73,21 +73,22 @@ export default async function Home() {
     const dzien = warsawDay(now)
     const okazja = okazjaNaDzis(dzien, process.env.OKAZJA_PODGLAD)
     const sezon = findSeason(okazja.id)
-    // ciężkie zdjęcia odpadają przed wyborem ofert na górę, żeby zestaw miał co pokazać
     const wszystkie = await tylkoLekkie(data?.promos ?? [])
+    // góra strony: tylko prawdziwe zdjęcia (bez logo i plakatów), za to mogą być cięższe
+    const doGory = (await tylkoLekkie(data?.promos ?? [], true)).filter((p) => !mentionsAlcohol(p))
     const bezAlkoholu = wszystkie.filter((p) => !mentionsAlcohol(p))
     const sezonowe = sezon ? seasonPromos(wszystkie, sezon) : []
     // za mało ofert na okazję (np. brak danych) → zwykły dzień
     const trwa = sezon && sezonowe.length >= 3 ? sezon : null
-    const pula = trwa ? sezonowe : bezAlkoholu
+    const pula = trwa ? seasonPromos(doGory, trwa) : doGory
 
     // oferty na górze: nowy zestaw co noc (lib/rotacja.ts), całe Trójmiasto i każde miasto osobno
     let gora: SeoPromo[] = []
     const miasta = ['', ...CITIES.map((c) => c.slug)].map((slug) => {
         const zMiasta = (p: SeoPromo) => !slug || p.citySlug === slug
-        const wybrane = zestawDnia(pula.filter(zMiasta), { dzien, przypiete: okazja.naGorze }).map((w) => w.p)
-        // mała okazja: dopełniamy zwykłymi ofertami, żeby siatka nie była pusta
-        if (wybrane.length < 8 && trwa) wybrane.push(...zestawDnia(bezAlkoholu.filter((p) => zMiasta(p) && !wybrane.some((w) => w.businessName === p.businessName)), { dzien, limit: 8 - wybrane.length }).map((w) => w.p))
+        const wybrane = zestawDnia(pula.filter(zMiasta), { dzien, przypiete: okazja.naGorze }).map((w) => w.p).filter((p) => !trwa || p.imageUrl)
+        // mała okazja: dopełniamy zwykłymi ofertami ze zdjęciem, żeby siatka była pełna
+        if (wybrane.length < 8 && trwa) wybrane.push(...zestawDnia(doGory.filter((p) => zMiasta(p) && !wybrane.some((w) => w.businessName === p.businessName)), { dzien, limit: 8 - wybrane.length }).map((w) => w.p))
         if (!slug) gora = wybrane
         return {
             slug,
@@ -272,7 +273,10 @@ export default async function Home() {
                         <LinkFirmy className="przycisk limonkowy"><T k="strona.firmy.dodaj" /></LinkFirmy>
                         <Link className="odsylacz" href="/kontakt/?temat=oferta"><T k="strona.firmy.popraw" /></Link>
                     </div>
-                    <img src="/assets/a/zaglada.webp" alt="" width={420} height={634} loading="lazy" />
+                    <picture>
+                        <source media="(max-width: 860px)" srcSet="/assets/a/firma.webp" width={420} height={224} />
+                        <img src="/assets/a/zaglada.webp" alt="" width={420} height={634} loading="lazy" />
+                    </picture>
                 </section>
 
                 <section className="szer pytania" id="pytania">
