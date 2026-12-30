@@ -31,7 +31,9 @@ const WAZNE = /wpisow|w lokalu|na miejscu|odbi[oó]r|z dostaw|min\.|minimum|powy
  * Tylko słowa z danych oferty; długie warunki zostają w aplikacji.
  */
 export function warunekZ(kiedy: string, warunki: string, max = 56): string | null {
-    const czesci = warunki.split(';').map((s) => s.trim()).filter(Boolean)
+    const czesci = warunki.split(';').map((s) => s.trim())
+        // kartę mieszkańca pokazuje osobna linia
+        .filter((s) => s && !/kart[aąęy] (mieszka|dużej|sopock)/i.test(s))
     const krotka = czesci.find((c) => /wpisow/i.test(c) && c.length <= max) ?? czesci.find((c) => WAZNE.test(c) && c.length <= max) ?? (czesci[0]?.length <= max ? czesci[0] : undefined)
     const k = kiedy.trim()
     if (k && k.length <= max) {

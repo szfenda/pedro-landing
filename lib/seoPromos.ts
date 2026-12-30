@@ -251,7 +251,7 @@ async function readFromFirestore(): Promise<SeoData | null> {
  * Jeden odczyt kolekcji na okres odświeżania — wspólny dla wszystkich stron i sitemap
  * (cache danych Next.js), a w obrębie procesu dodatkowo zapamiętana obietnica (build).
  */
-const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v5'], {
+const cachedRead = unstable_cache(readFromFirestore, ['seo-public-promos-v6'], {
     revalidate: SEO_REVALIDATE_SECONDS,
     tags: [PROMOS_CACHE_TAG],
 })

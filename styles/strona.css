@@ -64,7 +64,7 @@
 .wyniki .karty + .przycisk { margin-top: 34px; }
 .jezyk-ofert { font-size: 15px; color: var(--cichy); margin-block: 10px; }
 .reszta { margin-top: calc(-1 * clamp(20px, 3vw, 60px)); padding-bottom: clamp(48px, 6vw, 96px); }
-.podstrona .szukajka { margin-bottom: clamp(24px, 3vw, 40px); } .podstrona .szukajka > div[hidden] { display: none; } .podstrona .szybkie { margin-bottom: 26px; }
+.podstrona .szukajka { margin-bottom: clamp(24px, 3vw, 40px); } .podstrona .szukajka > div[hidden] { display: none; } .podstrona .szukajka form { margin-bottom: 26px; } .podstrona .szybkie { margin: -12px 0 26px; }
 .kafel .opis .warunek { display: block; color: var(--tusz); font-weight: 600; }
 
 /* karta oferty */
@@ -356,7 +356,7 @@
 .dolny[hidden] { display: none; }
 @media (max-width: 760px) {
   .miasta-filtr { mask-image: linear-gradient(to right, #000 86%, transparent); -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); padding-right: 15%; }
-  .szukajka form { flex-wrap: wrap; } .szukajka .pole { flex: 1 1 100%; } .szukajka .gdzie-szukac { flex: 1; min-width: 0; }
+  .szukajka form:has(.gdzie-szukac) { flex-wrap: wrap; } .szukajka form:has(.gdzie-szukac) .pole { flex: 1 1 100%; } .szukajka .gdzie-szukac { flex: 1; min-width: 0; }
   .szybkie { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--bok) * -1); padding-inline: var(--bok) 15%; mask-image: linear-gradient(to right, #000 86%, transparent); -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); }
   .szybkie button { flex: none; }
   .mapa-info .legenda { display: none; }
