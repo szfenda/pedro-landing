@@ -6,8 +6,10 @@ import Link from 'next/link'
 import JsonLd from '@/components/seo/JsonLd'
 import UtmLink from '@/components/promos/UtmLink'
 import { Breadcrumbs, LinkChips, PromoGrid, SeoShell, Stan, SzopCzolo, type Crumb } from '@/components/promos/SeoPromoPage'
-import { buildPages, cityLabel, seoAppUrl, seoPromoUrl, type SeoData, type SeoPromo } from '@/lib/seoPromos'
-import { bezSierot } from '@/lib/cena'
+import { buildPages, cityLabel, cityLabelEn, seoAppUrl, seoPromoUrl, type SeoData, type SeoPromo } from '@/lib/seoPromos'
+import J, { Nazwany } from '@/components/strona/J'
+import T from '@/components/strona/T'
+import type { Dwa } from '@/lib/jezyk'
 import { tylkoLekkie } from '@/lib/zdjecia'
 import type { SeasonDef, SeasonSection } from '@/lib/season'
 import type { FaqItem } from '@/lib/seasonCopy'
@@ -23,31 +25,31 @@ export function SeasonHeader({
     updatedAt,
     campaign,
 }: {
-    title: string
-    lead: string[]
-    source?: { href: string; label: string }
+    title: Dwa
+    lead: Dwa[]
+    source?: { href: string; label: Dwa }
     count: number
     updatedAt?: string
     campaign: string
 }) {
     return (
         <header className="czolo">
-            <h1>{bezSierot(title)}</h1>
+            <h1><J {...title} /></h1>
             <div>
                 {lead.map((text) => (
-                    <p key={text}>{bezSierot(text)}</p>
+                    <p key={text.pl}><J {...text} /></p>
                 ))}
                 {source && (
                     <p className="stan">
-                        Źródło terminu:{' '}
+                        <J pl="Źródło terminu:" en="Source of the dates:" />{' '}
                         <a href={source.href} className="underline">
-                            {source.label}
+                            <J {...source.label} />
                         </a>
                     </p>
                 )}
                 {updatedAt && <Stan count={count} updatedAt={updatedAt} />}
                 <UtmLink href={seoAppUrl(campaign)} className="przycisk limonkowy">
-                    Otwórz w aplikacji
+                    <T k="strona.lista.otworz" />
                 </UtmLink>
             </div>
             <SzopCzolo />
@@ -55,18 +57,18 @@ export function SeasonHeader({
     )
 }
 
-export function SectionNav({ links }: { links: { href: string; label: string; count: number }[] }) {
+export function SectionNav({ links }: { links: { href: string; label: string; labelEn: string; count: number }[] }) {
     if (links.length < 2) return null
     return (
-        <ul className="zetony" aria-label="Na tej stronie">
+        <Nazwany jako="ul" nazwa={{ pl: 'Na tej stronie', en: 'On this page' }} className="zetony">
             {links.map((l) => (
                 <li key={l.href}>
                     <a href={l.href}>
-                        {l.label} <span>{l.count}</span>
+                        <J pl={l.label} en={l.labelEn} /> <span>{l.count}</span>
                     </a>
                 </li>
             ))}
-        </ul>
+        </Nazwany>
     )
 }
 
@@ -76,12 +78,12 @@ export async function SeasonSections({ sections: wszystkie, campaign }: { sectio
         <>
             {sections.map((s) => (
                 <section key={s.id} id={s.id} className="sekcja">
-                    <h2 className="srodtytul">{bezSierot(s.title)}</h2>
-                    {s.note && <p className="uwaga">{bezSierot(s.note)}</p>}
+                    <h2 className="srodtytul"><J pl={s.title} en={s.titleEn} /></h2>
+                    {s.note && <p className="uwaga"><J pl={s.note} en={s.noteEn ?? s.note} /></p>}
                     <PromoGrid promos={s.promos.slice(0, VISIBLE)} campaign={campaign} seasonal />
                     {s.promos.length > VISIBLE && (
                         <details className="wiecej">
-                            <summary>Pokaż więcej: {s.promos.length - VISIBLE}</summary>
+                            <summary><T k="strona.szukaj.wiecej" />: {s.promos.length - VISIBLE}</summary>
                             <PromoGrid promos={s.promos.slice(VISIBLE)} campaign={campaign} seasonal />
                         </details>
                     )}
@@ -92,11 +94,11 @@ export async function SeasonSections({ sections: wszystkie, campaign }: { sectio
 }
 
 /** Miasto bez własnej strony: krótka lista z kotwicą (karty tych ofert są wyżej w sekcjach). */
-export function CityList({ id, title, promos, campaign }: { id: string; title: string; promos: SeoPromo[]; campaign: string }) {
+export function CityList({ id, title, promos, campaign }: { id: string; title: Dwa; promos: SeoPromo[]; campaign: string }) {
     if (!promos.length) return null
     return (
         <section id={id} className="sekcja">
-            <h2 className="srodtytul">{bezSierot(title)}</h2>
+            <h2 className="srodtytul"><J {...title} /></h2>
             <ul className="mt-5 space-y-2">
                 {promos.map((p) => (
                     <li key={p.id}>
@@ -127,11 +129,11 @@ export function Faq({ items }: { items: FaqItem[] }) {
                     })),
                 }}
             />
-            <h2 className="srodtytul mb-5">Częste pytania</h2>
+            <h2 className="srodtytul mb-5"><T k="strona.faq.tytul" /></h2>
             {items.map((i) => (
                 <details className="pytanie" key={i.question} open>
-                    <summary>{bezSierot(i.question)}</summary>
-                    <p>{bezSierot(i.answer)}</p>
+                    <summary><J pl={i.question} en={i.questionEn} /></summary>
+                    <p><J pl={i.answer} en={i.answerEn} /></p>
                 </details>
             ))}
         </section>
@@ -165,24 +167,26 @@ export function SeasonOver({ season, data, crumbs }: { season: SeasonDef; data: 
         <SeoShell>
             <Breadcrumbs items={crumbs} />
             <header className="czolo">
-                <h1>{season.label} w Trójmieście już za nami</h1>
+                <h1><J pl={`${season.label} w Trójmieście już za nami`} en={`${season.labelEn} in Tricity is over`} /></h1>
                 <div>
                     <p>
-                        Sezon skończył się 14 lutego 2027, więc nie pokazujemy tu już ofert. Aktualne promocje lokalnych firm z Gdańska,
-                        Gdyni, Sopotu i okolic znajdziesz poniżej.
+                        <J
+                            pl="Sezon skończył się 14 lutego 2027, więc nie pokazujemy tu już ofert. Aktualne promocje lokalnych firm z Gdańska, Gdyni, Sopotu i okolic znajdziesz poniżej."
+                            en="The season ended on 14 February 2027, so we no longer show offers here. Current deals from local businesses in Gdańsk, Gdynia, Sopot and nearby are below."
+                        />
                     </p>
                     <Link href="/promocje/" className="przycisk">
-                        Zobacz aktualne promocje
+                        <J pl="Zobacz aktualne promocje" en="See current deals" />
                     </Link>
                 </div>
             </header>
             {pages && (
                 <>
                     <LinkChips
-                        title="Promocje w miastach"
-                        links={pages.cities.map((c) => ({ path: c.path, label: cityLabel(c.city), count: c.count }))}
+                        title={{ pl: 'Promocje w miastach', en: 'Deals by city' }}
+                        links={pages.cities.map((c) => ({ path: c.path, label: cityLabel(c.city), labelEn: cityLabelEn(c.city), count: c.count }))}
                     />
-                    <LinkChips title="Okazje" links={pages.occasions} />
+                    <LinkChips title={{ pl: 'Okazje', en: 'Occasions' }} links={pages.occasions} />
                 </>
             )}
         </SeoShell>

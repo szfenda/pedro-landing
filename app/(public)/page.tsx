@@ -13,6 +13,7 @@ import Mozaika from '@/components/strona/Mozaika'
 import Mapka from '@/components/strona/Mapka'
 import { KafelkiKategorii, PoleSzukania, Szukanie, Wyniki } from '@/components/strona/Szukanie'
 import TelefonZOfertami, { type OfertaTelefonu } from '@/components/strona/TelefonZOfertami'
+import { Nazwany } from '@/components/strona/J'
 import T, { TLiczba } from '@/components/strona/T'
 import { naKarte, wartosc } from '@/lib/cena'
 import { telefonDnia, zestawDnia } from '@/lib/rotacja'
@@ -143,7 +144,7 @@ export default async function Home() {
                 </div>
             </div>
             <main className="strona glowna">
-                <nav className="pas" aria-label={pl.strona.okazja.oferty}>
+                <Nazwany jako="nav" className="pas" nazwa={{ pl: 'Oferty', en: 'Offers' }}>
                     <div className="szer">
                         {(strony?.occasions ?? []).map((o) => {
                             const slug = o.path.split('/')[3]
@@ -157,7 +158,7 @@ export default async function Home() {
                         <Link href="/mapa/"><T k="strona.gdzie.mapa" /></Link>
                         <Link href="/szop/"><T k="strona.stopka.szop" /></Link>
                     </div>
-                </nav>
+                </Nazwany>
 
                 {widoczneMiasta.length > 0 && (
                     <section className="szer oferty" id="oferty">

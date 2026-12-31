@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
-import { Breadcrumbs, LinkChips, SeoShell } from '@/components/promos/SeoPromoPage'
+import { Breadcrumbs, LinkChips, OKRUSZEK_PROMOCJE, SeoShell } from '@/components/promos/SeoPromoPage'
 import { CityList, Faq, PromoListJsonLd, SeasonHeader, SeasonOver, SeasonSections, SectionNav } from '@/components/promos/SeasonPage'
-import { CITIES, buildPages, cityLabel, getSeoData, promoWord, seoMetadata } from '@/lib/seoPromos'
+import { deals } from '@/lib/jezyk'
+import { CITIES, buildPages, cityLabel, cityLabelEn, getSeoData, promoWord, seoMetadata } from '@/lib/seoPromos'
 import { FERIE, FERIE_SOURCE_URL, groupSections, isSeasonOver, seasonPromos } from '@/lib/season'
 import { ferieFaq } from '@/lib/seasonCopy'
 
@@ -9,7 +10,8 @@ import { ferieFaq } from '@/lib/seasonCopy'
 export const revalidate = 172800 // T-089: zapas 48 h; odświeża cron (dane rano, strony po północy)
 
 const TITLE = 'Ferie 2027 w Trójmieście'
-const CRUMBS = [{ label: 'PEDRO', href: '/' }, { label: 'Promocje', href: '/promocje/' }, { label: FERIE.label }]
+const TITLE_EN = 'Winter break 2027 in Tricity'
+const CRUMBS = [{ label: 'PEDRO', href: '/' }, OKRUSZEK_PROMOCJE, { label: FERIE.label, labelEn: FERIE.labelEn }]
 
 export async function generateMetadata(): Promise<Metadata> {
     if (isSeasonOver(FERIE, new Date())) {
@@ -41,32 +43,38 @@ export default async function FeriePage() {
         <SeoShell>
             <Breadcrumbs items={CRUMBS} />
             <SeasonHeader
-                title={TITLE}
+                title={{ pl: TITLE, en: TITLE_EN }}
                 lead={[
-                    'Ferie zimowe w województwie pomorskim trwają od poniedziałku 1 lutego do niedzieli 14 lutego 2027.',
+                    {
+                        pl: 'Ferie zimowe w województwie pomorskim trwają od poniedziałku 1 lutego do niedzieli 14 lutego 2027.',
+                        en: 'The winter school break in the Pomeranian region runs from Monday 1 February to Sunday 14 February 2027.',
+                    },
                     promos.length
-                        ? `Mamy ${promos.length} ${promoWord(promos.length)} dla rodzin z Trójmiasta i dla gości, na przykład z Warszawy, bo Mazowsze ma ferie w tym samym czasie.`
-                        : 'Oferty na ferie pojawią się tu wkrótce.',
+                        ? {
+                              pl: `Mamy ${promos.length} ${promoWord(promos.length)} dla rodzin z Trójmiasta i dla gości, na przykład z Warszawy, bo Mazowsze ma ferie w tym samym czasie.`,
+                              en: `We have ${deals(promos.length)} for Tricity families and for visitors, for example from Warsaw, where the break is at the same time.`,
+                          }
+                        : { pl: 'Oferty na ferie pojawią się tu wkrótce.', en: 'Winter break offers will appear here soon.' },
                 ]}
-                source={{ href: FERIE_SOURCE_URL, label: 'Ministerstwo Edukacji Narodowej, gov.pl' }}
+                source={{ href: FERIE_SOURCE_URL, label: { pl: 'Ministerstwo Edukacji Narodowej, gov.pl', en: 'Polish Ministry of National Education, gov.pl' } }}
                 count={promos.length}
                 updatedAt={data?.updatedAt}
                 campaign={campaign}
             />
             <SectionNav
                 links={[
-                    ...sections.map((s) => ({ href: `#${s.id}`, label: s.title, count: s.promos.length })),
-                    ...smallCities.map((c) => ({ href: `#${c.city.slug}`, label: cityLabel(c.city), count: c.promos.length })),
+                    ...sections.map((s) => ({ href: `#${s.id}`, label: s.title, labelEn: s.titleEn, count: s.promos.length })),
+                    ...smallCities.map((c) => ({ href: `#${c.city.slug}`, label: cityLabel(c.city), labelEn: cityLabelEn(c.city), count: c.promos.length })),
                 ]}
             />
             <PromoListJsonLd name={TITLE} promos={sections.flatMap((s) => s.promos)} campaign={campaign} />
             <SeasonSections sections={sections} campaign={campaign} />
             {smallCities.map(({ city, promos: list }) => (
-                <CityList key={city.slug} id={city.slug} title={`Ferie ${city.inName}`} promos={list} campaign={campaign} />
+                <CityList key={city.slug} id={city.slug} title={{ pl: `Ferie ${city.inName}`, en: `Winter break ${city.inNameEn}` }} promos={list} campaign={campaign} />
             ))}
-            <LinkChips title="Ferie w miastach" links={cityPages} />
+            <LinkChips title={{ pl: 'Ferie w miastach', en: 'Winter break by city' }} links={cityPages} />
             <Faq items={ferieFaq(sections)} />
-            <LinkChips title="Inne okazje" links={(pages?.occasions ?? []).filter((o) => o.path !== FERIE.path)} />
+            <LinkChips title={{ pl: 'Inne okazje', en: 'Other occasions' }} links={(pages?.occasions ?? []).filter((o) => o.path !== FERIE.path)} />
         </SeoShell>
     )
 }

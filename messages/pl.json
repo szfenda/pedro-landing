@@ -529,6 +529,8 @@
     "analytics": "Za Twoją zgodą także analitycznych (Google Analytics), które pomagają ulepszać serwis."
   },
   "common": {
+    "showPassword": "Pokaż hasło",
+    "hidePassword": "Ukryj hasło",
     "loading": "Ładowanie...",
     "error": "Wystąpił błąd",
     "success": "Sukces",
@@ -731,6 +733,10 @@
       "zamiast": "zamiast",
       "wyczysc": "Wyczyść filtry",
       "opisBez": "Dotknij ceny albo kółka z liczbą ofert."
+    },
+    "lista": {
+      "otworz": "Otwórz w aplikacji",
+      "pozostale": "Pozostałe kategorie: {liczba}"
     },
     "jezykOfert": "",
     "szukaj": {

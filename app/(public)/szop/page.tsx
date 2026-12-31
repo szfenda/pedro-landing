@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { SeoShell } from '@/components/promos/SeoPromoPage'
 import UtmLink from '@/components/promos/UtmLink'
+import J from '@/components/strona/J'
+import T from '@/components/strona/T'
 import { bezSierot } from '@/lib/cena'
 import { WEB_APP_URL } from '@/lib/publicPromos'
 import { getSeoData, seoMetadata } from '@/lib/seoPromos'
@@ -31,16 +33,22 @@ export default async function SzopPage() {
             <section className="szop-gora">
                 <div>
                     <h1>
-                        Poszukiwany szop <span>kradnie ceny</span>
+                        <J pl="Poszukiwany szop" en="Wanted raccoon" /> <span><J pl="kradnie ceny" en="steals prices" /></span>
                     </h1>
                     <p>
-                        {bezSierot('Znaki szczególne: fioletowa bluza z kapturem. Zabiera wysokie ceny w Gdańsku, Gdyni i Sopocie, a zostawia niższe.')}
+                        <J
+                            pl="Znaki szczególne: fioletowa bluza z kapturem. Zabiera wysokie ceny w Gdańsku, Gdyni i Sopocie, a zostawia niższe."
+                            en="Distinguishing marks: a purple hoodie. He takes high prices in Gdańsk, Gdynia and Sopot and leaves lower ones."
+                        />
                     </p>
                     <UtmLink href={`${WEB_APP_URL}/?${UTM}`} className="przycisk limonkowy">
-                        Zobacz cały łup
+                        <J pl="Zobacz cały łup" en="See all the loot" />
                     </UtmLink>
                     <p className="male">
-                        {bezSierot('Historia o szopie to żart. Oferty są prawdziwe: to promocje lokalnych firm zebrane przez PEDRO. Działa w przeglądarce, za darmo i bez konta.')}
+                        <J
+                            pl="Historia o szopie to żart. Oferty są prawdziwe: to promocje lokalnych firm zebrane przez PEDRO. Działa w przeglądarce, za darmo i bez konta."
+                            en="The raccoon story is a joke. The offers are real: deals from local businesses collected by PEDRO. It works in the browser, free and without an account."
+                        />
                     </p>
                 </div>
                 <figure>
@@ -50,7 +58,7 @@ export default async function SzopPage() {
 
             {stolen.length > 0 && (
                 <section className="sekcja">
-                    <h2>Ceny, które ukradł</h2>
+                    <h2><J pl="Ceny, które ukradł" en="Prices he stole" /></h2>
                     <ul className="lup">
                         {stolen.map(({ promo, was, now }) => (
                             <li key={promo.id}>
@@ -58,7 +66,7 @@ export default async function SzopPage() {
                                     <span className="ceny">
                                         <b>{bezSierot(now)}</b>
                                         <span>
-                                            zamiast <s>{bezSierot(was)}</s>
+                                            <T k="strona.mapa.zamiast" /> <s>{bezSierot(was)}</s>
                                         </span>
                                     </span>
                                     <span>
@@ -69,7 +77,7 @@ export default async function SzopPage() {
                             </li>
                         ))}
                     </ul>
-                    <p className="mt-6">Warunki i termin każdej oferty sprawdzisz w PEDRO.</p>
+                    <p className="mt-6"><J pl="Warunki i termin każdej oferty sprawdzisz w PEDRO." en="Check the terms and dates of each offer in PEDRO." /></p>
                 </section>
             )}
         </SeoShell>

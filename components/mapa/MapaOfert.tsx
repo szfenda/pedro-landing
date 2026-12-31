@@ -41,7 +41,7 @@ const bezRuchu = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const waga = (o: OfertaMapy) => (/ zł zamiast /.test(o.rabat ?? '') ? 2 : 0) + (/^(\d+(,\d+)? zł|gratis)$/.test(o.rabat ?? '') ? 1 : 0)
 const rozmiarGrupy = (n: number) => (n < 10 ? 36 : n < 100 ? 42 : 47)
 
-export default function MapaOfert({ okazje, children }: { okazje: { slug: string; label: string }[]; children: ReactNode }) {
+export default function MapaOfert({ okazje, children }: { okazje: { slug: string; label: string; labelEn: string }[]; children: ReactNode }) {
     const { t, locale } = useTranslation()
     const [oferty, setOferty] = useState<OfertaMapy[] | null>(null)
     const [blad, setBlad] = useState(false)
@@ -435,7 +435,7 @@ export default function MapaOfert({ okazje, children }: { okazje: { slug: string
                                 <span className="tylko-czytnik">{t('strona.mapa.okazja')}</span>
                                 <select value={okazja} onChange={(e) => (setOkazja(e.target.value), czysc())}>
                                     <option value="">{t('strona.mapa.wszystkieOk')}</option>
-                                    {okazje.map((o) => <option key={o.slug} value={o.slug}>{o.label}</option>)}
+                                    {okazje.map((o) => <option key={o.slug} value={o.slug}>{locale === 'en' ? o.labelEn : o.label}</option>)}
                                 </select>
                             </label>
                         )}

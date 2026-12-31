@@ -11,6 +11,7 @@ export interface SeasonDef {
     /** wartość w polu `campaigns` */
     campaign: string
     label: string
+    labelEn: string
     emoji: string
     path: string
     /** RRRR-MM-DD (Polska), ostatni dzień sezonu włącznie */
@@ -18,8 +19,8 @@ export interface SeasonDef {
 }
 
 export const SEASONS: SeasonDef[] = [
-    { slug: 'ferie', campaign: 'ferie-2027', label: 'Ferie 2027', emoji: '❄️', path: '/promocje/okazje/ferie/', end: '2027-02-14' },
-    { slug: 'walentynki', campaign: 'walentynki-2027', label: 'Walentynki 2027', emoji: '💜', path: '/promocje/okazje/walentynki/', end: '2027-02-14' },
+    { slug: 'ferie', campaign: 'ferie-2027', label: 'Ferie 2027', labelEn: 'Winter break 2027', emoji: '❄️', path: '/promocje/okazje/ferie/', end: '2027-02-14' },
+    { slug: 'walentynki', campaign: 'walentynki-2027', label: 'Walentynki 2027', labelEn: 'Valentine’s Day 2027', emoji: '💜', path: '/promocje/okazje/walentynki/', end: '2027-02-14' },
 ]
 export const FERIE = SEASONS[0]
 export const WALENTYNKI = SEASONS[1]
@@ -74,25 +75,27 @@ export function residentCardLabel(title: string, requirements: string, campaigns
 export interface SectionDef {
     id: string
     title: string
+    titleEn: string
     /** do zdań: „najwięcej ofert: …” */
     short: string
     note?: string
+    noteEn?: string
 }
 
 export const FERIE_SECTIONS: SectionDef[] = [
-    { id: 'za-darmo', title: 'Ferie za darmo', short: 'za darmo', note: 'Część wejść jest darmowa tylko w wybrany dzień albo raz w roku z kartą mieszkańca.' },
-    { id: 'z-dzieckiem', title: 'Z dzieckiem', short: 'z dzieckiem', note: 'Sale zabaw, bilety rodzinne, półkolonie i zniżki dla rodzeństwa.' },
-    { id: 'pod-dachem', title: 'Na deszcz i mróz: pod dachem', short: 'pod dachem', note: 'Muzea, kino, teatr i escape roomy.' },
-    { id: 'sport', title: 'Sport i ruch', short: 'sport i ruch', note: 'Lodowisko, trampoliny, kręgle, baseny i ścianki.' },
-    { id: 'noclegi', title: 'Noclegi na ferie', short: 'noclegi', note: 'Dla gości spoza Trójmiasta. Terminy i minimalną liczbę nocy sprawdź w ofercie.' },
-    { id: 'pozostale', title: 'Pozostałe', short: 'pozostałe' },
+    { id: 'za-darmo', title: 'Ferie za darmo', titleEn: 'Free things to do', short: 'za darmo', note: 'Część wejść jest darmowa tylko w wybrany dzień albo raz w roku z kartą mieszkańca.', noteEn: 'Some places are free only on certain days, or once a year with a resident card.' },
+    { id: 'z-dzieckiem', title: 'Z dzieckiem', titleEn: 'With kids', short: 'z dzieckiem', note: 'Sale zabaw, bilety rodzinne, półkolonie i zniżki dla rodzeństwa.', noteEn: 'Playrooms, family tickets, day camps and sibling discounts.' },
+    { id: 'pod-dachem', title: 'Na deszcz i mróz: pod dachem', titleEn: 'Rain or frost: indoors', short: 'pod dachem', note: 'Muzea, kino, teatr i escape roomy.', noteEn: 'Museums, cinema, theatre and escape rooms.' },
+    { id: 'sport', title: 'Sport i ruch', titleEn: 'Sport and activities', short: 'sport i ruch', note: 'Lodowisko, trampoliny, kręgle, baseny i ścianki.', noteEn: 'Ice rink, trampolines, bowling, pools and climbing walls.' },
+    { id: 'noclegi', title: 'Noclegi na ferie', titleEn: 'Places to stay', short: 'noclegi', note: 'Dla gości spoza Trójmiasta. Terminy i minimalną liczbę nocy sprawdź w ofercie.', noteEn: 'For visitors from outside Tricity. Check the dates and minimum stay in the offer.' },
+    { id: 'pozostale', title: 'Pozostałe', titleEn: 'Other', short: 'pozostałe' },
 ]
 
 export const WALENTYNKI_SECTIONS: SectionDef[] = [
-    { id: 'wyjscie', title: 'Wspólne wyjście', short: 'wspólne wyjście' },
-    { id: 'masaz-spa', title: 'Masaż i SPA dla dwojga', short: 'masaż i SPA' },
-    { id: 'noclegi', title: 'Nocleg we dwoje', short: 'noclegi' },
-    { id: 'pozostale', title: 'Pozostałe', short: 'pozostałe' },
+    { id: 'wyjscie', title: 'Wspólne wyjście', titleEn: 'A night out', short: 'wspólne wyjście' },
+    { id: 'masaz-spa', title: 'Masaż i SPA dla dwojga', titleEn: 'Massage and spa for two', short: 'masaż i SPA' },
+    { id: 'noclegi', title: 'Nocleg we dwoje', titleEn: 'A stay for two', short: 'noclegi' },
+    { id: 'pozostale', title: 'Pozostałe', titleEn: 'Other', short: 'pozostałe' },
 ]
 
 /**

@@ -529,6 +529,8 @@
     "analytics": "With your consent also analytics cookies (Google Analytics) that help us improve the service."
   },
   "common": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "loading": "Loading...",
     "error": "An error occurred",
     "success": "Success",
@@ -731,6 +733,10 @@
       "zamiast": "instead of",
       "wyczysc": "Clear filters",
       "opisBez": "Tap a price or a circle with the number of offers."
+    },
+    "lista": {
+      "otworz": "Open in the app",
+      "pozostale": "Other categories: {liczba}"
     },
     "jezykOfert": "Offers are in Polish.",
     "szukaj": {

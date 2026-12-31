@@ -1,7 +1,7 @@
 /**
  * Polityka Prywatności PEDRO
- * Ostatnia aktualizacja: 11 listopada 2026
- * Wersja: 1.1.0-beta
+ * Ostatnia aktualizacja: 31 grudnia 2026
+ * Wersja: 1.2.0-beta
  * PDF: node scripts/generate-legal-pdf.js polityka (po każdej zmianie treści)
  */
 
@@ -11,8 +11,8 @@ export function getPolitykaPrywatnosciDocument(): LegalDocument {
   return {
     id: 'polityka-prywatnosci',
     title: 'Polityka Prywatności PEDRO',
-    lastUpdated: '2026-11-11',
-    version: '1.1.0-beta',
+    lastUpdated: '2026-12-31',
+    version: '1.2.0-beta',
     slug: 'polityka-prywatnosci',
     description: 'Polityka Prywatności opisuje zasady przetwarzania danych osobowych użytkowników aplikacji mobilnej oraz serwisu internetowego PEDRO.',
     pdfUrl: '/legal/polityka-prywatnosci-pedro.pdf',
@@ -90,7 +90,7 @@ export function getPolitykaPrywatnosciDocument(): LegalDocument {
           {
             id: 'podmioty-lista',
             title: '',
-            content: '- **Google Firebase** (Authentication, Firestore, Storage),\n- **Google Analytics** (strona www.pedro.app),\n- **Vercel** (hosting strony),\n- **Expo** (infrastruktura aplikacji mobilnej),\n- **Stripe** – wyłącznie po uruchomieniu płatności dla biznesów.'
+            content: '- **Google Firebase** (Authentication, Firestore, Storage),\n- **Google Analytics** (strona www.pedro.app),\n- **Vercel** (hosting strony),\n- **OpenFreeMap** (Hyperknot Software Kft., Węgry): mapa na stronie www.pedro.app/mapa. Po otwarciu tej strony przeglądarka pobiera mapę z serwera tiles.openfreemap.org, który otrzymuje adres IP, dane przeglądarki i oglądany fragment mapy. Pliki dostarcza sieć Cloudflare, która może przetwarzać te dane także poza Europejskim Obszarem Gospodarczym. Dostawca mapy jest odrębnym administratorem tych danych i nie używa plików cookie,\n- **Expo** (infrastruktura aplikacji mobilnej),\n- **Stripe** – wyłącznie po uruchomieniu płatności dla biznesów.'
           }
         ]
       },

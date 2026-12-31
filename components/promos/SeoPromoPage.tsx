@@ -11,11 +11,18 @@ import UtmLink from '@/components/promos/UtmLink'
 import KafelOferty from '@/components/strona/KafelOferty'
 import JezykOfert from '@/components/strona/JezykOfert'
 import MartweZdjecia from '@/components/strona/MartweZdjecia'
-import { bezSierot, naKarte } from '@/lib/cena'
-import { SITE_URL, formatUpdated, promoWord, seoAppUrl, seoPromoUrl, type PageLink, type SeoPromo } from '@/lib/seoPromos'
+import J, { Nazwany } from '@/components/strona/J'
+import T, { TLiczba } from '@/components/strona/T'
+import { naKarte } from '@/lib/cena'
+import type { Dwa } from '@/lib/jezyk'
+import { SITE_URL, formatUpdated, seoAppUrl, seoPromoUrl, type PageLink, type SeoPromo } from '@/lib/seoPromos'
+
+export const OKRUSZEK_PROMOCJE: Crumb = { label: 'Promocje', labelEn: 'Deals', href: '/promocje/' }
 
 export interface Crumb {
     label: string
+    /** gdy inna niż polska */
+    labelEn?: string
     href?: string
 }
 
@@ -37,7 +44,7 @@ export function SeoShell({ children }: { children: ReactNode }) {
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
     return (
-        <nav aria-label="Ścieżka" className="okruszki">
+        <Nazwany jako="nav" nazwa={{ pl: 'Ścieżka', en: 'Breadcrumbs' }} className="okruszki">
             <JsonLd
                 data={{
                     '@type': 'BreadcrumbList',
@@ -53,11 +60,11 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                 {items.map((c, i) => (
                     <li key={i}>
                         {i > 0 && <span aria-hidden="true">/ </span>}
-                        {c.href ? <Link href={c.href}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+                        {c.href ? <Link href={c.href}><J pl={c.label} en={c.labelEn ?? c.label} /></Link> : <span aria-current="page"><J pl={c.label} en={c.labelEn ?? c.label} /></span>}
                     </li>
                 ))}
             </ol>
-        </nav>
+        </Nazwany>
     )
 }
 
@@ -70,9 +77,9 @@ export function Stan({ count, updatedAt }: { count: number; updatedAt: string })
     return (
         <p className="stan">
             <strong>
-                {count} {promoWord(count)}
+                <TLiczba k="strona.promocje" n={count} />
             </strong>{' '}
-            · zaktualizowano {formatUpdated(updatedAt)}
+            · <J pl={`zaktualizowano ${formatUpdated(updatedAt)}`} en={`updated ${formatUpdated(updatedAt, true)}`} />
         </p>
     )
 }
@@ -85,8 +92,8 @@ export function SeoHeader({
     campaign,
     kategoria,
 }: {
-    title: string
-    intro: string
+    title: Dwa
+    intro: Dwa
     count: number
     updatedAt: string
     campaign: string
@@ -95,12 +102,12 @@ export function SeoHeader({
 }) {
     return (
         <header className="czolo">
-            <h1>{bezSierot(title)}</h1>
+            <h1><J {...title} /></h1>
             <div>
-                <p>{bezSierot(intro)}</p>
+                <p><J {...intro} /></p>
                 <Stan count={count} updatedAt={updatedAt} />
                 <a href={seoAppUrl(campaign, kategoria)} className="przycisk limonkowy">
-                    Otwórz w aplikacji
+                    <T k="strona.lista.otworz" />
                 </a>
             </div>
             <SzopCzolo />
@@ -131,19 +138,19 @@ export function PromoGrid({ promos, campaign, seasonal = false }: { promos: SeoP
 /** Kategorie z mniej niż 3 ofertami nie mają własnej strony; bez tej linii suma nie zgadza się z licznikiem miasta. */
 export function Pozostale({ razem, kategorie }: { razem: number; kategorie: PageLink[] }) {
     const n = razem - kategorie.reduce((s, k) => s + k.count, 0)
-    return n > 0 ? <li className="pozostale">Pozostałe kategorie: {n}</li> : null
+    return n > 0 ? <li className="pozostale"><T k="strona.lista.pozostale" p={{ liczba: n }} /></li> : null
 }
 
-export function LinkChips({ title, links }: { title: string; links: PageLink[] }) {
+export function LinkChips({ title, links }: { title: Dwa; links: PageLink[] }) {
     if (!links.length) return null
     return (
         <section className="sekcja">
-            <h2 className="srodtytul">{bezSierot(title)}</h2>
+            <h2 className="srodtytul"><J {...title} /></h2>
             <ul className="zetony mt-5">
                 {links.map((l) => (
                     <li key={l.path}>
                         <Link href={l.path}>
-                            {l.label} <span>{l.count}</span>
+                            <J pl={l.label} en={l.labelEn} /> <span>{l.count}</span>
                         </Link>
                     </li>
                 ))}

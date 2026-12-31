@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Breadcrumbs, LinkChips, PromoGrid, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
+import { Breadcrumbs, LinkChips, OKRUSZEK_PROMOCJE, PromoGrid, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
 import {
     MIN_PROMOS,
     buildPages,
+    cityLabelEn,
     findOccasion,
     getSeoData,
     promosForOccasion,
@@ -52,24 +53,28 @@ export default async function OccasionPage({ params }: { params: Params }) {
     const cities = pages.cities.map((c) => ({
         path: c.path,
         label: c.city.slug === 'okolice' ? 'Okolice Trójmiasta' : c.city.name,
+        labelEn: cityLabelEn(c.city),
         count: c.count,
     }))
 
     return (
         <SeoShell>
             <Breadcrumbs
-                items={[{ label: 'PEDRO', href: '/' }, { label: 'Promocje', href: '/promocje/' }, { label: occasion.name }]}
+                items={[{ label: 'PEDRO', href: '/' }, OKRUSZEK_PROMOCJE, { label: occasion.name, labelEn: occasion.nameEn }]}
             />
             <SeoHeader
-                title={`${occasion.name} — promocje w Trójmieście`}
-                intro={`${occasion.intro} Szczegóły, mapę i warunki znajdziesz w aplikacji PEDRO.`}
+                title={{ pl: `${occasion.name} — promocje w Trójmieście`, en: `${occasion.nameEn}: deals in Tricity` }}
+                intro={{
+                    pl: `${occasion.intro} Szczegóły, mapę i warunki znajdziesz w aplikacji PEDRO.`,
+                    en: `${occasion.introEn} Details, map and terms are in the PEDRO app.`,
+                }}
                 count={promos.length}
                 updatedAt={data.updatedAt}
                 campaign={campaign}
             />
             <PromoGrid promos={promos} campaign={campaign} />
-            <LinkChips title="Inne okazje" links={otherOccasions} />
-            <LinkChips title="Promocje w miastach" links={cities} />
+            <LinkChips title={{ pl: 'Inne okazje', en: 'Other occasions' }} links={otherOccasions} />
+            <LinkChips title={{ pl: 'Promocje w miastach', en: 'Deals by city' }} links={cities} />
         </SeoShell>
     )
 }

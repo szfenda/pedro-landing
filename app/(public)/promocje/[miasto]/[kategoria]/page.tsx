@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Breadcrumbs, LinkChips, PromoGrid, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
+import { Breadcrumbs, LinkChips, OKRUSZEK_PROMOCJE, PromoGrid, SeoHeader, SeoShell } from '@/components/promos/SeoPromoPage'
 import Szukajka from '@/components/strona/Szukanie'
 import { odmiana } from '@/lib/cena'
 import { tylkoLekkie } from '@/lib/zdjecia'
@@ -9,6 +9,7 @@ import {
     MIN_PROMOS,
     buildPages,
     cityLabel,
+    cityLabelEn,
     findCategory,
     findCity,
     getSeoData,
@@ -64,6 +65,7 @@ export default async function CityCategoryPage({ params }: { params: Params }) {
         .map((c) => ({
             path: `/promocje/${c.slug}/${cat.slug}/`,
             label: cityLabel(c),
+            labelEn: cityLabelEn(c),
             count: promosFor(data, c.slug, cat.slug).length,
         }))
         .filter((l) => l.count >= MIN_PROMOS)
@@ -73,14 +75,17 @@ export default async function CityCategoryPage({ params }: { params: Params }) {
             <Breadcrumbs
                 items={[
                     { label: 'PEDRO', href: '/' },
-                    { label: 'Promocje', href: '/promocje/' },
-                    { label, href: `/promocje/${city.slug}/` },
-                    { label: cat.name },
+                    OKRUSZEK_PROMOCJE,
+                    { label, labelEn: cityLabelEn(city), href: `/promocje/${city.slug}/` },
+                    { label: cat.name, labelEn: cat.nameEn },
                 ]}
             />
             <SeoHeader
-                title={`Promocje ${cat.fraza} ${city.inName}`}
-                intro={`Aktualne promocje i rabaty ${city.inName} w kategorii ${cat.lower}, zebrane ze stron lokalnych firm i sprawdzane przez PEDRO. Szczegóły, mapę i warunki znajdziesz w aplikacji.`}
+                title={{ pl: `Promocje ${cat.fraza} ${city.inName}`, en: `${cat.frazaEn} ${city.inNameEn}` }}
+                intro={{
+                    pl: `Aktualne promocje i rabaty ${city.inName} w kategorii ${cat.lower}, zebrane ze stron lokalnych firm i sprawdzane przez PEDRO. Szczegóły, mapę i warunki znajdziesz w aplikacji.`,
+                    en: `Current deals and discounts ${city.inNameEn} (category: ${cat.nameEn}), collected from local businesses’ own pages and checked by PEDRO. Details, map and terms are in the app.`,
+                }}
                 count={promos.length}
                 updatedAt={data.updatedAt}
                 campaign={campaign}
@@ -89,8 +94,8 @@ export default async function CityCategoryPage({ params }: { params: Params }) {
             <Szukajka miasto={city.slug} kategoria={cat.id}>
                 <PromoGrid promos={lekkie} campaign={campaign} />
             </Szukajka>
-            <LinkChips title={`Inne kategorie ${city.inName}`} links={otherCategories} />
-            <LinkChips title={`${cat.name} w innych miastach`} links={sameInOtherCities} />
+            <LinkChips title={{ pl: `Inne kategorie ${city.inName}`, en: `Other categories ${city.inNameEn}` }} links={otherCategories} />
+            <LinkChips title={{ pl: `${cat.name} w innych miastach`, en: `${cat.nameEn} in other cities` }} links={sameInOtherCities} />
         </SeoShell>
     )
 }

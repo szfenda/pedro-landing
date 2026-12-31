@@ -45,36 +45,41 @@ export interface CityDef {
     name: string
     /** „w Gdańsku” */
     inName: string
+    /** „in Gdańsk” */
+    inNameEn: string
 }
 export const CITIES: CityDef[] = [
-    { slug: 'gdansk', name: 'Gdańsk', inName: 'w Gdańsku' },
-    { slug: 'gdynia', name: 'Gdynia', inName: 'w Gdyni' },
-    { slug: 'sopot', name: 'Sopot', inName: 'w Sopocie' },
-    { slug: 'okolice', name: 'okolice Trójmiasta', inName: 'w okolicach Trójmiasta' },
+    { slug: 'gdansk', name: 'Gdańsk', inName: 'w Gdańsku', inNameEn: 'in Gdańsk' },
+    { slug: 'gdynia', name: 'Gdynia', inName: 'w Gdyni', inNameEn: 'in Gdynia' },
+    { slug: 'sopot', name: 'Sopot', inName: 'w Sopocie', inNameEn: 'in Sopot' },
+    { slug: 'okolice', name: 'okolice Trójmiasta', inName: 'w okolicach Trójmiasta', inNameEn: 'around Tricity' },
 ]
 
 export interface CategoryDef {
     id: string
     slug: string
     name: string
+    nameEn: string
     /** do zdań: „w kategorii …” */
     lower: string
     /** nagłówek: „Promocje <fraza> w Gdańsku” (T-172) */
     fraza: string
+    /** nagłówek: „<frazaEn> in Gdańsk” */
+    frazaEn: string
     emoji: string
     color: string
 }
 // Kolory i ikony jak w components/sections/PromosToday.tsx (aplikacja: utils/categories.ts)
 export const CATEGORIES: CategoryDef[] = [
-    { id: '1', slug: 'restauracje', name: 'Restauracje', lower: 'restauracje', fraza: 'w restauracjach', emoji: '🍽️', color: '#F97316' },
-    { id: '2', slug: 'uroda', name: 'Uroda', lower: 'uroda', fraza: 'w salonach urody', emoji: '💇', color: '#EC4899' },
-    { id: '3', slug: 'zdrowie', name: 'Zdrowie', lower: 'zdrowie', fraza: 'na zdrowie', emoji: '❤️', color: '#EF4444' },
-    { id: '4', slug: 'rozrywka', name: 'Rozrywka', lower: 'rozrywka', fraza: 'na rozrywkę', emoji: '🎮', color: '#8B5CF6' },
-    { id: '5', slug: 'sport', name: 'Sport', lower: 'sport', fraza: 'na sport', emoji: '🏋️', color: '#10B981' },
-    { id: '6', slug: 'turystyka', name: 'Turystyka', lower: 'turystyka', fraza: 'na noclegi i wycieczki', emoji: '✈️', color: '#3B82F6' },
-    { id: '7', slug: 'zakupy', name: 'Zakupy', lower: 'zakupy', fraza: 'na zakupy', emoji: '🎁', color: '#F59E0B' },
-    { id: '8', slug: 'uslugi', name: 'Usługi', lower: 'usługi', fraza: 'na usługi', emoji: '🔧', color: '#6B7280' },
-    { id: '9', slug: 'auto', name: 'Auto', lower: 'auto', fraza: 'dla kierowców', emoji: '🚗', color: '#1F2937' },
+    { id: '1', slug: 'restauracje', name: 'Restauracje', nameEn: 'Restaurants', lower: 'restauracje', fraza: 'w restauracjach', frazaEn: 'Restaurant deals', emoji: '🍽️', color: '#F97316' },
+    { id: '2', slug: 'uroda', name: 'Uroda', nameEn: 'Beauty', lower: 'uroda', fraza: 'w salonach urody', frazaEn: 'Beauty deals', emoji: '💇', color: '#EC4899' },
+    { id: '3', slug: 'zdrowie', name: 'Zdrowie', nameEn: 'Health', lower: 'zdrowie', fraza: 'na zdrowie', frazaEn: 'Health deals', emoji: '❤️', color: '#EF4444' },
+    { id: '4', slug: 'rozrywka', name: 'Rozrywka', nameEn: 'Entertainment', lower: 'rozrywka', fraza: 'na rozrywkę', frazaEn: 'Entertainment deals', emoji: '🎮', color: '#8B5CF6' },
+    { id: '5', slug: 'sport', name: 'Sport', nameEn: 'Sport', lower: 'sport', fraza: 'na sport', frazaEn: 'Sport deals', emoji: '🏋️', color: '#10B981' },
+    { id: '6', slug: 'turystyka', name: 'Turystyka', nameEn: 'Travel', lower: 'turystyka', fraza: 'na noclegi i wycieczki', frazaEn: 'Hotel and trip deals', emoji: '✈️', color: '#3B82F6' },
+    { id: '7', slug: 'zakupy', name: 'Zakupy', nameEn: 'Shopping', lower: 'zakupy', fraza: 'na zakupy', frazaEn: 'Shopping deals', emoji: '🎁', color: '#F59E0B' },
+    { id: '8', slug: 'uslugi', name: 'Usługi', nameEn: 'Services', lower: 'usługi', fraza: 'na usługi', frazaEn: 'Deals on services', emoji: '🔧', color: '#6B7280' },
+    { id: '9', slug: 'auto', name: 'Auto', nameEn: 'Auto', lower: 'auto', fraza: 'dla kierowców', frazaEn: 'Deals for drivers', emoji: '🚗', color: '#1F2937' },
 ]
 export const FALLBACK_CATEGORY_STYLE = { emoji: '🏷️', color: '#6C5CE7' }
 
@@ -83,32 +88,42 @@ export interface OccasionDef {
     /** prefiks wartości w polu `campaigns` (np. `black-friday-2026`) */
     campaignPrefix: string
     name: string
+    nameEn: string
     intro: string
+    introEn: string
 }
 export const OCCASIONS: OccasionDef[] = [
     {
         slug: 'black-friday',
         campaignPrefix: 'black-friday',
         name: 'Black Friday',
+        nameEn: 'Black Friday',
         intro: 'Promocje Black Friday i Black Week w lokalnych firmach z Trójmiasta i okolic.',
+        introEn: 'Black Friday and Black Week deals from local businesses in Tricity and nearby.',
     },
     {
         slug: 'sylwester',
         campaignPrefix: 'sylwester',
         name: 'Sylwester',
+        nameEn: 'New Year’s Eve',
         intro: 'Sylwestrowe oferty i promocje lokalnych firm z Trójmiasta i okolic.',
+        introEn: 'New Year’s Eve offers and deals from local businesses in Tricity and nearby.',
     },
     {
         slug: 'ferie',
         campaignPrefix: 'ferie-2027',
         name: 'Ferie 2027',
+        nameEn: 'Winter break 2027',
         intro: 'Promocje na ferie zimowe w Trójmieście i okolicach: atrakcje dla dzieci, sport, muzea i noclegi.',
+        introEn: 'Winter break deals in Tricity and nearby: things to do with kids, sport, museums and stays.',
     },
     {
         slug: 'walentynki',
         campaignPrefix: 'walentynki-2027',
         name: 'Walentynki 2027',
+        nameEn: 'Valentine’s Day 2027',
         intro: 'Walentynkowe oferty dla par w lokalnych firmach z Trójmiasta i okolic.',
+        introEn: 'Valentine’s Day offers for couples from local businesses in Tricity and nearby.',
     },
 ]
 
@@ -360,6 +375,7 @@ export function promosForOccasion(data: SeoData, occasion: OccasionDef): SeoProm
 export interface PageLink {
     path: string
     label: string
+    labelEn: string
     count: number
 }
 
@@ -370,6 +386,7 @@ export function buildPages(data: SeoData, now: Date = new Date()) {
         const categories: PageLink[] = CATEGORIES.map((cat) => ({
             path: `/promocje/${city.slug}/${cat.slug}/`,
             label: cat.name,
+            labelEn: cat.nameEn,
             count: promosFor(data, city.slug, cat.slug).length,
         })).filter((l) => l.count >= MIN_PROMOS)
         return { city, count: all.length, path: `/promocje/${city.slug}/`, categories }
@@ -383,6 +400,7 @@ export function buildPages(data: SeoData, now: Date = new Date()) {
     const occasions: PageLink[] = openOccasions.map((o) => ({
         path: `/promocje/okazje/${o.slug}/`,
         label: o.name,
+        labelEn: o.nameEn,
         count: promosForOccasion(data, o).length,
     })).filter((l) => l.count >= MIN_PROMOS)
 
@@ -390,7 +408,7 @@ export function buildPages(data: SeoData, now: Date = new Date()) {
     const ferieCities: PageLink[] = CITIES.flatMap((c) => {
         const count = ferie.filter((p) => p.citySlug === c.slug).length
         if (!hasSeasonCityPage(c.slug, count, now)) return []
-        return [{ path: `${FERIE.path}${c.slug}/`, label: `Ferie ${c.inName}`, count }]
+        return [{ path: `${FERIE.path}${c.slug}/`, label: `Ferie ${c.inName}`, labelEn: `Winter break ${c.inNameEn}`, count }]
     })
 
     const paths = [
@@ -415,10 +433,10 @@ export function seoAppUrl(campaign: string, kategoria?: string): string {
 }
 
 /** „21.11.2026, 14:05” w strefie Polski. */
-export function formatUpdated(iso: string): string {
-    return new Date(iso).toLocaleString('pl-PL', {
+export function formatUpdated(iso: string, en = false): string {
+    return new Date(iso).toLocaleString(en ? 'en-GB' : 'pl-PL', {
         day: '2-digit',
-        month: '2-digit',
+        month: en ? 'short' : '2-digit',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
@@ -438,6 +456,7 @@ export function promoWord(n: number): string {
 export function cityLabel(city: CityDef): string {
     return city.slug === 'okolice' ? 'okolice Trójmiasta' : city.name
 }
+export const cityLabelEn = (city: CityDef) => (city.slug === 'okolice' ? 'Nearby towns' : city.name)
 
 /** „oferta / oferty / ofert” */
 export function offerWord(n: number): string {
@@ -490,7 +509,7 @@ export function buildHomeLinks(data: SeoData, topLimit = 8): HomePromoLinks {
         .map((c) =>
             [...c.categories]
                 .sort((a, b) => b.count - a.count)
-                .map((l) => ({ ...l, label: `${l.label} — ${c.city.slug === 'okolice' ? 'okolice' : c.city.name}` }))
+                .map((l) => ({ ...l, label: `${l.label} — ${c.city.slug === 'okolice' ? 'okolice' : c.city.name}`, labelEn: `${l.labelEn}, ${c.city.slug === 'okolice' ? 'nearby' : c.city.name}` }))
         )
     const top: PageLink[] = []
     for (let round = 0; top.length < topLimit && perCity.some((list) => list.length > round); round++) {
@@ -503,6 +522,7 @@ export function buildHomeLinks(data: SeoData, topLimit = 8): HomePromoLinks {
         cities: pages.cities.map((c) => ({
             path: c.path,
             label: c.city.slug === 'okolice' ? 'Okolice' : c.city.name,
+            labelEn: c.city.slug === 'okolice' ? 'Nearby' : c.city.name,
             count: c.count,
         })),
         top,
