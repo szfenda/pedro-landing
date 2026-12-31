@@ -1,6 +1,6 @@
 /**
  * Polityka Prywatności PEDRO
- * Ostatnia aktualizacja: 31 grudnia 2026
+ * Ostatnia aktualizacja: 1 stycznia 2027
  * Wersja: 1.2.0-beta
  * PDF: node scripts/generate-legal-pdf.js polityka (po każdej zmianie treści)
  */
@@ -11,7 +11,7 @@ export function getPolitykaPrywatnosciDocument(): LegalDocument {
   return {
     id: 'polityka-prywatnosci',
     title: 'Polityka Prywatności PEDRO',
-    lastUpdated: '2026-12-31',
+    lastUpdated: '2027-01-01',
     version: '1.2.0-beta',
     slug: 'polityka-prywatnosci',
     description: 'Polityka Prywatności opisuje zasady przetwarzania danych osobowych użytkowników aplikacji mobilnej oraz serwisu internetowego PEDRO.',
